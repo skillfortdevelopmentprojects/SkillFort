@@ -1,4 +1,5 @@
 import { BriefcaseBusiness, CalendarClock, GraduationCap, Layers, RefreshCw, TrendingUp, type LucideIcon } from 'lucide-react';
+import { PROGRAMS } from './programs';
 
 export interface CareerPath {
   id: string;
@@ -21,7 +22,7 @@ export const CAREER_PATHS: CareerPath[] = [
     who: 'You are studying now or have just finished your degree.',
     approach: 'Start with a course, then prove it on live projects during an internship.',
     steps: [
-      { title: 'Course training', text: 'Choose from fifteen in-demand courses.' },
+      { title: 'Course training', text: `Choose from ${PROGRAMS.length} in-demand courses.` },
       { title: 'Internship', text: 'Work on live projects and see how a real team runs.' },
       { title: 'Stipend and pre-placement', text: 'Strong interns can earn a stipend, and may be placed in the same company.' },
       { title: 'Certificate and support', text: 'Leave with certificates, interview help and guidance on current openings.' },

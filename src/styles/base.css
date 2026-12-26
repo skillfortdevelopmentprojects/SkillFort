@@ -55,6 +55,15 @@ main:focus { outline: none; }
 .card { background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--radius-large); padding: clamp(1.4rem, 2.4vw, 1.9rem); }
 .tilt { --px: 0; --py: 0; transform: perspective(900px) rotateX(calc(var(--py) * -5deg)) rotateY(calc(var(--px) * 6deg)); transition: transform 0.35s var(--ease), border-color 0.25s, box-shadow 0.35s; }
 .tilt:hover { border-color: var(--accent-line); box-shadow: var(--shadow); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  /* Layers inside the card lift towards the viewer, over a soft light that follows the pointer. */
+  .tilt { position: relative; transform-style: preserve-3d; }
+  .tilt::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(320px circle at calc(50% + var(--px) * 50%) calc(50% + var(--py) * 50%), var(--accent-soft), transparent 70%); opacity: 0; transition: opacity 0.35s; }
+  .tilt:hover::before { opacity: 1; }
+  .tilt > * { transition: transform 0.4s var(--ease); }
+  .tilt:hover > * { transform: translateZ(14px); }
+  .tilt:hover > :is(.icon-tile, .program__top, .card-title) { transform: translateZ(32px); }
+}
 
 .chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .chip { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.5rem 1rem; border: 1px solid var(--border); border-radius: 999px; font-weight: 500; font-size: 0.95rem; text-decoration: none; transition: border-color 0.2s, background-color 0.2s, color 0.2s; }
@@ -84,5 +93,5 @@ main:focus { outline: none; }
 @media (max-width: 560px) { .footer__grid { gap: 2rem 1.25rem; } .footer__intro, .footer__contact { grid-column: 1 / -1; } .footer li a { min-height: 44px; } }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
 }

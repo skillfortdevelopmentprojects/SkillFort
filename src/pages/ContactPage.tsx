@@ -1,8 +1,8 @@
-import { AtSign, Clock, Mail, Phone } from 'lucide-react';
+import { AtSign, Clock, Mail, MessageCircle, Phone } from 'lucide-react';
 import CampusGrid from '../components/CampusGrid';
 import EnquiryForm from '../components/EnquiryForm';
 import PageHero from '../components/PageHero';
-import { SITE, telHref } from '../data/site';
+import { SITE, telHref, whatsappHref } from '../data/site';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 export default function ContactPage() {
@@ -16,6 +16,7 @@ export default function ContactPage() {
             <h2 id="message-title">Send a message</h2>
             <ul className="contact-list">
               <li><Phone size={20} aria-hidden="true" /><a href={telHref(SITE.phone)}>{SITE.phone}</a></li>
+              <li><MessageCircle size={20} aria-hidden="true" /><a href={whatsappHref(SITE.phone)} target="_blank" rel="noreferrer">WhatsApp<span className="sr-only"> (opens in a new tab)</span></a></li>
               <li><Mail size={20} aria-hidden="true" /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
               <li><AtSign size={20} aria-hidden="true" /><a href={SITE.instagram} target="_blank" rel="noreferrer">{SITE.instagramHandle}<span className="sr-only"> on Instagram (opens in a new tab)</span></a></li>
               <li><Clock size={20} aria-hidden="true" />{SITE.hours}</li>

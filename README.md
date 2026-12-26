@@ -17,6 +17,8 @@ npm run assets     # regenerate web images from /external
 | `src/data` | All site content: navigation, courses, career paths, stories, campuses, FAQs, blogs, quizzes |
 | `src/components/navbar` | Navbar, dropdown and mega menu (`NavMenu`), mobile drawer, theme toggle |
 | `src/components/home` | Home page sections |
+| `src/components/home/Hero.tsx` | The first screen. `PlacementBoard.tsx` is its floating dashboard |
+| `src/components/home/Journey.tsx` | The scroll-driven walk below it. `drawJourney.ts` holds the timing and where people stand, `src/data/journeyProfiles.ts` the five profiles |
 | `src/pages` | One file per route. Paths are defined in `src/lib/routes.ts` |
 | `src/styles/tokens.css` | Colours for both themes, fonts and spacing |
 | `external` | Original brand assets. The site uses optimised copies in `src/assets` |
@@ -33,3 +35,19 @@ Copy `.env.example` to `.env`.
 ## Hosting
 
 The site is a single-page app, so the server must return `index.html` for unknown paths. `public/_redirects` (Netlify, Cloudflare Pages) and `public/.htaccess` (Apache) already do this.
+
+## Photo credits
+
+The people and buildings in the walk to SkillFort are real photographs from Unsplash, used under the [Unsplash License](https://unsplash.com/license). The people are models, not SkillFort learners. The people are photographed by [Fotos (@fotospk)](https://unsplash.com/@fotospk), with the background removed.
+
+| File in `external/hero` | Unsplash image |
+| --- | --- |
+| `fresher-before`, `fresher-after` | photo-1659355894392-7335408722f7, photo-1659355893982-cb1e87a8758a |
+| `career-gap-before`, `career-gap-after` | photo-1659356576343-49e5690d49b5, photo-1659356576046-843970eec9d7 |
+| `non-it-before`, `non-it-after` | photo-1659356576803-5ab91b17a9db, photo-1659356575995-a389266507b5 |
+| `better-package-before`, `better-package-after` | photo-1659353222076-cac9040681fd, photo-1659353219150-377222056797 |
+| `domain-change-before`, `domain-change-after` | photo-1659355889803-24ed3339fbbe, photo-1659355894218-47ead670f7f5 |
+| `facade-day` | photo-1656213348062-497af8b8e685 by [@panos_kats](https://unsplash.com/@panos_kats), straightened and cropped |
+| `facade-night`, `lobby` | photo-1576242112365-49e5d83e1b31, cropped |
+
+To replace a person, put a transparent WebP with the same name in `external/hero` and run `npm run assets`.

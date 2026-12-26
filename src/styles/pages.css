@@ -15,6 +15,9 @@
 .card-grid > li { display: grid; scroll-margin-top: calc(var(--nav-height) + 2rem); }
 .card.tilt { display: flex; flex-direction: column; align-items: flex-start; gap: 0.85rem; height: 100%; }
 .card-title { font-size: 1.4rem; letter-spacing: -0.02em; line-height: 1.25; }
+.program__top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; }
+.program__meta { text-align: right; font-size: 0.9rem; line-height: 1.4; color: var(--muted); }
+.program__meta strong { display: block; color: var(--text); font-weight: 600; }
 .card-foot { margin-top: auto; padding-top: 0.5rem; color: var(--muted); font-size: 0.96rem; }
 .card-foot strong { color: var(--text); font-weight: 600; }
 .topics { display: flex; flex-wrap: wrap; gap: 0.4rem; }

@@ -1,7 +1,7 @@
-import { AtSign, Clock, Mail, Phone } from 'lucide-react';
+import { AtSign, Clock, Mail, MessageCircle, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { NAV_ITEMS } from '../data/navigation';
-import { SITE, telHref } from '../data/site';
+import { SITE, telHref, whatsappHref } from '../data/site';
 import { ROUTES } from '../lib/routes';
 import Logo from './Logo';
 
@@ -33,6 +33,7 @@ export default function Footer() {
             <h2>Reach us</h2>
             <ul>
               <li><a href={telHref(SITE.phone)}><Phone size={17} aria-hidden="true" />{SITE.phone}</a></li>
+              <li><a href={whatsappHref(SITE.phone)} target="_blank" rel="noreferrer"><MessageCircle size={17} aria-hidden="true" />WhatsApp<span className="sr-only"> (opens in a new tab)</span></a></li>
               <li><a href={`mailto:${SITE.email}`}><Mail size={17} aria-hidden="true" />{SITE.email}</a></li>
               <li><a href={SITE.instagram} target="_blank" rel="noreferrer"><AtSign size={17} aria-hidden="true" />Instagram<span className="sr-only"> (opens in a new tab)</span></a></li>
               <li><Link to={ROUTES.contact}><Clock size={17} aria-hidden="true" />{SITE.hours}</Link></li>

@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes, useParams } from 'react-router-dom';
 import Footer from './components/Footer';
 import Navbar from './components/navbar/Navbar';
 import RouteEffects from './components/RouteEffects';
@@ -20,6 +20,12 @@ const ProgramsPage = lazy(() => import('./pages/ProgramsPage'));
 const SignInPage = lazy(() => import('./pages/SignInPage'));
 const StoriesPage = lazy(() => import('./pages/StoriesPage'));
 const WhyPage = lazy(() => import('./pages/WhyPage'));
+
+/** Course addresses from the previous site now open the matching card on the programs page. */
+function OldCourseRedirect() {
+  const { slug } = useParams();
+  return <Navigate to={`${ROUTES.programs}#${slug}`} replace />;
+}
 
 export default function App() {
   return (
@@ -44,6 +50,10 @@ export default function App() {
             <Route path={ROUTES.why} element={<WhyPage />} />
             <Route path={ROUTES.signIn} element={<SignInPage />} />
             <Route path={ROUTES.advisor} element={<AdvisorPage />} />
+            <Route path="/courses" element={<Navigate to={ROUTES.programs} replace />} />
+            <Route path="/courses/:slug" element={<OldCourseRedirect />} />
+            <Route path="/learn/*" element={<Navigate to={ROUTES.freeLearning} replace />} />
+            <Route path="/placements" element={<Navigate to={ROUTES.stories} replace />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>

@@ -3,6 +3,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { ROUTES } from '../lib/routes';
+import { PROGRAMS } from './programs';
 
 export interface NavLeaf {
   label: string;
@@ -36,7 +37,7 @@ export const NAV_ITEMS: NavItem[] = [
       { label: 'Free Learning', to: ROUTES.freeLearning, icon: BookOpen, description: 'Interview questions with clear answers, sorted by skill.' },
       { label: 'Free Master Class', to: ROUTES.masterClass, icon: Presentation, description: 'Sit in on a live session with a working trainer.' },
       { label: 'Challenges', to: ROUTES.challenges, icon: Trophy, description: 'Timed quizzes in aptitude, SQL, Java and Python.' },
-      { label: 'Our Programs', to: ROUTES.programs, icon: GraduationCap, description: 'Fifteen courses, from full stack to agentic AI.' },
+      { label: 'Our Programs', to: ROUTES.programs, icon: GraduationCap, description: `${PROGRAMS.length} courses, from full stack to agentic AI.` },
     ],
   },
   { kind: 'link', label: 'Success Stories', to: ROUTES.stories },

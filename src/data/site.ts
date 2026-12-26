@@ -1,3 +1,5 @@
+import { GraduationCap, MapPin, Users, type LucideIcon } from 'lucide-react';
+
 export const SITE = {
   name: 'SkillFort Software Training & Placements',
   tagline: 'Learn Today, Lead Tomorrow',
@@ -10,11 +12,17 @@ export const SITE = {
 
 export const telHref = (phone: string) => `tel:${phone.replace(/[^+\d]/g, '')}`;
 
-export const STATS = [
-  { value: '1,000+', label: 'Placements' },
-  { value: '200+', label: 'Current learners' },
-  { value: '4', label: 'Campuses' },
-  { value: '4.8', label: 'Google rating' },
+export const whatsappHref = (phone: string) => `https://wa.me/${phone.replace(/\D/g, '')}`;
+
+export const HIRING_COMPANIES = '300+';
+
+export const GOOGLE_RATING = '4.8';
+
+export const STATS: { value: string; label: string; icon?: LucideIcon }[] = [
+  { value: '1,000+', label: 'Placements', icon: GraduationCap },
+  { value: '200+', label: 'Current learners', icon: Users },
+  { value: '4', label: 'Campuses', icon: MapPin },
+  { value: GOOGLE_RATING, label: 'Google rating' },
 ];
 
 export interface Campus {
@@ -22,18 +30,16 @@ export interface Campus {
   city: string;
   address: string;
   phone: string;
-  mapQuery: string;
+  /** Google Maps share link for the exact place. */
+  map: string;
 }
 
 export const CAMPUSES: Campus[] = [
-  { name: 'OMR Coding Campus', city: 'Chennai', address: 'SSPDL Alpha City IT Park, Navalur, OMR, Chennai', phone: '+91 93449 93939', mapQuery: 'SkillFort SSPDL Alpha City Navalur Chennai' },
-  { name: 'OMR No Coding Campus', city: 'Chennai', address: 'Navalur, OMR, Chennai', phone: '+91 87789 19785', mapQuery: 'SkillFort Navalur OMR Chennai' },
-  { name: 'Velachery Campus', city: 'Chennai', address: '1st Floor, above Basics Showroom, Taramani Link Road, Tansi Nagar, Velachery, Chennai 600042 (near Vijaya Nagar Bus Stand)', phone: '+91 91599 59934', mapQuery: 'SkillFort Taramani Link Road Tansi Nagar Velachery Chennai 600042' },
-  { name: 'Bangalore Campus', city: 'Bengaluru', address: 'No. 301, Third Floor, Sigma Arcade Building, next to Thulasi Theatre Road, Marathahalli, Bengaluru 560037', phone: '+91 99647 99658', mapQuery: 'SkillFort Sigma Arcade Marathahalli Bengaluru 560037' },
+  { name: 'OMR Coding Campus', city: 'Chennai', address: '4th Floor, Alpha Block, SSPDL Alpha City, Rajiv Gandhi Salai, Navalur, Chennai 600130', phone: '+91 93449 93939', map: 'https://share.google/OsLplYMiKPGFHn87a' },
+  { name: 'OMR No Coding Campus', city: 'Chennai', address: '1st Floor, 3/110, Rajiv Gandhi Salai, Navalur, Chennai 600130', phone: '+91 93449 93939', map: 'https://share.google/7tTLJ25HQt4E6Qhp1' },
+  { name: 'Velachery Campus', city: 'Chennai', address: '29/1, 1st Floor, above Basics Showroom, Tansi Nagar 1st Main Road, Taramani Link Road, Velachery, Chennai 600042', phone: '+91 91599 59934', map: 'https://share.google/NkPWfQtVHTBP9Uyg5' },
+  { name: 'Bangalore Campus', city: 'Bengaluru', address: 'No. 301, Third Floor, Sigma Arcade Building, next to Thulasi Theatre Road, Marathahalli, Bengaluru 560037', phone: '+91 99647 99648', map: 'https://share.google/CCbuZBM7uKm24xqBZ' },
 ];
-
-export const mapHref = (campus: Campus) =>
-  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(campus.mapQuery)}`;
 
 const companyImages = import.meta.glob<string>('../assets/companies/*.webp', { eager: true, import: 'default' });
 const COMPANY_NAMES: Record<string, string> = {

@@ -6,6 +6,8 @@ import '@fontsource-variable/manrope/index.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/navbar.css';
+import './styles/hero.css';
+import './styles/journey.css';
 import './styles/home.css';
 import './styles/pages.css';
 import { ThemeProvider } from './context/ThemeContext';

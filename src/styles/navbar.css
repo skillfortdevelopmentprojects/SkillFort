@@ -14,7 +14,7 @@
 .nav-item--mega { position: static; }
 .nav-link { position: relative; display: inline-flex; align-items: center; gap: 0.35rem; height: 44px; padding: 0 0.95rem; border-radius: 8px; font-weight: 500; font-size: 0.96rem; color: var(--text); text-decoration: none; white-space: nowrap; transition: color 0.2s; }
 .nav-link--split { padding-right: 0.3rem; }
-.nav-chevron { display: grid; place-items: center; height: 44px; width: 30px; border-radius: 8px; }
+.nav-chevron { margin-left: -5px; display: grid; place-items: center; height: 44px; width: 30px; border-radius: 8px; }
 .nav-item > button svg { transition: transform 0.3s var(--ease); }
 .nav-item[data-open='true'] > button svg { transform: rotate(180deg); }
 .nav-item:hover > .nav-link, .nav-item:hover > .nav-chevron, .nav-item[data-open='true'] > :is(.nav-link, .nav-chevron) { color: var(--accent-text); }
@@ -27,14 +27,23 @@
 .nav-item[data-open='true'] .menu-panel { visibility: visible; opacity: 1; transition: opacity 0.2s, visibility 0s; }
 .menu-surface { padding: 0.6rem; background: var(--surface-raised); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow); transform: translateY(-10px) rotateX(-9deg); transform-origin: top; transition: transform 0.35s var(--ease); }
 .nav-item[data-open='true'] .menu-surface { transform: none; }
-.menu-panel--mega .menu-surface { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; padding: 0.9rem; border-top: 2px solid var(--primary); }
+.menu-panel--mega .menu-surface { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; padding: 0.9rem; border-color: var(--accent-line); }
+.menu-panel--mega li { opacity: 0; transform: translateY(12px); transition: opacity 0.2s, transform 0.35s var(--ease); }
+.nav-item[data-open='true'] .menu-panel--mega li { opacity: 1; transform: none; transition-delay: calc(var(--order, 0) * 45ms); }
+.menu-panel--mega li:nth-child(2) { --order: 1; }
+.menu-panel--mega li:nth-child(3) { --order: 2; }
+.menu-panel--mega li:nth-child(4) { --order: 3; }
 .menu-card { display: flex; gap: 0.9rem; align-items: flex-start; padding: 0.7rem; border-radius: 12px; border: 1px solid transparent; text-decoration: none; transition: background-color 0.2s, border-color 0.2s, transform 0.3s var(--ease); }
 .menu-card__icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 11px; background: var(--accent-soft); color: var(--accent-text); flex: none; transition: background-color 0.2s, color 0.2s, transform 0.35s var(--ease); }
 .menu-card strong { display: block; font-weight: 600; font-size: 0.98rem; line-height: 1.4; }
 .menu-card small { display: block; color: var(--muted); font-size: 0.875rem; line-height: 1.45; }
 .menu-card:hover, .menu-card:focus-visible, .menu-card[aria-current] { background: var(--accent-soft); }
 .menu-card:hover .menu-card__icon, .menu-card[aria-current] .menu-card__icon { background: var(--primary); color: var(--on-primary); }
-.menu-panel--mega .menu-card { height: 100%; padding: 1.15rem; border-color: var(--border); border-radius: 14px; }
+.menu-panel--mega .menu-card { position: relative; overflow: hidden; height: 100%; padding: 1.25rem; border-color: color-mix(in srgb, var(--primary) 28%, var(--border)); border-radius: 14px; }
+.menu-panel--mega .menu-card::before { content: ''; position: absolute; inset: 0 0 auto; height: 2px; background: var(--primary); transform: scaleX(0); transform-origin: left; transition: transform 0.4s var(--ease); }
+.menu-panel--mega .menu-card:is(:hover, :focus-visible, [aria-current])::before { transform: scaleX(1); }
+.menu-card__arrow { flex: none; align-self: center; margin-left: auto; color: var(--accent-text); opacity: 0; transform: translateX(-8px); transition: opacity 0.2s, transform 0.3s var(--ease); }
+.menu-card:is(:hover, :focus-visible) .menu-card__arrow { opacity: 1; transform: none; }
 .menu-panel--mega .menu-card strong { font-size: 1.05rem; margin-bottom: 0.15rem; }
 .menu-panel--mega .menu-card:hover, .menu-panel--mega .menu-card:focus-visible, .menu-panel--mega .menu-card[aria-current] { border-color: var(--accent-line); }
 .menu-panel--mega .menu-card:hover { transform: translateY(-3px); }

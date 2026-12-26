@@ -33,11 +33,29 @@
   --shadow: 0 24px 60px -24px rgb(0 0 0 / 0.75);
   --danger: #ff9b8f;
   --success: #6fd6a0;
-  --facade-front: #161d29;
-  --facade-side: #0f141d;
-  --facade-line: #27303f;
   --window: #202b3c;
   --window-lit: #fdb700;
+  --sky-warm: rgb(253 150 0 / 0.26);
+  --sky-cool: rgb(24 62 120 / 0.55);
+  --facade-shade: linear-gradient(rgb(11 13 16 / 0.12), rgb(11 13 16 / 0.72));
+  --facade-dim: rgb(6 10 20 / 0.55);
+  --gate-post: #fdb700;
+  --skyline: 0.34;
+  --sheen: rgb(170 200 255 / 0.07);
+  --hero-glow: rgb(253 183 0 / 0.15);
+  --gold-from: #ffd257;
+  --gold-to: #f09a00;
+  --shadow-deep: 0 40px 80px -30px rgb(0 0 0 / 0.9);
+  --glass: rgb(26 31 39 / 0.6);
+  --glass-strong: rgb(30 36 45 / 0.86);
+  --glass-inset: rgb(11 13 16 / 0.42);
+  --glass-line: rgb(255 255 255 / 0.12);
+  --glass-shine: rgb(255 255 255 / 0.1);
+  --track: rgb(255 255 255 / 0.14);
+  --button-from: #ffcb3d;
+  --button-to: #f0a400;
+  --orb-light: #ffe08a;
+  --orb-dark: #a35f00;
 }
 
 [data-theme='light'] {
@@ -59,9 +77,28 @@
   --shadow: 0 24px 50px -26px rgb(24 36 58 / 0.32);
   --danger: #b42318;
   --success: #067647;
-  --facade-front: #e9edf4;
-  --facade-side: #d3dbe7;
-  --facade-line: #c3cddc;
   --window: #b9c8dc;
   --window-lit: #f3b71b;
+  --sky-warm: rgb(253 183 0 / 0.2);
+  --sky-cool: rgb(120 176 240 / 0.34);
+  --facade-shade: linear-gradient(rgb(20 40 80 / 0), rgb(20 40 80 / 0.22));
+  --facade-dim: rgb(14 28 56 / 0.46);
+  --gate-post: #e5a900;
+  --skyline: 0.2;
+  --sheen: rgb(255 255 255 / 0.2);
+  --hero-glow: rgb(253 190 30 / 0.26);
+  /* Dark enough to stay readable on white from end to end */
+  --gold-from: #c18b00;
+  --gold-to: #8c6400;
+  --shadow-deep: 0 40px 70px -32px rgb(24 36 58 / 0.42);
+  --glass: rgb(255 255 255 / 0.66);
+  --glass-strong: rgb(255 255 255 / 0.88);
+  --glass-inset: rgb(255 255 255 / 0.62);
+  --glass-line: rgb(24 36 58 / 0.1);
+  --glass-shine: rgb(255 255 255 / 0.75);
+  --track: rgb(24 36 58 / 0.12);
+  --button-from: #f6c02c;
+  --button-to: #dda000;
+  --orb-light: #ffe9a8;
+  --orb-dark: #d59400;
 }

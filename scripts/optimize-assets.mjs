@@ -49,6 +49,7 @@ async function logos() {
   await sharp(data, { raw: info }).webp({ lossless: true }).toFile(`${OUT}/logo-on-light.webp`);
 
   const mark = `${SRC}/SkillfortAppLogo.png`;
+  await sharp(mark).resize(96).webp({ lossless: true }).toFile(`${OUT}/mark.webp`);
   await sharp(mark).resize(192).png({ palette: true }).toFile('public/favicon.png');
   await sharp(mark).resize(140).flatten({ background: '#0B0D10' }).extend({ top: 20, bottom: 20, left: 20, right: 20, background: '#0B0D10' }).png().toFile('public/apple-touch-icon.png');
 }
@@ -68,5 +69,18 @@ async function hero() {
   await sharp(`${SRC}/bannerImage.png`).resize(1200, 630, { fit: 'cover', position: 'left' }).jpeg({ quality: 82 }).toFile('public/og-image.jpg');
 }
 
-await Promise.all([stories(), companies(), logos(), hero()]);
+// People share one square frame, standing on its bottom edge, so before and after photos line up.
+async function journey() {
+  const dir = `${SRC}/hero`;
+  await Promise.all(
+    fs.readdirSync(dir).map((file) =>
+      file.endsWith('.webp')
+        ? // "Before" photos are slightly muted, so the change at the gate reads at a glance.
+          sharp(`${dir}/${file}`).modulate({ saturation: file.includes('-before') ? 0.75 : 1 }).resize({ width: 720, height: 720, fit: 'contain', position: 'bottom', background: { r: 0, g: 0, b: 0, alpha: 0 } }).webp({ quality: 76, alphaQuality: 85 }).toFile(`${OUT}/hero/${file}`)
+        : sharp(`${dir}/${file}`).resize({ width: 720 }).webp({ quality: 72 }).toFile(`${OUT}/hero/${slug(file)}.webp`),
+    ),
+  );
+}
+
+await Promise.all([stories(), companies(), logos(), hero(), journey()]);
 console.log('Assets written to', OUT);

@@ -1,4 +1,4 @@
-import { ChevronDown } from 'lucide-react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { isItemActive, type NavItem } from '../../data/navigation';
@@ -97,6 +97,7 @@ export default function NavMenu({ item }: { item: MenuItem }) {
                   <strong>{label}</strong>
                   <small>{description}</small>
                 </span>
+                {item.variant === 'mega' && <ArrowRight className="menu-card__arrow" size={18} aria-hidden="true" />}
               </Link>
             </li>
           ))}

@@ -4,12 +4,15 @@ import { Link } from 'react-router-dom';
 import AdvisorBand from '../components/AdvisorBand';
 import CampusGrid from '../components/CampusGrid';
 import CompanyWall from '../components/CompanyWall';
+import ProgramCard from '../components/ProgramCard';
 import Hero from '../components/home/Hero';
+import Journey from '../components/home/Journey';
 import PathPicker from '../components/home/PathPicker';
 import PlacementTrack from '../components/home/PlacementTrack';
 import StoryRail from '../components/home/StoryRail';
 import { CAREER_PATHS } from '../data/paths';
-import { PROGRAM_CATEGORIES, PROGRAMS } from '../data/programs';
+import { PROGRAMS } from '../data/programs';
+import { HIRING_COMPANIES } from '../data/site';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { ROUTES } from '../lib/routes';
 
@@ -30,6 +33,7 @@ export default function HomePage() {
   return (
     <>
       <Hero onChoosePath={choosePath} />
+      <Journey onChoosePath={choosePath} />
       <PathPicker selected={path} onSelect={setPath} />
       <PlacementTrack />
 
@@ -37,22 +41,23 @@ export default function HomePage() {
         <div className="container">
           <div className="section-head section-head--row">
             <div>
-              <h2 id="programs-title">Fifteen courses, taught by people who do the work</h2>
+              <h2 id="programs-title">{PROGRAMS.length} courses, taught by people who do the work</h2>
             </div>
             <Link to={ROUTES.programs} className="text-link">Compare all programs <ArrowRight size={18} aria-hidden="true" /></Link>
           </div>
-          <dl className="course-index">
-            {PROGRAM_CATEGORIES.map((category) => (
-              <div key={category} className="reveal">
-                <dt>{category}</dt>
-                <dd className="chips">
-                  {PROGRAMS.filter((program) => program.category === category).map((program) => (
-                    <Link key={program.slug} to={`${ROUTES.programs}#${program.slug}`} className="chip">{program.name}</Link>
-                  ))}
-                </dd>
-              </div>
+          <ul className="card-grid">
+            {PROGRAMS.filter(({ featured }) => featured).map((program) => (
+              <ProgramCard key={program.slug} program={program} headingLevel="h3" />
             ))}
-          </dl>
+          </ul>
+          <div className="more-courses reveal">
+            <h3>Also teaching</h3>
+            <ul className="chips">
+              {PROGRAMS.filter(({ featured }) => !featured).map(({ slug, name }) => (
+                <li key={slug}><Link to={`${ROUTES.programs}#${slug}`} className="chip">{name}</Link></li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -60,7 +65,10 @@ export default function HomePage() {
 
       <section className="section section--tinted" aria-labelledby="companies-title">
         <div className="container">
-          <div className="section-head"><h2 id="companies-title">Companies in our hiring network</h2></div>
+          <div className="section-head">
+            <h2 id="companies-title">{HIRING_COMPANIES} companies in our hiring network</h2>
+            <p>Startups, product firms and multinationals. These are some of them.</p>
+          </div>
           <CompanyWall />
         </div>
       </section>
