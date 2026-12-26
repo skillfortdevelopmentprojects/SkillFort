@@ -13,6 +13,7 @@ import './styles/mentor.css';
 import './styles/home.css';
 import './styles/pages.css';
 import './styles/courses.css';
+import './styles/stories.css';
 import { ThemeProvider } from './context/ThemeContext';
 import App from './App';
 
