@@ -4,6 +4,8 @@ import { PROGRAMS } from './programs';
 export interface CareerPath {
   id: string;
   label: string;
+  /** A few words for the card. */
+  teaser: string;
   icon: LucideIcon;
   who: string;
   approach: string;
@@ -17,7 +19,8 @@ const MENTOR = { title: 'Your mentor', text: 'One mentor reviews your technical 
 export const CAREER_PATHS: CareerPath[] = [
   {
     id: 'fresher',
-    label: 'Fresher',
+    label: 'Freshers',
+    teaser: 'Studying now or just graduated',
     icon: GraduationCap,
     who: 'You are studying now or have just finished your degree.',
     approach: 'Start with a course, then prove it on live projects during an internship.',
@@ -30,7 +33,8 @@ export const CAREER_PATHS: CareerPath[] = [
   },
   {
     id: 'career-gap',
-    label: 'Career gap',
+    label: 'Career Gap',
+    teaser: 'Coming back after a break',
     icon: CalendarClock,
     who: 'You have a break in your career, or graduated a while ago and are still looking.',
     approach: 'Bring your technical knowledge up to date, then go to interviews with a mentor behind you.',
@@ -44,6 +48,7 @@ export const CAREER_PATHS: CareerPath[] = [
   {
     id: 'non-it',
     label: 'Non-IT to IT',
+    teaser: 'Moving over from a non-IT job',
     icon: BriefcaseBusiness,
     who: 'You work in a chat, email, calling, medical, sales or other non-IT role.',
     approach: 'We map what you already do to an IT role that suits it, and fill in the missing skills.',
@@ -56,7 +61,8 @@ export const CAREER_PATHS: CareerPath[] = [
   },
   {
     id: 'better-package',
-    label: 'Better package',
+    label: 'Low Salary to High Salary',
+    teaser: 'In IT, but paid too little',
     icon: TrendingUp,
     who: 'You work in IT and your salary has not kept up with your experience.',
     approach: 'Find out where you stand, get past interview nerves and plan the switch properly.',
@@ -64,7 +70,8 @@ export const CAREER_PATHS: CareerPath[] = [
   },
   {
     id: 'domain-change',
-    label: 'Domain change',
+    label: 'Domain Change',
+    teaser: 'In IT, and want a new role',
     icon: RefreshCw,
     who: 'You work in IT and want a different role, such as testing to development or support to development.',
     approach: 'Keep the experience you have and build the case for your new domain.',
@@ -73,6 +80,7 @@ export const CAREER_PATHS: CareerPath[] = [
   {
     id: 'upskill',
     label: 'Upskill',
+    teaser: 'Happy in IT, want newer skills',
     icon: Layers,
     who: 'You are happy in IT and want current skills, especially in AI.',
     approach: 'Join a trainer-led batch and add project work if you want hands-on proof.',

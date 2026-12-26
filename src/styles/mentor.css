@@ -1,0 +1,159 @@
+/* Not inherited, so scrolling restyles only the progress line and the dial. */
+@property --fill { syntax: '<number>'; inherits: false; initial-value: 0; }
+.mentor { --dock: 96px; position: relative; overflow: clip; background: var(--surface); border-block: 1px solid var(--border); }
+.mentor__intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; padding-block: clamp(3.5rem, 7vw, 6.5rem); }
+.mentor__intro h2 { font-size: clamp(2.1rem, 4.6vw, 3.9rem); }
+.mentor__intro p { max-width: 34rem; margin-top: 1.2rem; font-size: clamp(1.05rem, 1.3vw, 1.18rem); }
+.mentor__scene { position: relative; }
+.mentor__orb { position: absolute; top: -26px; right: 7%; width: 32%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 32% 28%, var(--orb-light), var(--primary) 52%, var(--orb-dark)); translate: calc(var(--px, 0) * -12px) calc(var(--py, 0) * -10px); transition: translate 0.4s var(--ease); }
+.mentor__photo { position: relative; aspect-ratio: 3 / 2; border: 1px solid var(--glass-line); border-radius: 28px; overflow: hidden; background: #121d36; box-shadow: var(--shadow-deep); transform: perspective(1200px) rotateY(calc(-4deg + var(--px, 0) * 5deg)) rotateX(calc(var(--py, 0) * -4deg)); transition: transform 0.4s var(--ease); }
+.mentor__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; }
+
+/* The mentor bar: stays under the navigation while the five steps scroll past */
+.mentor__dock { position: sticky; top: var(--nav-height); z-index: 5; background: linear-gradient(90deg, var(--accent-soft), transparent 45%), var(--surface-raised); border-block: 1px solid var(--border); box-shadow: var(--shadow); }
+.mentor__bar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: clamp(0.65rem, 2.4vw, 2rem); align-items: center; height: calc(var(--dock) - 2px); }
+.mentor__who { display: flex; align-items: center; gap: clamp(0.65rem, 1.4vw, 1rem); min-width: 0; }
+.mentor__face { flex: none; width: 96px; height: 68px; border: 2px solid var(--primary); border-radius: 16px; object-fit: cover; object-position: 62% 20%; }
+.mentor__now { min-width: 0; color: var(--muted); font-size: 0.85rem; line-height: 1.3; }
+.mentor__now strong { display: block; margin-top: 0.1rem; color: var(--text); font-family: var(--font-heading); font-weight: 800; font-size: 1.12rem; line-height: 1.2; letter-spacing: -0.015em; animation: swap 0.5s var(--ease); }
+.mentor__dial { justify-self: end; display: flex; align-items: center; gap: 0.7rem; color: var(--muted); font-size: 0.85rem; line-height: 1.2; }
+.mentor__ring { position: relative; display: grid; place-items: center; flex: none; width: 66px; height: 66px; }
+.mentor__ring > * { grid-area: 1 / 1; }
+.mentor__ring svg { width: 100%; transform: rotate(-90deg); fill: none; stroke-width: 8; stroke-linecap: round; }
+.mentor__ring circle { stroke: var(--track); }
+.mentor__ring circle + circle { stroke: var(--primary); stroke-dasharray: 1; stroke-dashoffset: calc(1 - max(0.02, var(--fill))); }
+.mentor__ring strong { color: var(--text); font-family: var(--font-heading); font-weight: 800; font-size: 1.45rem; letter-spacing: -0.03em; }
+.mentor__nav { position: relative; display: flex; gap: clamp(0.6rem, 2vw, 1.75rem); }
+.mentor__line { position: absolute; top: calc(50% - 1.5px); left: 22px; right: 22px; height: 3px; background: var(--border); }
+.mentor__line i, .mentor__progress i { position: absolute; inset: 0; background: linear-gradient(90deg, var(--button-from), var(--button-to)); transform: scaleX(var(--fill)); transform-origin: left; }
+.mentor__nav button { position: relative; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 2px solid var(--border); border-radius: 50%; background: var(--surface-raised); color: var(--muted); cursor: pointer; transition: background-color 0.35s, border-color 0.35s, color 0.35s, box-shadow 0.35s, scale 0.35s var(--ease); }
+.mentor__nav button:not([data-state='waiting']) { border-color: var(--primary); background: var(--primary); color: var(--on-primary); }
+.mentor__nav button[data-state='active'] { scale: 1.12; box-shadow: 0 0 0 5px var(--accent-soft); }
+@media (hover: hover) { .mentor__nav button:hover { border-color: var(--primary); scale: 1.12; } }
+.mentor__progress { display: none; position: absolute; inset: auto 0 -1px; height: 3px; background: var(--border); }
+@keyframes swap { from { opacity: 0; transform: translateY(9px); } }
+
+/* Five full-width steps. Sides, and the glow behind the photo, alternate. */
+.stage { --glow-x: 82%; position: relative; display: grid; align-items: center; min-height: min(100svh - var(--nav-height) - var(--dock), 760px); padding-block: clamp(3rem, 6vw, 5.5rem); scroll-margin-top: calc(var(--dock) - 1.5rem - 1px); /* the page already allows for the navigation plus 1.5rem */ background: radial-gradient(46% 70% at var(--glow-x) 55%, var(--sky-cool), transparent 76%), var(--background); }
+.stage:nth-child(even) { --glow-x: 18%; background: radial-gradient(46% 70% at var(--glow-x) 55%, var(--hero-glow), transparent 76%), var(--surface); }
+.stage::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 5px; background: linear-gradient(var(--button-from), var(--button-to)); transform: scaleY(0); transform-origin: top; transition: transform 0.7s var(--ease); }
+.stage[data-state='active']::before { transform: none; }
+.stage__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.stage:nth-child(even) .stage__grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+.stage:nth-child(even) .stage__media { order: -1; }
+.stage__step { display: flex; align-items: center; gap: 0.9rem; color: var(--muted); font-weight: 600; }
+.stage__icon { display: grid; place-items: center; flex: none; width: 56px; height: 56px; border-radius: 18px; background: linear-gradient(130deg, var(--button-from), var(--button-to)); color: var(--on-primary); box-shadow: 0 14px 22px -12px var(--orb-dark); }
+.stage h3 { margin: 1.4rem 0 1rem; font-size: clamp(1.85rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.06; letter-spacing: -0.035em; text-wrap: balance; transition: color 0.5s; }
+.stage[data-state='active'] h3 { color: var(--accent-text); }
+.stage__copy p { max-width: 32rem; color: var(--muted); font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.6; }
+.stage__media { --px: 0; --py: 0; position: relative; perspective: 1200px; }
+.stage__photo { position: relative; aspect-ratio: 3 / 2; border-radius: 28px; overflow: hidden; background: #121d36; box-shadow: var(--shadow-deep); transform: rotateX(calc(var(--py) * -3deg)) rotateY(calc(var(--px) * 4deg)); transition: transform 0.4s var(--ease); }
+.stage__photo img { width: 100%; height: 100%; object-fit: cover; }
+/* The step being read is bright with a gold edge; the others sit back in navy. */
+.stage__photo::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: rgb(13 21 36 / 0.42); box-shadow: inset 0 0 0 2px transparent; transition: background-color 0.5s, box-shadow 0.5s; }
+.stage[data-state='active'] .stage__photo::after { background-color: transparent; box-shadow: inset 0 0 0 2px var(--primary); }
+.stage__media .sketch { position: absolute; right: -18px; bottom: -26px; width: 168px; border: 1px solid rgb(255 255 255 / 0.2); box-shadow: var(--shadow-deep); translate: calc(var(--px) * 12px) calc(var(--py) * 9px); transition: translate 0.4s var(--ease); }
+.stage:nth-child(even) .stage__media .sketch { right: auto; left: -18px; }
+
+/* Small drawings on a navy tile */
+.sketch { position: relative; display: grid; place-items: center; height: 132px; padding: 0.8rem; border-radius: 18px; background: radial-gradient(circle at 78% 12%, rgb(253 183 0 / 0.3), transparent 52%), linear-gradient(160deg, #27406f, #121d36 72%); }
+.sketch b, .sketch i { font-style: normal; }
+.sketch__paper { position: relative; display: grid; align-content: start; gap: 8px; width: 78px; height: 100px; padding: 11px 10px; border-radius: 9px; background: #fff; box-shadow: 0 14px 22px -12px rgb(0 0 0 / 0.7); }
+.sketch__paper b { width: 46%; height: 9px; border-radius: 3px; background: #18243a; }
+.sketch__paper i { height: 5px; border-radius: 3px; background: #ccd4e0; transform-origin: left; }
+.sketch__paper i:nth-of-type(2) { background: #fdb700; }
+.sketch__seal { position: absolute; right: -11px; bottom: -8px; display: grid; place-items: center; width: 31px; height: 31px; border-radius: 50%; background: linear-gradient(130deg, #ffcb3d, #f0a400); color: #0b0d10; box-shadow: 0 6px 12px -4px rgb(0 0 0 / 0.6); }
+.sketch__phone { display: grid; place-items: center; align-self: end; width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(130deg, #ffcb3d, #f0a400); color: #0b0d10; }
+.sketch__wave { display: flex; align-items: center; gap: 5px; height: 44px; }
+.sketch__wave i { width: 5px; border-radius: 5px; background: #fff; }
+.sketch__calendar { display: grid; grid-template-columns: repeat(5, 14px); gap: 5px; padding: 9px; border-radius: 11px; background: #fff; box-shadow: 0 14px 22px -12px rgb(0 0 0 / 0.7); }
+.sketch__calendar b { grid-column: 1 / -1; height: 9px; border-radius: 3px; background: #18243a; }
+.sketch__calendar i { display: grid; place-items: center; height: 14px; border-radius: 4px; background: #e3e8f0; }
+.sketch__calendar i[data-on='true'] { background: #fdb700; color: #0b0d10; }
+.sketch__rounds { display: grid; gap: 5px; width: 100%; max-width: 116px; }
+.sketch__rounds i { display: flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 99px; background: #fff; color: #18243a; font-weight: 600; font-size: 0.72rem; line-height: 1.35; }
+.sketch__rounds i:nth-child(even) { margin-left: 12px; margin-right: -4px; background: #ffd45c; }
+.sketch__envelope { position: relative; width: 96px; height: 64px; margin-top: 26px; border-radius: 9px; background: #dfe5ee; }
+.sketch__letter { position: absolute; inset: -32px 9px 10px; display: grid; align-content: start; gap: 6px; padding: 9px; border-radius: 7px 7px 0 0; background: #fff; color: #18243a; box-shadow: 0 -4px 12px rgb(0 0 0 / 0.18); }
+.sketch__letter b { font: 800 0.78rem/1 var(--font-heading); }
+.sketch__letter i { height: 4px; border-radius: 3px; background: #ccd4e0; }
+.sketch__flap { position: absolute; inset: 0; border-radius: 9px; background: #f7f9fc; clip-path: polygon(0 0, 50% 62%, 100% 0, 100% 100%, 0 100%); }
+
+/* Entrance: each step comes in once, photo first, then the words and the drawing. */
+@media (prefers-reduced-motion: no-preference) {
+  .stage__media, .stage__copy > * { transition: opacity 0.75s var(--ease), translate 0.85s var(--ease), scale 0.85s var(--ease), color 0.5s; }
+  .stage__copy > :nth-child(1) { transition-delay: 0.12s; }
+  .stage__copy > :nth-child(2) { transition-delay: 0.2s, 0.2s, 0.2s, 0s; }
+  .stage__copy > :nth-child(3) { transition-delay: 0.28s; }
+  .stage:not([data-seen]) .stage__media { opacity: 0; translate: 0 40px; scale: 0.95; }
+  .stage:not([data-seen]) .stage__copy > * { opacity: 0; translate: 0 34px; }
+  .stage:not([data-seen]) .sketch * { animation: none; opacity: 0; }
+  [data-seen] .stage__icon svg * { stroke-dasharray: 64; animation: ink 1.1s 0.5s ease-out backwards; }
+  [data-seen] :is(.sketch__paper, .sketch__calendar, .sketch__envelope, .sketch__phone) { animation: pop 0.6s 0.45s var(--ease) backwards; }
+  [data-seen] .sketch__paper i { animation: line 0.5s calc(0.7s + var(--i) * 0.1s) var(--ease) backwards; }
+  [data-seen] :is(.sketch__seal, .sketch__calendar i[data-on='true']) { animation: pop 0.5s 1.1s var(--ease) backwards; }
+  [data-seen] .sketch__rounds i { animation: pop 0.45s calc(0.5s + var(--i) * 0.14s) var(--ease) backwards; }
+  [data-seen] .sketch__letter { animation: letter 0.8s 0.7s var(--ease) backwards; }
+  [data-state='active'] .sketch__wave i { animation: wave 1s calc(var(--i) * -0.17s) ease-in-out infinite; }
+}
+@keyframes ink { from { stroke-dashoffset: 64; } }
+@keyframes line { from { transform: scaleX(0); } }
+@keyframes letter { from { transform: translateY(34px); } }
+@keyframes wave { 50% { transform: scaleY(0.4); } }
+
+@media (max-width: 1360px) {
+  .stage__media .sketch { right: -8px; }
+  .stage:nth-child(even) .stage__media .sketch { left: -8px; }
+}
+@media (max-width: 1023px) {
+  .stage { min-height: 0; }
+  .mentor__bar { grid-template-columns: minmax(0, 1fr) auto auto; gap: 1.25rem; }
+  .mentor__face { width: 84px; }
+  .mentor__now strong { font-size: 1.02rem; }
+  .mentor__nav { gap: 0.6rem; }
+  .stage__media .sketch { zoom: 0.8; }
+}
+/* Phones and small tablets: photo above words, and the bar carries the mentor's photo instead of the intro. */
+@media (max-width: 819px) {
+  .mentor { --dock: 88px; }
+  .mentor__intro { grid-template-columns: minmax(0, 1fr); padding-block: 3.5rem 2rem; }
+  .mentor__scene, .mentor__nav { display: none; }
+  .mentor__progress { display: block; }
+  .mentor__bar { grid-template-columns: minmax(0, 1fr) auto; gap: 0.65rem; }
+  .mentor__face { width: 78px; height: 64px; }
+  .mentor__now { font-size: 0.78rem; }
+  .mentor__now strong { font-size: 1.02rem; }
+  .mentor__dial { flex-direction: column; gap: 0.2rem; font-size: 0.7rem; }
+  .mentor__ring { width: 50px; height: 50px; }
+  .mentor__ring strong { font-size: 1.1rem; }
+  .stage { padding-block: 2.25rem 3rem; }
+  .stage__grid, .stage:nth-child(even) .stage__grid { grid-template-columns: minmax(0, 1fr); gap: 2.4rem; }
+  .stage__media { order: -1; }
+  .stage__photo { border-radius: 22px; }
+  .stage h3 { margin: 1rem 0 0.6rem; }
+  .stage__icon { width: 48px; height: 48px; border-radius: 15px; }
+}
+@media (max-width: 519px) {
+  .stage__media .sketch { zoom: 0.62; }
+}
+@media (max-width: 359px) {
+  .mentor__face { width: 56px; height: 60px; }
+  .mentor__now { font-size: 0.72rem; }
+  .mentor__now strong { font-size: 0.92rem; }
+}
+@media (max-width: 299px) {
+  .mentor__face { width: 44px; height: 54px; border-radius: 12px; }
+  .mentor__who { gap: 0.5rem; }
+  .mentor__now strong { font-size: 0.86rem; }
+}
+/* Phones held sideways: a slim bar, so the steps keep most of the screen. */
+@media (max-height: 480px) {
+  .mentor { --dock: 56px; }
+  .mentor__face { width: 60px; height: 44px; border-radius: 11px; }
+  .mentor__now { font-size: 0.75rem; }
+  .mentor__now strong { margin: 0; font-size: 0.95rem; white-space: nowrap; }
+  .mentor__dial { flex-direction: row; }
+  .mentor__ring { width: 42px; height: 42px; }
+  .mentor__ring strong { font-size: 0.95rem; }
+  .mentor__nav button { width: 40px; height: 40px; }
+}

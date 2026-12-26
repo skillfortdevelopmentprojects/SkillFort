@@ -47,6 +47,12 @@ The people and buildings in the walk to SkillFort are real photographs from Unsp
 | `non-it-before`, `non-it-after` | photo-1659356576803-5ab91b17a9db, photo-1659356575995-a389266507b5 |
 | `better-package-before`, `better-package-after` | photo-1659353222076-cac9040681fd, photo-1659353219150-377222056797 |
 | `domain-change-before`, `domain-change-after` | photo-1659355889803-24ed3339fbbe, photo-1659355894218-47ead670f7f5 |
+| `../mentor/mentor.jpg` | photo-1758876203026-99a024dc43b9 by [@silverkblack](https://unsplash.com/@silverkblack), cropped |
+| `../mentor/step-resume.jpg` | photo-1698047681432-006d2449c631 by [@resumegenius](https://unsplash.com/@resumegenius), cropped |
+| `../mentor/step-call.jpg` | photo-1758873268550-48f1506510fc by [@silverkblack](https://unsplash.com/@silverkblack), cropped |
+| `../mentor/step-calendar.jpg` | photo-1654154196885-3810c262e626 by [@covene](https://unsplash.com/@covene), cropped |
+| `../mentor/step-rounds.jpg` | photo-1573497620053-ea5300f94f21 by [@wocintechchat](https://unsplash.com/@wocintechchat), cropped |
+| `../mentor/step-offer.jpg` | photo-1698047682091-782b1e5c6536 by [@resumegenius](https://unsplash.com/@resumegenius), cropped |
 | `facade-day` | photo-1656213348062-497af8b8e685 by [@panos_kats](https://unsplash.com/@panos_kats), straightened and cropped |
 | `facade-night`, `lobby` | photo-1576242112365-49e5d83e1b31, cropped |
 

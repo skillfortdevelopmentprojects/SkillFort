@@ -8,7 +8,7 @@ import ProgramCard from '../components/ProgramCard';
 import Hero from '../components/home/Hero';
 import Journey from '../components/home/Journey';
 import PathPicker from '../components/home/PathPicker';
-import PlacementTrack from '../components/home/PlacementTrack';
+import MentorStory from '../components/home/MentorStory';
 import StoryRail from '../components/home/StoryRail';
 import { CAREER_PATHS } from '../data/paths';
 import { PROGRAMS } from '../data/programs';
@@ -26,7 +26,9 @@ export default function HomePage() {
   const choosePath = (id: string) => {
     setPath(id);
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.getElementById('paths')?.scrollIntoView({ behavior: calm ? 'instant' : 'smooth' });
+    // Small screens go straight to the plan, as the chosen card may be further down the grid.
+    const target = innerWidth < 1000 ? 'path-panel' : 'paths';
+    document.getElementById(target)?.scrollIntoView({ behavior: calm ? 'instant' : 'smooth' });
     document.getElementById(`tab-${id}`)?.focus({ preventScroll: true });
   };
 
@@ -35,7 +37,7 @@ export default function HomePage() {
       <Hero onChoosePath={choosePath} />
       <Journey onChoosePath={choosePath} />
       <PathPicker selected={path} onSelect={setPath} />
-      <PlacementTrack />
+      <MentorStory />
 
       <section className="section" aria-labelledby="programs-title">
         <div className="container">

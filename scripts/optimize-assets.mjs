@@ -82,5 +82,16 @@ async function journey() {
   );
 }
 
-await Promise.all([stories(), companies(), logos(), hero(), journey()]);
+async function mentor() {
+  const photo = sharp(`${SRC}/mentor/mentor.jpg`);
+  await photo.clone().resize(1200).webp({ quality: 74 }).toFile(`${OUT}/mentor.webp`);
+  await photo.clone().resize(640).webp({ quality: 72 }).toFile(`${OUT}/mentor-small.webp`);
+  for (const step of ['resume', 'call', 'calendar', 'rounds', 'offer']) {
+    const source = sharp(`${SRC}/mentor/step-${step}.jpg`);
+    await source.clone().resize(1100).webp({ quality: 72 }).toFile(`${OUT}/mentor-${step}.webp`);
+    await source.clone().resize(640).webp({ quality: 70 }).toFile(`${OUT}/mentor-${step}-small.webp`);
+  }
+}
+
+await Promise.all([mentor(), stories(), companies(), logos(), hero(), journey()]);
 console.log('Assets written to', OUT);
