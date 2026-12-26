@@ -1,0 +1,15 @@
+export const ROUTES = {
+  home: '/',
+  about: '/about',
+  contact: '/contact',
+  blogs: '/blogs',
+  faq: '/faq',
+  freeLearning: '/free-learning',
+  masterClass: '/free-master-class',
+  challenges: '/challenges',
+  programs: '/programs',
+  stories: '/success-stories',
+  why: '/why-skillfort',
+  signIn: '/sign-in',
+  advisor: '/career-advisor',
+} as const;

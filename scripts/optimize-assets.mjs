@@ -1,0 +1,72 @@
+// Converts the originals in /external into web-ready files. Run: npm run assets
+import fs from 'node:fs';
+import path from 'node:path';
+import sharp from 'sharp';
+
+const SRC = 'external';
+const OUT = 'src/assets';
+const slug = (name) => path.parse(name).name.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-');
+
+async function stories() {
+  const dir = `${SRC}/successstories`;
+  await Promise.all(
+    fs.readdirSync(dir).map((file) =>
+      sharp(`${dir}/${file}`).webp({ quality: 84 }).toFile(`${OUT}/stories/${slug(file)}.webp`),
+    ),
+  );
+}
+
+// Company marks are shown in one colour through CSS masks, so only their shape matters.
+async function companies() {
+  const dir = `${SRC}/companies`;
+  await Promise.all(
+    fs.readdirSync(dir).map(async (file) => {
+      const { width = 1200 } = await sharp(`${dir}/${file}`).metadata();
+      const density = Math.min(2400, Math.max(1, (72 * 1200) / width));
+      const image = sharp(`${dir}/${file}`, file.endsWith('.svg') ? { density } : {});
+      let trimmed = await image.resize({ width: 1200, height: 600, fit: 'inside' }).png().toBuffer();
+      if (file === 'lnt.svg') {
+        // This one has a solid background, so its dark shape becomes the mask.
+        const alpha = await sharp(trimmed).removeAlpha().greyscale().negate().linear(3, -300).toColourspace('b-w').toBuffer();
+        const { width: w, height: h } = await sharp(trimmed).metadata();
+        trimmed = await sharp({ create: { width: w, height: h, channels: 3, background: '#000' } }).joinChannel(alpha).png().toBuffer();
+      }
+      await sharp(trimmed).trim().resize({ width: 260, height: 88, fit: 'inside' }).webp({ quality: 80 }).toFile(`${OUT}/companies/${slug(file)}.webp`);
+    }),
+  );
+}
+
+// The dark-on-light logo is the same artwork with its white lettering set to black,
+// matching the original colourway in skillfortpng.jpg.
+async function logos() {
+  const white = `${SRC}/skillfort-logo-white.png`;
+  await sharp(white).webp({ lossless: true }).toFile(`${OUT}/logo-on-dark.webp`);
+  const { data, info } = await sharp(white).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  for (let i = 0; i < data.length; i += 4) {
+    const isSymbol = (i / 4) % info.width < 128; // the golden mark keeps its own colour
+    if (!isSymbol) data[i] = data[i + 1] = data[i + 2] = 0;
+  }
+  await sharp(data, { raw: info }).webp({ lossless: true }).toFile(`${OUT}/logo-on-light.webp`);
+
+  const mark = `${SRC}/SkillfortAppLogo.png`;
+  await sharp(mark).resize(192).png({ palette: true }).toFile('public/favicon.png');
+  await sharp(mark).resize(140).flatten({ background: '#0B0D10' }).extend({ top: 20, bottom: 20, left: 20, right: 20, background: '#0B0D10' }).png().toFile('public/apple-touch-icon.png');
+}
+
+async function hero() {
+  const { data, info } = await sharp(`${SRC}/hero-student-cutout.png`)
+    .extract({ left: 0, top: 34, width: 440, height: 500 })
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  // Drop the faint background haze left near the bottom of the cutout.
+  for (let i = 3; i < data.length; i += 4) {
+    const floor = Math.floor(i / 4 / info.width) > 400 ? 170 : 40;
+    data[i] = Math.max(0, Math.min(255, ((data[i] - floor) * 255) / (255 - floor)));
+  }
+  const clean = await sharp(data, { raw: info }).png().toBuffer();
+  await sharp(clean).resize(880, null, { kernel: 'lanczos3' }).webp({ quality: 86 }).toFile(`${OUT}/student.webp`);
+  await sharp(`${SRC}/bannerImage.png`).resize(1200, 630, { fit: 'cover', position: 'left' }).jpeg({ quality: 82 }).toFile('public/og-image.jpg');
+}
+
+await Promise.all([stories(), companies(), logos(), hero()]);
+console.log('Assets written to', OUT);

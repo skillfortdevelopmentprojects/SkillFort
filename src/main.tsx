@@ -1,0 +1,22 @@
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
+import '@fontsource-variable/inter/index.css';
+import '@fontsource-variable/manrope/index.css';
+import './styles/tokens.css';
+import './styles/base.css';
+import './styles/navbar.css';
+import './styles/home.css';
+import './styles/pages.css';
+import { ThemeProvider } from './context/ThemeContext';
+import App from './App';
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <ThemeProvider>
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
+    </ThemeProvider>
+  </StrictMode>,
+);
