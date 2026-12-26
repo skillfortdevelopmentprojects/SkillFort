@@ -1,20 +1,16 @@
-import { ArrowRight } from 'lucide-react';
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import AdvisorBand from '../components/AdvisorBand';
 import CampusGrid from '../components/CampusGrid';
 import CompanyWall from '../components/CompanyWall';
-import ProgramCard from '../components/ProgramCard';
+import CourseShowcase from '../components/home/CourseShowcase';
 import Hero from '../components/home/Hero';
 import Journey from '../components/home/Journey';
 import PathPicker from '../components/home/PathPicker';
 import MentorStory from '../components/home/MentorStory';
 import StoryRail from '../components/home/StoryRail';
 import { CAREER_PATHS } from '../data/paths';
-import { PROGRAMS } from '../data/programs';
 import { HIRING_COMPANIES } from '../data/site';
 import { usePageMeta } from '../hooks/usePageMeta';
-import { ROUTES } from '../lib/routes';
 
 export default function HomePage() {
   const [path, setPath] = useState(CAREER_PATHS[0].id);
@@ -38,30 +34,7 @@ export default function HomePage() {
       <Journey onChoosePath={choosePath} />
       <PathPicker selected={path} onSelect={setPath} />
       <MentorStory />
-
-      <section className="section" aria-labelledby="programs-title">
-        <div className="container">
-          <div className="section-head section-head--row">
-            <div>
-              <h2 id="programs-title">{PROGRAMS.length} courses, taught by people who do the work</h2>
-            </div>
-            <Link to={ROUTES.programs} className="text-link">Compare all programs <ArrowRight size={18} aria-hidden="true" /></Link>
-          </div>
-          <ul className="card-grid">
-            {PROGRAMS.filter(({ featured }) => featured).map((program) => (
-              <ProgramCard key={program.slug} program={program} headingLevel="h3" />
-            ))}
-          </ul>
-          <div className="more-courses reveal">
-            <h3>Also teaching</h3>
-            <ul className="chips">
-              {PROGRAMS.filter(({ featured }) => !featured).map(({ slug, name }) => (
-                <li key={slug}><Link to={`${ROUTES.programs}#${slug}`} className="chip">{name}</Link></li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
+      <CourseShowcase />
 
       <StoryRail />
 

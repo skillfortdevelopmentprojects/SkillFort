@@ -12,6 +12,7 @@ import './styles/paths.css';
 import './styles/mentor.css';
 import './styles/home.css';
 import './styles/pages.css';
+import './styles/courses.css';
 import { ThemeProvider } from './context/ThemeContext';
 import App from './App';
 

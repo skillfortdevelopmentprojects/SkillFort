@@ -14,8 +14,8 @@ const ICONS: Record<ProgramCategory, LucideIcon> = {
   Marketing: Megaphone,
 };
 
-/** One course, as shown on the home page and the programs page. */
-export default function ProgramCard({ program, headingLevel: Heading = 'h2' }: { program: Program; headingLevel?: 'h2' | 'h3' }) {
+/** One course, as shown on the programs page. */
+export default function ProgramCard({ program }: { program: Program }) {
   const Icon = ICONS[program.category];
   return (
     <TiltCard id={program.slug}>
@@ -23,7 +23,7 @@ export default function ProgramCard({ program, headingLevel: Heading = 'h2' }: {
         <span className="icon-tile"><Icon size={22} aria-hidden="true" /></span>
         <p className="program__meta"><strong>{program.weeks} weeks</strong> {program.level}</p>
       </div>
-      <Heading className="card-title">{program.name}</Heading>
+      <h2 className="card-title">{program.name}</h2>
       <p className="muted">{program.summary}</p>
       <ul className="topics" aria-label="Topics">
         {program.topics.map((topic) => <li key={topic}>{topic}</li>)}
