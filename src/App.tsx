@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { Navigate, Route, Routes, useParams } from 'react-router-dom';
 import Footer from './components/Footer';
 import Navbar from './components/navbar/Navbar';
+import QuickContact from './components/QuickContact';
 import RouteEffects from './components/RouteEffects';
 import { ROUTES } from './lib/routes';
 import HomePage from './pages/HomePage';
@@ -59,6 +60,7 @@ export default function App() {
         </Suspense>
       </main>
       <Footer />
+      <QuickContact />
     </>
   );
 }
