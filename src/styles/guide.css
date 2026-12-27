@@ -17,7 +17,7 @@
 .guide__lines { inset: 0; overflow: hidden; background: var(--accent-soft); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 520' preserveAspectRatio='xMidYMid slice' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M-20 470C260 470 380 430 560 300S880 60 1220 40M-20 480C280 480 420 450 600 340S920 170 1220 150M-20 490C300 490 460 474 640 392S960 290 1220 268M-20 500C320 500 500 494 680 450S1000 402 1220 386M-20 510C340 510 540 512 720 500S1040 498 1220 496'/%3E%3C/svg%3E") center / cover; }
 .guide__lines::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 45%; background: linear-gradient(90deg, transparent, var(--primary), transparent); opacity: 0.7; animation: travel 9s linear infinite; }
 .guide__scene b { border-radius: 50%; background: var(--primary); box-shadow: 0 0 12px 2px var(--accent-line); animation: spark var(--time) ease-in-out infinite; }
-.guide__ball { right: 3%; bottom: 7%; width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, var(--orb-light), var(--button-to) 52%, var(--orb-dark)); box-shadow: 0 20px 26px -14px rgb(0 0 0 / 0.5); translate: calc(var(--px) * 16px) calc(var(--py) * 12px); animation: float 7s ease-in-out infinite alternate; }
+.guide__ball { right: 3%; bottom: 7%; width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, var(--orb-light), var(--button-to) 52%, var(--orb-dark)); box-shadow: 0 20px 26px -14px rgb(0 0 0 / 0.5); translate: calc(var(--px) * 16px) calc(var(--py) * 12px); animation: guide-float 7s ease-in-out infinite alternate; }
 
 .cube { --size: 58px; width: var(--size); height: var(--size); perspective: 600px; translate: calc(var(--px) * -14px) calc(var(--py) * -10px); }
 .cube--large { left: 37%; top: 8%; }
@@ -45,7 +45,7 @@
 
 .guide__paths { grid-area: 1 / 1; display: grid; grid-template-columns: repeat(2, minmax(0, 192px)); justify-content: space-between; align-content: space-between; gap: 1.5rem 0; width: 100%; min-height: 390px; }
 .guide__paths li { display: grid; align-items: center; min-width: 0; perspective: 700px; }
-.guide__paths a { display: flex; align-items: center; gap: 0.75rem; min-height: 74px; padding: 0.75rem 0.9rem; border: 1px solid var(--glass-line); border-radius: 20px; background: linear-gradient(150deg, var(--glass-shine), transparent 55%), var(--glass-strong); backdrop-filter: blur(10px); box-shadow: inset 0 1px 0 var(--glass-shine), inset 0 -4px 0 -1px var(--glass-line), 0 22px 28px -20px rgb(0 0 0 / 0.5); color: var(--text); font-weight: 600; font-size: 0.98rem; line-height: 1.25; text-decoration: none; transition: transform 0.45s var(--ease), border-color 0.35s, box-shadow 0.45s; animation: float 5.5s ease-in-out infinite alternate; }
+.guide__paths a { display: flex; align-items: center; gap: 0.75rem; min-height: 74px; padding: 0.75rem 0.9rem; border: 1px solid var(--glass-line); border-radius: 20px; background: linear-gradient(150deg, var(--glass-shine), transparent 55%), var(--glass-strong); backdrop-filter: blur(10px); box-shadow: inset 0 1px 0 var(--glass-shine), inset 0 -4px 0 -1px var(--glass-line), 0 22px 28px -20px rgb(0 0 0 / 0.5); color: var(--text); font-weight: 600; font-size: 0.98rem; line-height: 1.25; text-decoration: none; transition: transform 0.45s var(--ease), border-color 0.35s, box-shadow 0.45s; animation: guide-float 5.5s ease-in-out infinite alternate; }
 .guide__paths li:nth-child(3n + 2) a { animation-delay: -2.2s; }
 .guide__paths li:nth-child(3n) a { animation-delay: -4s; }
 .guide__paths span { display: grid; flex: none; place-items: center; width: 40px; height: 40px; border-radius: 13px; background: var(--accent-soft); color: var(--accent-text); transition: background-color 0.35s, color 0.35s; }
@@ -76,7 +76,7 @@
 @keyframes travel { from { transform: translateX(-110%); } to { transform: translateX(240%); } }
 @keyframes spark { 0%, 100% { transform: translate3d(0, 10px, 0) scale(0.7); opacity: 0.15; } 50% { transform: translate3d(8px, -16px, 0) scale(1.1); opacity: 0.8; } }
 @keyframes tumble { from { transform: rotateX(-24deg) rotateY(0); } to { transform: rotateX(336deg) rotateY(360deg); } }
-@keyframes float { from { translate: 0 4px; } to { translate: 0 -5px; } }
+@keyframes guide-float { from { translate: 0 4px; } to { translate: 0 -5px; } }
 @keyframes sway { from { transform: translateZ(26px) rotate(-5deg); } to { transform: translateZ(26px) rotate(5deg); } }
 @keyframes guide-in { from { opacity: 0; transform: perspective(1400px) translateY(60px) rotateX(-10deg); } }
 @keyframes compass-in { from { opacity: 0; transform: scale(0.7) rotate(-50deg); } }

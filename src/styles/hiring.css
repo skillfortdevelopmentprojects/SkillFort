@@ -12,11 +12,11 @@
 .hiring[data-moving='true'] :is(.lane__track, .lane li) { animation-play-state: running; }
 /* Every copy ends with its own gap, so one third of the track is exactly one copy and the loop has no seam. */
 .lane ul { display: flex; flex: none; gap: var(--gap); padding: 1.5rem var(--gap) 2.75rem 0; }
-.lane li { flex: none; width: var(--card-width); animation: bob 5.5s ease-in-out infinite alternate paused; }
+.lane li { flex: none; width: var(--card-width); animation: lane-bob 5.5s ease-in-out infinite alternate paused; }
 .lane li:nth-child(3n + 2) { animation-delay: -2.6s; }
 .lane li:nth-child(3n) { animation-delay: -4.4s; }
 @keyframes lane { to { transform: translate3d(calc(-100% / 3), 0, 0); } }
-@keyframes bob { from { transform: translateY(4px); } to { transform: translateY(-4px); } }
+@keyframes lane-bob { from { transform: translateY(4px); } to { transform: translateY(-4px); } }
 
 .logo-card { position: relative; display: grid; place-items: center; height: var(--card-height); border: 1px solid var(--glass-line); border-radius: 24px; background: linear-gradient(155deg, var(--glass-shine), transparent 52%), var(--glass-strong); box-shadow: inset 0 1px 0 var(--glass-shine), inset 0 -5px 0 -1px var(--glass-line), 0 20px 26px -20px rgb(0 0 0 / 0.5); transition: transform 0.45s var(--ease), border-color 0.35s, box-shadow 0.45s; }
 [data-theme='light'] .logo-card { box-shadow: inset 0 1px 0 #fff, inset 0 -5px 0 -1px var(--glass-line), 0 20px 26px -18px rgb(24 36 58 / 0.32); }

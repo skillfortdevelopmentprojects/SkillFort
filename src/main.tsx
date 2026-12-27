@@ -17,6 +17,7 @@ import './styles/stories.css';
 import './styles/hiring.css';
 import './styles/venues.css';
 import './styles/guide.css';
+import './styles/footer.css';
 import { ThemeProvider } from './context/ThemeContext';
 import App from './App';
 

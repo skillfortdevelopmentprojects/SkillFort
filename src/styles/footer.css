@@ -1,0 +1,61 @@
+/* Footer background: golden dots that move away from the pointer, over a honeycomb of light */
+.footer { position: relative; padding: 0; overflow: clip; background: linear-gradient(180deg, var(--background), var(--surface)); }
+/* A glint of light that runs along the top edge */
+.footer::before { content: ''; position: absolute; z-index: 1; top: 0; left: 0; width: 34%; height: 2px; background: linear-gradient(90deg, transparent, var(--primary), transparent); animation: glint 9s linear infinite; }
+.footer__body { --px: 0; --py: 0; position: relative; isolation: isolate; padding-block: clamp(3rem, 6vw, 4.5rem) 2rem; }
+.particles { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; color: var(--primary); pointer-events: none; }
+
+.footer__scene { position: absolute; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; background: radial-gradient(38% 70% at 16% 34%, var(--hero-glow), transparent 78%), radial-gradient(40% 70% at 92% 90%, color-mix(in srgb, var(--sky-cool) 45%, transparent), transparent 78%); }
+.footer__comb { position: absolute; inset: 0; background: var(--accent-soft); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='145.5' viewBox='0 0 84 145.5' fill='none' stroke='%23000' stroke-width='1.2'%3E%3Cpath d='M42 0v24.25L0 48.5v48.5l42 24.25v24.25M42 24.25L84 48.5v48.5L42 121.25'/%3E%3C/svg%3E") center / 84px 145.5px; }
+.footer__comb i { --size: 640px; position: absolute; width: var(--size); aspect-ratio: 1; margin: calc(var(--size) / -2); border-radius: 50%; background: radial-gradient(closest-side, transparent 34%, var(--primary) 68%, transparent); animation: comb-pulse 11s ease-out infinite; }
+.footer__comb i:nth-child(1) { left: 16%; top: 34%; }
+.footer__comb i:nth-child(2) { left: 88%; top: 82%; animation-delay: -3.7s; }
+.footer__comb i:nth-child(3) { left: 54%; top: 8%; animation-delay: -7.4s; }
+
+/* The logo stands in front of a glass hexagon in 3D, with rings of light spreading from it */
+.emblem { position: relative; display: grid; place-items: center; width: min(100%, 330px); height: 236px; perspective: 1000px; }
+.footer .emblem .logo { position: relative; justify-self: stretch; }
+.footer .emblem .logo img { width: 100%; height: auto; }
+.emblem__plate { position: absolute; top: 0; left: 50%; height: 100%; aspect-ratio: 1; translate: -50% 0; transform-style: preserve-3d; transform: rotateX(calc(var(--py) * -9deg)) rotateY(calc(var(--px) * 13deg)); transition: transform 0.6s var(--ease); }
+.emblem__plate > i { position: absolute; inset: 0; clip-path: polygon(50% 2%, 92% 26%, 92% 74%, 50% 98%, 8% 74%, 8% 26%); background: linear-gradient(150deg, var(--glass-shine), transparent 46%), linear-gradient(330deg, var(--accent-soft), transparent 62%), var(--glass-strong); }
+.emblem__plate svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--primary); stroke-width: 1.5px; animation: ring 7.5s ease-out infinite; }
+.emblem__plate svg:nth-child(2) { animation-delay: -2.5s; }
+.emblem__plate svg:nth-child(3) { animation-delay: -5s; }
+.footer__intro .emblem + p { margin-top: 1.4rem; }
+.footer__intro .footer__cities { margin-top: 1rem; color: var(--text); font-family: var(--font-heading); font-weight: 700; }
+.footer__cities span { margin-inline: 0.35rem; color: var(--accent-text); }
+
+/* Small hexagonal plates, three sheets deep, turning slowly beside the emblem */
+.hexa { --size: 34px; position: absolute; width: var(--size); height: var(--size); transform-style: preserve-3d; animation: turn-hexa 16s linear infinite; translate: calc(var(--px) * -14px) calc(var(--py) * -10px); }
+.hexa i { position: absolute; inset: 0; clip-path: polygon(50% 0, 93.3% 25%, 93.3% 75%, 50% 100%, 6.7% 75%, 6.7% 25%); background: linear-gradient(140deg, var(--orb-light), var(--button-to)); }
+.hexa i:nth-child(1) { transform: translateZ(-4px); background: var(--orb-dark); }
+.hexa i:nth-child(2) { background: var(--button-to); }
+.hexa i:nth-child(3) { transform: translateZ(4px); }
+.hexa--a { right: 2%; top: 6%; }
+.hexa--b { --size: 20px; left: 5%; bottom: 12%; animation-duration: 11s; animation-direction: reverse; translate: calc(var(--px) * 18px) calc(var(--py) * 12px); }
+
+.footer[data-moving='false']::before, .footer[data-moving='false'] :is(svg, i, .hexa) { animation-play-state: paused; }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .footer__grid > * { animation: rise linear both; animation-timeline: view(); animation-range: entry 0px entry 130px; }
+    .footer__grid > :nth-child(2) { animation-range: entry 20px entry 155px; }
+    .footer__grid > :nth-child(3) { animation-range: entry 40px entry 180px; }
+    .footer__grid > :nth-child(4) { animation-range: entry 60px entry 205px; }
+  }
+}
+@keyframes glint { from { transform: translateX(-110%); } to { transform: translateX(320%); } }
+@keyframes ring { from { transform: scale(0.88); opacity: 0; } 25% { opacity: 0.7; } to { transform: scale(1.24); opacity: 0; } }
+@keyframes comb-pulse { from { transform: scale(0.1); opacity: 0; } 20% { opacity: 0.7; } 80%, to { transform: scale(1.5); opacity: 0; } }
+@keyframes turn-hexa { from { transform: perspective(500px) rotate3d(0.3, 1, 0.1, 0deg); } to { transform: perspective(500px) rotate3d(0.3, 1, 0.1, 360deg); } }
+
+@media (max-width: 960px) {
+  .emblem { width: min(100%, 290px); height: 208px; }
+  .footer__comb { mask-size: 64px 110.9px; }
+  .footer__comb i { --size: 460px; }
+}
+@media (max-width: 560px) {
+  .emblem { width: min(100%, 270px); height: 188px; }
+  .footer__comb i { --size: 340px; }
+  .footer__comb i:nth-child(3) { display: none; }
+}
