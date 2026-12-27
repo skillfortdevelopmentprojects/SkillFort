@@ -19,6 +19,7 @@ import './styles/venues.css';
 import './styles/guide.css';
 import './styles/footer.css';
 import './styles/quick.css';
+import './styles/backdrop.css';
 import { ThemeProvider } from './context/ThemeContext';
 import App from './App';
 

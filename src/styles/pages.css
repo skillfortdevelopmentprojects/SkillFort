@@ -4,8 +4,6 @@
 .page-hero .container > p { margin-top: 1.25rem; max-width: 38rem; font-size: 1.15rem; color: var(--muted); }
 .page-hero .container > .page-hero__meta { font-size: 1rem; margin-top: 1rem; }
 .page-hero .button-row, .page-hero .chips { margin-top: 2rem; }
-.page-hero__windows { position: absolute; inset: 0 0 0 48%; perspective: 800px; opacity: 0.6; mask-image: linear-gradient(90deg, transparent 10%, #000 85%), linear-gradient(transparent var(--nav-height), #000 calc(var(--nav-height) + 90px)); mask-composite: intersect; }
-.page-hero__windows .windows { position: absolute; inset: -25% -8% -25% 0; width: 108%; height: 150%; transform: rotateY(-38deg); transform-origin: right; }
 
 .section--tight { padding-top: clamp(2.5rem, 5vw, 4rem); }
 .section-gap { height: var(--section); }
@@ -128,6 +126,5 @@
 @media (max-width: 860px) {
   .split, .signin__grid { grid-template-columns: minmax(0, 1fr); }
   .split--sticky > :first-child { position: static; }
-  .page-hero__windows { left: 30%; opacity: 0.16; }
 }
 @media (max-width: 640px) { .posts li, .form { grid-template-columns: minmax(0, 1fr); } }
