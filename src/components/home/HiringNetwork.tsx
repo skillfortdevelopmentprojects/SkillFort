@@ -1,6 +1,7 @@
 import { Pause, Play } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { COMPANIES, HIRING_COMPANIES } from '../../data/site';
+import { useOnScreen } from '../../hooks/useOnScreen';
 import CompanyLogo from '../CompanyLogo';
 
 /** Each lane repeats its logos this many times, enough to fill the widest screens while it loops. */
@@ -10,19 +11,12 @@ const LANES = [0, 1].map((lane) => COMPANIES.filter((_, index) => index % 2 === 
 
 /** Two endless rows of hiring companies: the first drifts right, the second drifts left. */
 export default function HiringNetwork() {
-  const section = useRef<HTMLElement>(null);
-  const [playing, setPlaying] = useState(true);
-  const [visible, setVisible] = useState(false);
-
   // Nothing moves while the section is off screen, which saves battery on phones.
-  useEffect(() => {
-    const observer = new IntersectionObserver((entries) => setVisible(entries[entries.length - 1].isIntersecting), { rootMargin: '100px' });
-    observer.observe(section.current!);
-    return () => observer.disconnect();
-  }, []);
+  const [section, onScreen] = useOnScreen<HTMLElement>();
+  const [playing, setPlaying] = useState(true);
 
   return (
-    <section ref={section} className="section section--tinted hiring" data-moving={playing && visible} aria-labelledby="companies-title">
+    <section ref={section} className="section section--tinted hiring" data-moving={playing && onScreen} aria-labelledby="companies-title">
       <div className="container">
         <div className="section-head reveal">
           <h2 id="companies-title"><span className="gold">{HIRING_COMPANIES}</span> companies in our hiring network</h2>

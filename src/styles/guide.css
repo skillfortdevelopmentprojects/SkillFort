@@ -1,0 +1,114 @@
+/* "Not sure which way to go?": a glass panel over slow golden light, with a compass that points the way */
+.guide { padding-bottom: var(--section); }
+.guide__panel { --px: 0; --py: 0; position: relative; isolation: isolate; overflow: clip; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); align-items: center; gap: clamp(1.5rem, 3vw, 3rem); padding: clamp(2rem, 4.4vw, 4rem); border: 1px solid var(--accent-line); border-radius: 36px; background: linear-gradient(140deg, var(--accent-soft), transparent 46%), var(--surface-raised); box-shadow: inset 0 1px 0 var(--glass-shine), var(--shadow); }
+.guide__copy { position: relative; }
+.guide h2 { font-size: clamp(2.1rem, 4.2vw, 3.4rem); }
+.guide h2 .gold { display: inline-block; padding-bottom: 0.08em; }
+.guide__copy p { margin: 1rem 0 1.9rem; max-width: 32rem; color: var(--muted); font-size: 1.08rem; }
+.guide__cta { box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.14), 0 18px 34px -16px var(--primary); }
+.guide .button--outline { background: var(--glass); }
+
+/* Scene: everything here only moves by transform and opacity, and rests while off screen */
+.guide__scene { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.guide__scene > * { position: absolute; }
+.guide__light { left: 34%; top: -30%; width: 70%; aspect-ratio: 1.25; background: radial-gradient(closest-side, var(--hero-glow), transparent); animation: drift 15s ease-in-out infinite alternate; }
+.guide__light--cool { left: -24%; top: 34%; width: 62%; background: radial-gradient(closest-side, var(--sky-cool), transparent); animation-duration: 19s; animation-direction: alternate-reverse; }
+/* Roads that part ways, with a soft light travelling along them */
+.guide__lines { inset: 0; overflow: hidden; background: var(--accent-soft); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 520' preserveAspectRatio='xMidYMid slice' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M-20 470C260 470 380 430 560 300S880 60 1220 40M-20 480C280 480 420 450 600 340S920 170 1220 150M-20 490C300 490 460 474 640 392S960 290 1220 268M-20 500C320 500 500 494 680 450S1000 402 1220 386M-20 510C340 510 540 512 720 500S1040 498 1220 496'/%3E%3C/svg%3E") center / cover; }
+.guide__lines::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 45%; background: linear-gradient(90deg, transparent, var(--primary), transparent); opacity: 0.7; animation: travel 9s linear infinite; }
+.guide__scene b { border-radius: 50%; background: var(--primary); box-shadow: 0 0 12px 2px var(--accent-line); animation: spark var(--time) ease-in-out infinite; }
+.guide__ball { right: 3%; bottom: 7%; width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, var(--orb-light), var(--button-to) 52%, var(--orb-dark)); box-shadow: 0 20px 26px -14px rgb(0 0 0 / 0.5); translate: calc(var(--px) * 16px) calc(var(--py) * 12px); animation: float 7s ease-in-out infinite alternate; }
+
+.cube { --size: 58px; width: var(--size); height: var(--size); perspective: 600px; translate: calc(var(--px) * -14px) calc(var(--py) * -10px); }
+.cube--large { left: 37%; top: 8%; }
+.cube--small { --size: 34px; left: 41%; bottom: 9%; translate: calc(var(--px) * 18px) calc(var(--py) * 14px); }
+.cube > div { width: 100%; height: 100%; transform-style: preserve-3d; animation: tumble 24s linear infinite; }
+.cube--small > div { animation-duration: 17s; animation-direction: reverse; }
+.cube i { position: absolute; inset: 0; border: 1px solid var(--accent-line); border-radius: 18%; background: linear-gradient(140deg, var(--glass-shine), var(--accent-soft)); }
+.cube i:nth-child(1) { transform: translateZ(calc(var(--size) / 2)); }
+.cube i:nth-child(2) { transform: rotateY(180deg) translateZ(calc(var(--size) / 2)); }
+.cube i:nth-child(3) { transform: rotateY(90deg) translateZ(calc(var(--size) / 2)); }
+.cube i:nth-child(4) { transform: rotateY(-90deg) translateZ(calc(var(--size) / 2)); }
+.cube i:nth-child(5) { transform: rotateX(90deg) translateZ(calc(var(--size) / 2)); }
+.cube i:nth-child(6) { transform: rotateX(-90deg) translateZ(calc(var(--size) / 2)); }
+
+/* Compass, with the paths standing around it */
+.guide__stage { position: relative; display: grid; place-items: center; min-width: 0; }
+.compass { --size: clamp(190px, 16.5vw, 226px); grid-area: 1 / 1; width: var(--size); height: var(--size); perspective: 900px; }
+.compass__body { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transform: rotateX(calc(24deg - var(--py) * 9deg)) rotateY(calc(var(--px) * 12deg)); transition: transform 0.5s var(--ease); }
+.compass__body::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 210deg, var(--orb-dark), var(--button-from), var(--orb-light), var(--button-to), var(--orb-dark), var(--button-from), var(--orb-dark)); box-shadow: 0 10px 0 -2px var(--orb-dark), 0 44px 50px -22px rgb(0 0 0 / 0.55); }
+.compass__dial { position: absolute; inset: 6.5%; border-radius: 50%; background: radial-gradient(circle at 34% 24%, var(--glass-shine), transparent 52%), var(--surface-raised); box-shadow: inset 0 8px 18px rgb(0 0 0 / 0.35); }
+.compass__dial::after { content: ''; position: absolute; inset: 6%; border-radius: 50%; background: repeating-conic-gradient(from -0.8deg, var(--accent-text) 0 1.6deg, transparent 1.6deg 15deg); mask: radial-gradient(closest-side, transparent 86%, #000 87%); }
+.compass__sway { position: absolute; inset: 0; transform: translateZ(26px); transform-style: preserve-3d; }
+.compass__needle { position: absolute; left: calc(50% - 6.5%); top: 16%; width: 13%; height: 68%; background: linear-gradient(90deg, var(--button-from) 50%, var(--button-to) 50%) top / 100% 50% no-repeat, linear-gradient(90deg, var(--muted) 50%, var(--text) 50%) bottom / 100% 50% no-repeat; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); transform: rotate(var(--angle, 38deg)); transition: transform 0.7s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.compass__hub { position: absolute; inset: 44%; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #fff, var(--button-from) 40%, var(--orb-dark)); transform: translateZ(32px); }
+
+.guide__paths { grid-area: 1 / 1; display: grid; grid-template-columns: repeat(2, minmax(0, 192px)); justify-content: space-between; align-content: space-between; gap: 1.5rem 0; width: 100%; min-height: 390px; }
+.guide__paths li { display: grid; align-items: center; min-width: 0; perspective: 700px; }
+.guide__paths a { display: flex; align-items: center; gap: 0.75rem; min-height: 74px; padding: 0.75rem 0.9rem; border: 1px solid var(--glass-line); border-radius: 20px; background: linear-gradient(150deg, var(--glass-shine), transparent 55%), var(--glass-strong); backdrop-filter: blur(10px); box-shadow: inset 0 1px 0 var(--glass-shine), inset 0 -4px 0 -1px var(--glass-line), 0 22px 28px -20px rgb(0 0 0 / 0.5); color: var(--text); font-weight: 600; font-size: 0.98rem; line-height: 1.25; text-decoration: none; transition: transform 0.45s var(--ease), border-color 0.35s, box-shadow 0.45s; animation: float 5.5s ease-in-out infinite alternate; }
+.guide__paths li:nth-child(3n + 2) a { animation-delay: -2.2s; }
+.guide__paths li:nth-child(3n) a { animation-delay: -4s; }
+.guide__paths span { display: grid; flex: none; place-items: center; width: 40px; height: 40px; border-radius: 13px; background: var(--accent-soft); color: var(--accent-text); transition: background-color 0.35s, color 0.35s; }
+.guide__paths a:focus-visible { border-color: var(--primary); }
+@media (hover: hover) {
+  .guide__paths a:hover { border-color: var(--primary); box-shadow: inset 0 1px 0 var(--glass-shine), inset 0 -4px 0 -1px var(--primary), 0 26px 32px -20px var(--primary); transform: translateZ(44px) rotateX(5deg); }
+  .guide__paths a:hover span { background: var(--primary); color: var(--on-primary); }
+}
+
+/* The middle pair stands a little wider than the others, so the cards curve around the compass. */
+@media (min-width: 1180px) {
+  .guide__paths li:nth-child(4n + 1), .guide__paths li:nth-child(5) { padding-left: 1.75rem; margin-right: -1.75rem; }
+  .guide__paths li:nth-child(2), .guide__paths li:nth-child(6) { padding-right: 1.75rem; margin-left: -1.75rem; }
+}
+
+.guide[data-moving='false'] :is(.guide__scene *, .guide__paths a, .compass__sway), .guide[data-moving='false'] .guide__lines::before { animation-play-state: paused; }
+@media (prefers-reduced-motion: no-preference) {
+  .compass__sway { animation: sway 6s ease-in-out infinite alternate; }
+  @supports (animation-timeline: view()) {
+    .guide__panel { animation: guide-in linear both; animation-timeline: view(); animation-range: entry 0px entry 260px; }
+    .guide__copy > * { animation: rise linear both; animation-timeline: view(); animation-range: entry 20px entry 220px; }
+    .compass { animation: compass-in linear both; animation-timeline: view(); animation-range: entry 0px entry 300px; }
+    .guide__paths li { animation: path-in linear both; animation-timeline: view(); animation-range: entry 30px entry 200px; }
+    .guide__paths li:nth-child(even) { animation-range: entry 70px entry 260px; }
+  }
+}
+@keyframes drift { from { transform: translate3d(-7%, -5%, 0) scale(0.94); } to { transform: translate3d(8%, 9%, 0) scale(1.1); } }
+@keyframes travel { from { transform: translateX(-110%); } to { transform: translateX(240%); } }
+@keyframes spark { 0%, 100% { transform: translate3d(0, 10px, 0) scale(0.7); opacity: 0.15; } 50% { transform: translate3d(8px, -16px, 0) scale(1.1); opacity: 0.8; } }
+@keyframes tumble { from { transform: rotateX(-24deg) rotateY(0); } to { transform: rotateX(336deg) rotateY(360deg); } }
+@keyframes float { from { translate: 0 4px; } to { translate: 0 -5px; } }
+@keyframes sway { from { transform: translateZ(26px) rotate(-5deg); } to { transform: translateZ(26px) rotate(5deg); } }
+@keyframes guide-in { from { opacity: 0; transform: perspective(1400px) translateY(60px) rotateX(-10deg); } }
+@keyframes compass-in { from { opacity: 0; transform: scale(0.7) rotate(-50deg); } }
+@keyframes path-in { from { opacity: 0; transform: translateY(44px) scale(0.92); } }
+
+/* Tablets and phones: everything centred, the compass first and the paths in a tidy grid below */
+@media (max-width: 1179px) {
+  .guide__panel { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; text-align: center; }
+  .guide__stage { display: contents; }
+  .compass { --size: 180px; grid-area: auto; order: -1; justify-self: center; }
+  .guide__copy p { margin-inline: auto; }
+  .guide .button-row { justify-content: center; }
+  .guide__paths { grid-area: auto; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; min-height: 0; text-align: left; }
+  .cube--large { left: 9%; top: 12%; }
+  .cube--small { left: auto; right: 12%; top: 16%; bottom: auto; }
+  .guide__ball { right: auto; left: 5%; bottom: 40%; }
+}
+@media (max-width: 699px) {
+  .guide__panel { padding: 2rem 1.1rem 1.25rem; border-radius: 28px; }
+  .compass { --size: 148px; }
+  .cube { --size: 40px; }
+  .cube--small { --size: 26px; }
+  .guide__ball { display: none; }
+  .guide__scene b:nth-of-type(even) { display: none; }
+  .guide__paths { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
+  .guide__paths li { align-items: stretch; }
+  .guide__paths a { flex-direction: column; align-items: flex-start; gap: 0.55rem; padding: 0.75rem 0.8rem 0.85rem; border-radius: 17px; font-size: 0.95rem; }
+  .guide__paths span { width: 34px; height: 34px; border-radius: 11px; }
+}
+@media (max-width: 479px) { .guide .button { width: 100%; } }
+@media (max-width: 339px) {
+  .guide__paths { grid-template-columns: minmax(0, 1fr); }
+  .guide__paths a { flex-direction: row; align-items: center; }
+  .guide .button { padding-inline: 0.6rem; }
+}
