@@ -53,6 +53,8 @@ The people and buildings in the walk to SkillFort are real photographs from Unsp
 | `../mentor/step-calendar.jpg` | photo-1654154196885-3810c262e626 by [@covene](https://unsplash.com/@covene), cropped |
 | `../mentor/step-rounds.jpg` | photo-1573497620053-ea5300f94f21 by [@wocintechchat](https://unsplash.com/@wocintechchat), cropped |
 | `../mentor/step-offer.jpg` | photo-1698047682091-782b1e5c6536 by [@resumegenius](https://unsplash.com/@resumegenius), cropped |
+| `../campus/campus.jpg` | photo-1758270705172-07b53627dfcb by [@silverkblack](https://unsplash.com/@silverkblack), cropped. A stock lecture hall, not a SkillFort campus |
+| `../campus/home.jpg` | photo-1758612214848-04e700d192ce by [@silverkblack](https://unsplash.com/@silverkblack), cropped |
 | `facade-day` | photo-1656213348062-497af8b8e685 by [@panos_kats](https://unsplash.com/@panos_kats), straightened and cropped |
 | `facade-night`, `lobby` | photo-1576242112365-49e5d83e1b31, cropped |
 

@@ -1,15 +1,14 @@
 import { useState } from 'react';
 import AdvisorBand from '../components/AdvisorBand';
-import CampusGrid from '../components/CampusGrid';
-import CompanyWall from '../components/CompanyWall';
 import CourseShowcase from '../components/home/CourseShowcase';
 import Hero from '../components/home/Hero';
+import HiringNetwork from '../components/home/HiringNetwork';
 import Journey from '../components/home/Journey';
+import LearningPlaces from '../components/home/LearningPlaces';
 import PathPicker from '../components/home/PathPicker';
 import MentorStory from '../components/home/MentorStory';
 import StoryRail from '../components/home/StoryRail';
 import { CAREER_PATHS } from '../data/paths';
-import { HIRING_COMPANIES } from '../data/site';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 export default function HomePage() {
@@ -38,25 +37,9 @@ export default function HomePage() {
 
       <StoryRail />
 
-      <section className="section section--tinted" aria-labelledby="companies-title">
-        <div className="container">
-          <div className="section-head">
-            <h2 id="companies-title">{HIRING_COMPANIES} companies in our hiring network</h2>
-            <p>Startups, product firms and multinationals. These are some of them.</p>
-          </div>
-          <CompanyWall />
-        </div>
-      </section>
+      <HiringNetwork />
 
-      <section className="section" aria-labelledby="campus-title">
-        <div className="container">
-          <div className="section-head">
-            <h2 id="campus-title">Visit a campus, or join from home</h2>
-            <p>Three campuses in Chennai and one in Bengaluru. Classes run from 8:00 AM to 10:00 PM, in person and online.</p>
-          </div>
-          <CampusGrid />
-        </div>
-      </section>
+      <LearningPlaces />
 
       <AdvisorBand />
     </>

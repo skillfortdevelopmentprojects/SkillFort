@@ -1,0 +1,71 @@
+/* Two ways to attend: a photo at the back, a glass panel over it, and a badge floating in front */
+.venues { position: relative; isolation: isolate; overflow: clip; }
+.venues::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(36% 44% at 16% 62%, var(--hero-glow), transparent 76%), radial-gradient(38% 48% at 88% 58%, var(--sky-cool), transparent 76%); }
+.venues__pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.25rem, 2.6vw, 2.25rem); }
+.venue { display: grid; min-width: 0; perspective: 1400px; }
+
+.venue__card { --px: 0; --py: 0; position: relative; display: flex; flex-direction: column; min-width: 0; padding: 12px; border: 1px solid var(--glass-line); border-radius: 32px; background: linear-gradient(155deg, var(--glass-shine), transparent 45%), var(--surface-raised); box-shadow: inset 0 1px 0 var(--glass-shine), var(--shadow); transform-style: preserve-3d; transform: rotateX(calc(var(--py) * -3.5deg)) rotateY(calc(var(--px) * 4.5deg)); transition: transform 0.45s var(--ease), border-color 0.4s, box-shadow 0.45s; }
+.venue__photo { overflow: hidden; border-radius: 22px; aspect-ratio: 16 / 10; }
+.venue__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
+.venue__badge { position: absolute; top: -21px; right: clamp(1rem, 2.2vw, 1.75rem); display: flex; align-items: center; gap: 0.45rem; padding: 0.55rem 0.95rem; border-radius: 99px; background: rgb(11 13 16 / 0.88); color: #fff; font-size: 0.93rem; font-weight: 600; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16), 0 14px 24px -12px rgb(0 0 0 / 0.6); }
+.venue__badge svg { color: #fdb700; }
+
+.venue__panel { position: relative; display: flex; flex: 1; flex-direction: column; align-items: flex-start; margin: -4.75rem 14px 14px; padding: clamp(1.25rem, 2.2vw, 1.75rem); border: 1px solid var(--glass-line); border-radius: 24px; background: linear-gradient(160deg, var(--glass-shine), transparent 40%), var(--glass-strong); backdrop-filter: blur(14px); box-shadow: 0 24px 40px -28px rgb(0 0 0 / 0.65); transition: transform 0.45s var(--ease); }
+.venue__icon { display: grid; place-items: center; width: 60px; height: 60px; margin-top: calc(-30px - clamp(1.25rem, 2.2vw, 1.75rem)); border-radius: 19px; background: linear-gradient(145deg, var(--button-from), var(--button-to)); color: #0b0d10; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), inset 0 -4px 0 rgb(0 0 0 / 0.16), 0 16px 24px -12px var(--primary); }
+.venue h3 { margin: 1rem 0 0.45rem; font-size: clamp(1.5rem, 2.4vw, 1.95rem); }
+.venue__text { color: var(--muted); }
+.venue__list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.25rem; align-self: stretch; margin: 0.9rem 0 1.35rem; }
+.venue__list li, .venue__list a { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; min-width: 0; font-weight: 600; font-size: 0.98rem; line-height: 1.3; }
+.venue__list a { flex: 1; color: var(--text); text-decoration: none; }
+.venue__list a:hover { color: var(--accent-text); text-decoration: underline; text-underline-offset: 4px; }
+.venue__list svg { flex: none; color: var(--accent-text); }
+.venue .button { margin-top: auto; }
+
+@media (hover: hover) {
+  .venue__card:hover { border-color: var(--primary); box-shadow: inset 0 1px 0 var(--glass-shine), var(--shadow-deep); transform: scale(1.012) rotateX(calc(var(--py) * -3.5deg)) rotateY(calc(var(--px) * 4.5deg)); }
+  /* Lifted only on hover, so the words stay perfectly sharp at rest. */
+  .venue__card:hover .venue__panel { transform: translateZ(30px); }
+  .venue__card:hover .venue__photo img { transform: scale(1.07) translate(calc(var(--px) * -8px), calc(var(--py) * -6px)); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .venue__badge { animation: hover-badge 5s ease-in-out infinite alternate; }
+  .venue__icon { animation: hover-icon 4.2s ease-in-out infinite alternate; }
+  .venue:last-child :is(.venue__badge, .venue__icon) { animation-delay: -2.4s; }
+  /* Entrance: the cards swing in from their own side, the second a moment later. */
+  @supports (animation-timeline: view()) {
+    .venue { animation: venue-in linear both; animation-timeline: view(); animation-range: entry 0px entry 340px; }
+    .venue:first-child { --from: -1; }
+    .venue:last-child { --from: 1; animation-range: entry 70px entry 440px; }
+  }
+}
+@keyframes hover-badge { from { translate: 0 -3px; } to { translate: 0 5px; } }
+@keyframes hover-icon { from { translate: 0 3px; } to { translate: 0 -4px; } }
+@keyframes venue-in { from { opacity: 0; transform: perspective(1400px) translate3d(calc(var(--from) * 48px), 70px, 0) rotateY(calc(var(--from) * -12deg)); } }
+
+@media (max-width: 1023px) {
+  .venue__list { grid-template-columns: 1fr; }
+  .venue__badge { padding: 0.5rem 0.8rem; font-size: 0.88rem; }
+}
+/* Tablets upright and phones: one card above the other */
+@media (max-width: 819px) {
+  .venues__pair { grid-template-columns: minmax(0, 1fr); }
+  .venue:last-child { animation-range: entry 0px entry 340px; }
+  .venue__list { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 599px) {
+  .venue__card { padding: 8px; border-radius: 26px; }
+  .venue__photo { border-radius: 19px; aspect-ratio: 4 / 3; }
+  .venue__badge { top: -19px; right: 0.9rem; padding: 0.5rem 0.8rem; font-size: 0.86rem; }
+  .venue__panel { margin: -3.5rem 6px 6px; padding: 1.2rem 1.1rem 1.1rem; border-radius: 20px; }
+  .venue__icon { width: 54px; height: 54px; margin-top: calc(-27px - 1.2rem); border-radius: 17px; }
+  .venue__list { gap: 0 0.75rem; }
+  .venue .button { width: 100%; padding-inline: 0.75rem; }
+}
+@media (max-width: 379px) { .venue__list { grid-template-columns: 1fr; } }
+/* The smallest phones have no room beside the icon, and the line above the cards already says this. */
+@media (max-width: 339px) {
+  .venue__badge { display: none; }
+  .venue .button { padding-inline: 0.5rem; white-space: normal; text-align: center; }
+  .venue .button svg { display: none; }
+}

@@ -93,5 +93,13 @@ async function mentor() {
   }
 }
 
-await Promise.all([mentor(), stories(), companies(), logos(), hero(), journey()]);
+async function campus() {
+  for (const name of ['campus', 'home']) {
+    const photo = sharp(`${SRC}/campus/${name}.jpg`);
+    await photo.clone().resize(1200).webp({ quality: 74 }).toFile(`${OUT}/learn-${name}.webp`);
+    await photo.clone().resize(640).webp({ quality: 72 }).toFile(`${OUT}/learn-${name}-small.webp`);
+  }
+}
+
+await Promise.all([campus(), mentor(), stories(), companies(), logos(), hero(), journey()]);
 console.log('Assets written to', OUT);

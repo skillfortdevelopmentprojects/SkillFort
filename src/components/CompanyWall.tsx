@@ -1,14 +1,10 @@
-import type { CSSProperties } from 'react';
 import { COMPANIES } from '../data/site';
+import CompanyLogo from './CompanyLogo';
 
 export default function CompanyWall() {
   return (
     <ul className="companies">
-      {COMPANIES.map(({ key, name, src }) => (
-        <li key={key}>
-          <span role="img" aria-label={name} style={{ '--logo': `url("${src}")` } as CSSProperties} />
-        </li>
-      ))}
+      {COMPANIES.map((company) => <li key={company.key}><CompanyLogo company={company} /></li>)}
     </ul>
   );
 }
