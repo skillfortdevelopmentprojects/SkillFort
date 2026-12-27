@@ -26,9 +26,6 @@ export default function Hero({ onChoosePath }: { onChoosePath: (id: string) => v
             Placement in{' '}
             <span className="hero__days">
               <span className="gold">45 Days</span>
-              <svg className="hero__spark" viewBox="0 0 40 38" aria-hidden="true">
-                <path pathLength={1} d="M4 30 18 5M18 34l7-12M29 25l6-10" />
-              </svg>
             </span>
           </h1>
           <p className="hero__tagline">{TODAY}, <span className="gold">{TOMORROW}.</span></p>
