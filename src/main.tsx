@@ -16,6 +16,7 @@ import './styles/courses.css';
 import './styles/stories.css';
 import './styles/hiring.css';
 import './styles/venues.css';
+import './styles/branches.css';
 import './styles/guide.css';
 import './styles/footer.css';
 import './styles/quick.css';

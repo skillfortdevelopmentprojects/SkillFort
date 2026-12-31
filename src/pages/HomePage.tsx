@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import AdvisorBand from '../components/AdvisorBand';
+import Branches from '../components/home/Branches';
 import CourseShowcase from '../components/home/CourseShowcase';
 import Hero from '../components/home/Hero';
 import HiringNetwork from '../components/home/HiringNetwork';
@@ -40,6 +41,8 @@ export default function HomePage() {
       <HiringNetwork />
 
       <LearningPlaces />
+
+      <Branches />
 
       <AdvisorBand />
     </>
