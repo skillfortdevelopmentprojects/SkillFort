@@ -1,15 +1,18 @@
 import { lazy } from 'react';
 import { Navigate, Route, Routes, useParams } from 'react-router-dom';
 import SiteLayout from './components/SiteLayout';
-import { ROUTES } from './lib/routes';
+import { courseHref, ROUTES } from './lib/routes';
 import HomePage from './pages/HomePage';
 
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const AdvisorPage = lazy(() => import('./pages/AdvisorPage'));
 const BlogPostPage = lazy(() => import('./pages/BlogPostPage'));
 const BlogsPage = lazy(() => import('./pages/BlogsPage'));
+const CartPage = lazy(() => import('./pages/CartPage'));
+const CheckoutPage = lazy(() => import('./pages/CheckoutPage'));
 const ChallengesPage = lazy(() => import('./pages/ChallengesPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
+const CourseDetailPage = lazy(() => import('./pages/CourseDetailPage'));
 const FaqPage = lazy(() => import('./pages/FaqPage'));
 const FreeLearningPage = lazy(() => import('./pages/FreeLearningPage'));
 const MasterClassPage = lazy(() => import('./pages/MasterClassPage'));
@@ -19,10 +22,10 @@ const SignInPage = lazy(() => import('./pages/SignInPage'));
 const StoriesPage = lazy(() => import('./pages/StoriesPage'));
 const WhyPage = lazy(() => import('./pages/WhyPage'));
 
-/** Course addresses from the previous site now open the matching card on the programs page. */
+/** Course addresses from the previous site. */
 function OldCourseRedirect() {
   const { slug } = useParams();
-  return <Navigate to={`${ROUTES.programs}#${slug}`} replace />;
+  return <Navigate to={courseHref(slug!)} replace />;
 }
 
 export default function App() {
@@ -43,6 +46,9 @@ export default function App() {
         <Route path={ROUTES.why} element={<WhyPage />} />
         <Route path={ROUTES.signIn} element={<SignInPage />} />
         <Route path={ROUTES.advisor} element={<AdvisorPage />} />
+        <Route path={`${ROUTES.programs}/:slug`} element={<CourseDetailPage />} />
+        <Route path={ROUTES.cart} element={<CartPage />} />
+        <Route path={ROUTES.checkout} element={<CheckoutPage />} />
         <Route path="/courses" element={<Navigate to={ROUTES.programs} replace />} />
         <Route path="/courses/:slug" element={<OldCourseRedirect />} />
         <Route path="/learn/*" element={<Navigate to={ROUTES.freeLearning} replace />} />

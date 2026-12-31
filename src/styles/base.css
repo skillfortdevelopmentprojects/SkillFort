@@ -6,7 +6,7 @@ body { background: var(--background); color: var(--text); font-family: var(--fon
 /* Browsers without "clip" (Safari before 16, Samsung Internet before 15) would let the page slide sideways. */
 @supports not (overflow: clip) {
   body { overflow-x: hidden; }
-  .hero, .journey__stage, .courses, .stories, .hiring, .lane, .guide__panel, .venues, .branches, .page-hero, .footer { overflow: hidden; }
+  .hero, .journey__stage, .stories, .hiring, .lane, .guide__panel, .venues, .branches, .page-hero, .footer { overflow: hidden; }
 }
 img, svg { display: block; max-width: 100%; }
 img { height: auto; }
@@ -67,7 +67,7 @@ main:focus { outline: none; }
   .tilt:hover::before { opacity: 1; }
   .tilt > * { transition: transform 0.4s var(--ease); }
   .tilt:hover > * { transform: translateZ(14px); }
-  .tilt:hover > :is(.icon-tile, .program__top, .card-title) { transform: translateZ(32px); }
+  .tilt:hover > :is(.icon-tile, .card-title) { transform: translateZ(32px); }
 }
 
 .chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }

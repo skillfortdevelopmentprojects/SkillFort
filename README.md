@@ -27,16 +27,46 @@ npm run assets     # regenerate web images from /external
 
 To add a navigation item, edit `src/data/navigation.ts`. The desktop menus, mobile drawer and footer all read from it.
 
+## Courses, cart and wishlist
+
+Every course lives once, in `src/data/programs.ts`. A course's `badge` also puts it in the Trending or Hot & New row; "Recommended for you" is worked out in `src/lib/recommend.ts` from the visitor's starting point and saved courses.
+
+Fees are in `src/data/fees.json`, in rupees. **They are stand-ins: every course is set to 45,000, reduced from 60,000.** Replace them before going live, use `original` only for a price the course was really sold at, and then set `placeholder` to `false`, which also lets search engines read the fees. A course left out of the file cannot be bought and shows "Ask for fee".
+
+Ratings, trainers and student reviews go in `src/data/courseFacts.ts`, which has an example at the top. It is empty because SkillFort has not supplied them. Whatever is entered appears on the cards, the course page and the cart, and in the data for search engines.
+
+Each course has its own page at `/programs/<slug>` (`src/pages/CourseDetailPage.tsx`). The syllabus on it is in `src/data/syllabus.ts`, as published on skillfortinstitute.com.
+
+For a course photo, put `<slug>.jpg` in `external/courses` and run `npm run assets courses`.
+
+The cart and wishlist are kept in the visitor's browser (`src/lib/shop.ts`).
+
+## Accounts and orders
+
+`server/api.mjs` holds accounts, sessions and orders in a SQLite file (`.data/skillfort.db`). It needs Node 24 or later, has no other dependencies, and runs by itself with `npm run dev` and `npm run preview`. It reads the fees from `fees.json` and refuses an order whose total does not match.
+
+There is no online payment. An order is saved as "payment due", and the team calls the learner to take the payment.
+
+On a live site, run `npm run server` on a host with a permanent disk. Vercel's functions do not keep files, so the database cannot live there. Then forward `/api/` on the site's own domain to that server, so the sign-in cookie works, and build the site with `VITE_ACCOUNTS_API=/api`. Until that is set, the live site says accounts are not open yet and offers an enrolment request instead.
+
+Settings for the server:
+
+- `PORT` (8787), `DATABASE_FILE` (`.data/skillfort.db`) and `FEES_FILE` (`src/data/fees.json`).
+- `SITE_ORIGIN`: the site's address, such as `https://example.com`. Separate several with commas.
+- `TRUST_PROXY=1`: set it only when the server is reached through your own proxy. It marks the cookie as HTTPS-only and reads the visitor's address from the proxy.
+- `ORDER_WEBHOOK_URL`: receives each new order as a JSON POST. Without it, orders are only in the database.
+
 ## Settings
 
 Copy `.env.example` to `.env`.
 
 - `VITE_ENQUIRY_ENDPOINT`: receives every enquiry form as a JSON POST. When empty, forms open the visitor's email app instead.
-- `VITE_PORTAL_URL`: learner portal address. When empty, the Sign In page explains that online sign-in is not available yet.
+- `VITE_PORTAL_URL`: learner portal address. When set, the Sign In page also links to it.
+- `VITE_ACCOUNTS_API`: address of the accounts and orders server. See above.
 
 ## Hosting
 
-The site is a single-page app, so the server must return `index.html` for unknown paths. `public/_redirects` (Netlify, Cloudflare Pages) and `public/.htaccess` (Apache) already do this.
+The site is a single-page app, so the server must return `index.html` for unknown paths. `vercel.json` (Vercel), `public/_redirects` (Netlify, Cloudflare Pages) and `public/.htaccess` (Apache) already do this.
 
 ## Photo credits
 
@@ -59,6 +89,24 @@ The people and buildings in the walk to SkillFort are real photographs from Unsp
 | `../campus/home.jpg` | photo-1758612214848-04e700d192ce by [@silverkblack](https://unsplash.com/@silverkblack), cropped |
 | `facade-day` | photo-1656213348062-497af8b8e685 by [@panos_kats](https://unsplash.com/@panos_kats), straightened and cropped |
 | `facade-night`, `lobby` | photo-1576242112365-49e5d83e1b31, cropped |
+| `../courses/ai-java-full-stack.jpg` | photo-1621857768404-fc6a3babee48 by [@ofspace](https://unsplash.com/@ofspace), cropped |
+| `../courses/ai-python-full-stack.jpg` | photo-1573495612937-f01934eeaaa7 by [@wocintechchat](https://unsplash.com/@wocintechchat), cropped |
+| `../courses/mern-mean.jpg` | photo-1681164315014-06bf36b2597a by [@ofspace](https://unsplash.com/@ofspace), cropped |
+| `../courses/dotnet-php.jpg` | photo-1583508915901-b5f84c1dcde1 by [@lukepeters](https://unsplash.com/@lukepeters), cropped |
+| `../courses/data-engineering.jpg` | photo-1573164713988-8665fc963095 by [@wocintechchat](https://unsplash.com/@wocintechchat), cropped |
+| `../courses/data-analyst.jpg` | photo-1758691736483-5f600b509962 by [@silverkblack](https://unsplash.com/@silverkblack), cropped |
+| `../courses/data-science.jpg` | photo-1581091877018-dac6a371d50f by [@thisisengineering](https://unsplash.com/@thisisengineering), cropped |
+| `../courses/oracle.jpg` | photo-1580894908361-967195033215 by [@thisisengineering](https://unsplash.com/@thisisengineering), cropped |
+| `../courses/snowflake.jpg` | photo-1573166755916-ef92a6806ab3 by [@wocintechchat](https://unsplash.com/@wocintechchat), cropped |
+| `../courses/ai-ml.jpg` | photo-1581091226825-a6a2a5aee158 by [@thisisengineering](https://unsplash.com/@thisisengineering), cropped |
+| `../courses/gen-ai.jpg` | photo-1603969409447-ba86143a03f6 by [@firosnv](https://unsplash.com/@firosnv), cropped |
+| `../courses/agentic-ai.jpg` | photo-1653564142033-ab3532091515 by [@writecodenow](https://unsplash.com/@writecodenow), cropped |
+| `../courses/devops-aws.jpg` | photo-1674483699209-25fb6d962119 by [@irzvn_](https://unsplash.com/@irzvn_), cropped |
+| `../courses/cyber-security.jpg` | photo-1719400471588-575b23e27bd7 by [@abusaeid01](https://unsplash.com/@abusaeid01), cropped |
+| `../courses/playwright-genai.jpg` | photo-1654262609484-76d1a8f3b016 by [@kelumchathu](https://unsplash.com/@kelumchathu), cropped |
+| `../courses/rpa.jpg` | photo-1581093804475-577d72e38aa0 by [@thisisengineering](https://unsplash.com/@thisisengineering), cropped |
+| `../courses/sap.jpg` | photo-1758691737124-05c5bffe46f0 by [@silverkblack](https://unsplash.com/@silverkblack), cropped |
+| `../courses/digital-marketing.jpg` | photo-1758873268695-1b55590e507a by [@silverkblack](https://unsplash.com/@silverkblack), cropped |
 
 The build supports browsers from 2021 on (`build.target` in `vite.config.ts`). Raising it makes older iPhones ignore the phone layouts, so check there first.
 

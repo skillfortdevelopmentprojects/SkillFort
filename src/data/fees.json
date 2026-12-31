@@ -1,0 +1,23 @@
+{
+  "placeholder": true,
+  "courses": {
+    "ai-java-full-stack": { "current": 45000, "original": 60000 },
+    "ai-python-full-stack": { "current": 45000, "original": 60000 },
+    "mern-mean": { "current": 45000, "original": 60000 },
+    "dotnet-php": { "current": 45000, "original": 60000 },
+    "data-engineering": { "current": 45000, "original": 60000 },
+    "data-analyst": { "current": 45000, "original": 60000 },
+    "data-science": { "current": 45000, "original": 60000 },
+    "oracle": { "current": 45000, "original": 60000 },
+    "snowflake": { "current": 45000, "original": 60000 },
+    "ai-ml": { "current": 45000, "original": 60000 },
+    "gen-ai": { "current": 45000, "original": 60000 },
+    "agentic-ai": { "current": 45000, "original": 60000 },
+    "devops-aws": { "current": 45000, "original": 60000 },
+    "cyber-security": { "current": 45000, "original": 60000 },
+    "playwright-genai": { "current": 45000, "original": 60000 },
+    "rpa": { "current": 45000, "original": 60000 },
+    "sap": { "current": 45000, "original": 60000 },
+    "digital-marketing": { "current": 45000, "original": 60000 }
+  }
+}

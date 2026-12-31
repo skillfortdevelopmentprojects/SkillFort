@@ -2,6 +2,7 @@ import { ChevronDown, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { isItemActive, NAV_ITEMS, type NavItem } from '../../data/navigation';
+import { useSession } from '../../lib/account';
 import { ROUTES } from '../../lib/routes';
 import Logo from '../Logo';
 
@@ -13,6 +14,7 @@ interface DrawerProps {
 /** Slide-in navigation. A native modal dialog supplies focus trapping, Escape and an inert page behind it. */
 export default function MobileDrawer({ open, onClose }: DrawerProps) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const { user } = useSession();
 
   useEffect(() => {
     const element = dialog.current;
@@ -59,7 +61,7 @@ export default function MobileDrawer({ open, onClose }: DrawerProps) {
         </nav>
         <div className="drawer__actions">
           <Link to={ROUTES.advisor} className="button button--primary" onClick={onClose}>Get a Career Advisor</Link>
-          <Link to={ROUTES.signIn} className="button button--outline" onClick={onClose}>Sign In</Link>
+          <Link to={ROUTES.signIn} className="button button--outline" onClick={onClose}>{user ? 'My Account' : 'Sign In'}</Link>
         </div>
       </div>
     </dialog>

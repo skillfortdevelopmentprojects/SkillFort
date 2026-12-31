@@ -1,0 +1,132 @@
+/* A course's own page: navy banner, a price card that stays in view, and the details beside it. */
+/* The menu bar's text follows the theme, so the navy starts below it. */
+.detail { padding-top: var(--nav-height); }
+.detail__banner { position: relative; overflow: hidden; padding: clamp(1.25rem, 3vw, 2.75rem) 0 clamp(3rem, 6vw, 5rem); background: #0f1a31; color: #fff; }
+.detail__banner .course__photo img { opacity: 0.42; }
+.detail__banner::before { content: ''; position: absolute; z-index: 1; top: 0; right: 0; bottom: 0; left: 0; background: radial-gradient(38% 80% at 8% 100%, rgb(253 183 0 / 0.16), transparent 75%), linear-gradient(90deg, #0f1a31 30%, rgb(15 26 49 / 0.82) 60%, rgb(15 26 49 / 0.5)); }
+.detail__banner::after { content: ''; position: absolute; z-index: 1; right: 0; bottom: 0; left: 0; height: 4px; background: linear-gradient(90deg, #fdb700, #ffe08a 45%, rgb(253 183 0 / 0)); }
+.detail__banner .container { position: relative; z-index: 2; }
+.detail__intro { max-width: calc(100% - 440px); }
+.detail__intro nav { display: flex; flex-wrap: wrap; align-items: center; margin-bottom: 0.9rem; font-weight: 600; }
+.detail__intro nav a { display: inline-flex; align-items: center; min-height: 44px; color: #ffd257; text-decoration: none; }
+.detail__intro nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.detail__intro nav svg { margin: 0 0.5rem; color: #b8c3d9; }
+.detail__intro h1 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); }
+.detail__lead { max-width: 36rem; margin: 1rem 0 1.3rem; color: #dbe2f0; font-size: clamp(1.06rem, 1.5vw, 1.25rem); }
+.detail__intro .course__badge { padding: 0.35rem 0.8rem; font-size: 0.9rem; }
+.detail__intro .course__badge[data-badge='Premium'], .detail__intro .course__badge[data-badge='Trending'] { background: rgb(253 183 0 / 0.18); color: #ffd257; }
+.detail__intro .rating { margin-top: 1rem; color: #dbe2f0; font-size: 1.02rem; }
+.detail__intro .rating strong, .detail__intro .stars { color: #ffc93c; }
+.detail__facts { display: flex; flex-wrap: wrap; margin-top: 1.3rem; }
+.detail__facts li { display: flex; align-items: center; margin: 0 1.5rem 0.5rem 0; font-weight: 600; }
+.detail__facts svg { flex: none; margin-right: 0.5rem; color: #fdb700; }
+.detail__google { display: flex; align-items: center; margin-top: 0.35rem; color: #b8c3d9; font-size: 0.95rem; }
+.detail__google svg { flex: none; margin-right: 0.5rem; color: #fdb700; }
+
+.detail__body { display: grid; grid-template-columns: minmax(0, 1fr) 380px; column-gap: 60px; align-items: start; }
+.detail__main { grid-column: 1; grid-row: 1; min-width: 0; padding: clamp(2rem, 4vw, 3.25rem) 0 clamp(2.5rem, 5vw, 4.5rem); }
+.detail__main > section { transition: opacity 0.6s var(--ease), transform 0.7s var(--ease); }
+.detail__main > section[data-shown='false'] { opacity: 0; transform: translateY(36px); }
+.detail__main > section + section { margin-top: clamp(2.25rem, 4vw, 3.25rem); }
+.detail__main h2 { margin-bottom: 1rem; font-size: clamp(1.5rem, 2.5vw, 1.95rem); }
+.detail__main h3 { font-size: 1.12rem; }
+.detail__main section > p { max-width: 44rem; color: var(--muted); }
+.detail__main section > p + p { margin-top: 0.75rem; }
+.detail__learn { padding: clamp(1.3rem, 3vw, 2rem); border: 1px solid var(--accent-line); border-radius: 22px; background: linear-gradient(140deg, var(--accent-soft), transparent 55%), var(--surface-raised); }
+.detail__learn li { display: flex; align-items: flex-start; font-weight: 500; }
+.detail__learn li + li { margin-top: 0.8rem; }
+.detail__learn svg { flex: none; margin: 0.2rem 0.8rem 0 0; color: var(--accent-text); }
+
+.modules__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 0.5rem; }
+.modules__bar p { margin-right: 1rem; color: var(--muted); }
+.modules { overflow: hidden; border: 1px solid var(--border); border-radius: 18px; }
+.modules details + details { border-top: 1px solid var(--border); }
+.modules summary { display: flex; align-items: center; min-height: 62px; padding: 0.75rem 1.15rem; background: var(--surface); cursor: pointer; list-style: none; transition: background-color 0.2s; }
+.modules summary::-webkit-details-marker { display: none; }
+.modules summary:hover { background: var(--accent-soft); }
+.modules summary:focus-visible { outline: 3px solid var(--primary); outline-offset: -3px; border-radius: 18px; }
+.modules summary svg { flex: none; margin-right: 0.8rem; color: var(--accent-text); transition: transform 0.3s var(--ease); }
+.modules details[open] summary svg { transform: rotate(180deg); }
+.modules summary strong { flex: 1; min-width: 0; font-family: var(--font-heading); }
+.modules summary span { flex: none; margin-left: 1rem; color: var(--muted); font-size: 0.92rem; }
+.modules ul { padding: 0.6rem 1.15rem; border-top: 1px solid var(--border); background: var(--surface-raised); }
+.modules li { display: flex; align-items: flex-start; padding: 0.55rem 0; }
+.modules li svg { flex: none; margin: 0.25rem 0.8rem 0 0.1rem; color: var(--muted); }
+
+.detail__chips { display: flex; flex-wrap: wrap; margin-right: -0.6rem; }
+.detail__chips li { margin: 0 0.6rem 0.6rem 0; padding: 0.5rem 0.95rem; border: 1px solid var(--accent-line); border-radius: 12px; background: var(--accent-soft); font-weight: 600; font-size: 0.95rem; }
+.detail__chips--plain li { border-color: var(--border); background: var(--surface); font-weight: 500; }
+.detail__main .detail__chips + h3 { margin: 0.9rem 0 0.8rem; }
+.detail__trainer { display: flex; align-items: flex-start; padding: 1.35rem; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); }
+.detail__trainer > span { display: grid; flex: none; place-items: center; width: 64px; height: 64px; margin-right: 1.2rem; border-radius: 18px; background: linear-gradient(150deg, #24365a, #101a30); color: #fdb700; }
+.detail__trainer p { margin-top: 0.3rem; color: var(--muted); }
+.detail__trainer p strong { color: var(--text); font-weight: 600; }
+.detail__reviews { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+.detail__reviews li { padding: 1.25rem; border: 1px solid var(--border); border-radius: 18px; background: var(--surface-raised); }
+.detail__reviews blockquote { margin: 0.6rem 0 0.8rem; color: var(--muted); }
+.detail__stories { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; }
+.detail__stories li { overflow: hidden; border: 1px solid var(--border); border-radius: 16px; }
+.detail__stories img { display: block; width: 100%; height: auto; transition: transform 0.6s var(--ease); }
+.detail__stories + .text-link { margin-top: 0.6rem; }
+.detail__more { padding-top: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--border); }
+
+/* The price card rises into the banner. */
+.buy { grid-column: 2; grid-row: 1; z-index: 3; min-width: 0; margin-top: -290px; margin-bottom: 3rem; overflow: hidden; border: 1px solid var(--border); border-radius: 24px; background: var(--surface-raised); box-shadow: var(--shadow-deep); }
+.buy .course__media { border-radius: 0; }
+.buy__body { padding: 1.35rem 1.4rem 0.7rem; }
+.buy .price { margin-bottom: 0.9rem; }
+.buy .price strong { font-size: 2rem; }
+.buy .price s { font-size: 1.05rem; }
+.buy .price b { padding: 0.2rem 0.6rem; font-size: 0.9rem; }
+.buy .price > span:not(.sr-only) { flex-basis: 100%; margin: 0.25rem 0 0; }
+.buy__modes { display: flex; margin-bottom: 1.1rem; }
+.buy__modes li { flex: 1; justify-content: center; padding: 0.5rem; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); font-weight: 700; }
+.buy__modes li + li { margin-left: 0.6rem; }
+.buy .buy__offline { margin-top: 0.7rem; background: #18243a; color: #fff; }
+.buy .buy__offline:hover { background: #24365a; }
+[data-theme='dark'] .buy .buy__offline { background: #2a3b5e; }
+.buy__includes { margin-top: 0.2rem; }
+.buy__row { display: flex; margin-bottom: 0.7rem; }
+.buy__row .button { flex: 1; min-width: 0; margin-right: 0.7rem; }
+.buy .button { width: 100%; }
+.buy__save { display: grid; flex: none; place-items: center; width: 54px; min-height: 52px; border: 1.5px solid var(--border); border-radius: 12px; transition: border-color 0.2s, color 0.2s; }
+.buy__save:hover { border-color: var(--primary); }
+.buy__save[aria-pressed='true'] { color: #d92d20; }
+[data-theme='dark'] .buy__save[aria-pressed='true'] { color: #ff7b6e; }
+.buy h2 { margin: 1.2rem 0 0.5rem; font-size: 1.05rem; }
+.buy li { display: flex; align-items: flex-start; padding: 0.27rem 0; color: var(--muted); font-size: 0.95rem; }
+.buy li svg { flex: none; margin: 0.2rem 0.7rem 0 0; color: var(--accent-text); }
+.buy__foot { display: flex; align-items: center; justify-content: space-between; margin-top: 0.7rem; padding-top: 0.45rem; border-top: 1px solid var(--border); }
+
+@media (hover: hover) and (pointer: fine) {
+  .buy:hover .course__photo img, .detail__stories li:hover img { transform: scale(1.05); }
+}
+@media (min-width: 1000px) and (min-height: 940px) { .buy { position: sticky; top: calc(var(--nav-height) + 1rem); } }
+@media (max-width: 1179px) {
+  .detail__body { grid-template-columns: minmax(0, 1fr) 340px; column-gap: 36px; }
+  .detail__intro { max-width: calc(100% - 376px); }
+}
+@media (max-width: 999px) {
+  .detail__body { grid-template-columns: minmax(0, 1fr); }
+  .detail__intro { max-width: none; }
+  .detail__banner::before { background: linear-gradient(90deg, rgb(15 26 49 / 0.94), rgb(15 26 49 / 0.72)); }
+  .detail__main, .buy { grid-column: 1; grid-row: auto; }
+  .buy { margin: -2rem 0 0; }
+}
+/* On a tablet the photo sits beside the price. */
+@media (min-width: 700px) and (max-width: 999px) {
+  .buy { display: flex; }
+  .buy .course__media { width: 42%; height: auto; padding: 0; }
+  .buy__body { flex: 1; min-width: 0; }
+}
+@media (max-width: 699px) {
+  .detail__stories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .detail__reviews { grid-template-columns: minmax(0, 1fr); }
+  .detail__facts li { margin-right: 1.1rem; }
+}
+@media (max-width: 339px) { .buy .button { padding-inline: 0.4rem; } }
+@media (max-width: 419px) {
+  .detail__trainer { display: block; }
+  .detail__trainer > span { margin: 0 0 0.9rem; }
+  .buy__body { padding: 1.1rem 1.05rem 0.5rem; }
+}

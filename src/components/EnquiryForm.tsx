@@ -16,6 +16,8 @@ interface EnquiryFormProps {
   selects?: SelectField[];
   messageLabel: string;
   messageRequired?: boolean;
+  /** Facts to send along with what the visitor typed. */
+  details?: Record<string, string>;
 }
 
 type Errors = Partial<Record<string, string>>;
@@ -31,7 +33,7 @@ function validate(data: FormData, messageRequired: boolean): Errors {
   return errors;
 }
 
-export default function EnquiryForm({ subject, submitLabel, selects = [], messageLabel, messageRequired = false }: EnquiryFormProps) {
+export default function EnquiryForm({ subject, submitLabel, selects = [], messageLabel, messageRequired = false, details }: EnquiryFormProps) {
   const id = useId();
   const form = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<Errors>({});
@@ -53,6 +55,7 @@ export default function EnquiryForm({ subject, submitLabel, selects = [], messag
       Email: String(data.get('email')),
     };
     for (const select of selects) fields[select.label] = String(data.get(select.name));
+    Object.assign(fields, details);
     fields.Message = String(data.get('message'));
 
     setStatus('sending');

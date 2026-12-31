@@ -53,3 +53,16 @@ export const STORIES = RECORDS.map((story) => ({
   poster: posters[`../assets/stories/${story.slug}.webp`],
   alt: `${story.name}, placed at ${story.company} as ${story.role}. Package ${story.lpa} LPA. ${story.degree}, ${story.year} passout.`,
 })).sort((a, b) => b.lpa - a.lpa);
+
+/** Job titles that each course prepares for. The posters do not say which course someone took, so neither does the page. */
+const JOBS: Record<string, RegExp> = {
+  'ai-java-full-stack': /java/i,
+  'data-engineering': /data engineer/i,
+  'data-analyst': /business intel/i,
+  oracle: /sql/i,
+  snowflake: /snowflake|data engineer/i,
+  'devops-aws': /devops/i,
+  'playwright-genai': /test|qa|quality/i,
+};
+
+export const storiesFor = (slug: string) => STORIES.filter(({ role }) => JOBS[slug]?.test(role)).slice(0, 4);

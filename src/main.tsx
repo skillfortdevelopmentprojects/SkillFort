@@ -13,6 +13,8 @@ import './styles/mentor.css';
 import './styles/home.css';
 import './styles/pages.css';
 import './styles/courses.css';
+import './styles/detail.css';
+import './styles/shop.css';
 import './styles/stories.css';
 import './styles/hiring.css';
 import './styles/venues.css';

@@ -122,6 +122,25 @@ async function paths() {
   await save('upskill', `${OUT}/student.webp`);
 }
 
-if (!process.argv.includes('paths')) await Promise.all([campus(), mentor(), stories(), companies(), logos(), hero(), journey()]);
-await paths();
+// Course photos, all cropped to 16:9, in AVIF and WebP with a JPEG that every browser can show.
+async function courses() {
+  fs.mkdirSync(`${OUT}/courses`, { recursive: true });
+  await Promise.all(
+    fs.readdirSync(`${SRC}/courses`).map(async (file) => {
+      for (const width of [400, 800]) {
+        const photo = sharp(`${SRC}/courses/${file}`).resize({ width, height: (width * 9) / 16, fit: 'cover' });
+        const out = `${OUT}/courses/${slug(file)}`;
+        await photo.clone().avif({ quality: 50, effort: 6 }).toFile(`${out}-${width}.avif`);
+        await photo.clone().webp({ quality: 72 }).toFile(`${out}-${width}.webp`);
+        if (width === 400) await photo.clone().jpeg({ quality: 74, mozjpeg: true }).toFile(`${out}.jpg`);
+      }
+    }),
+  );
+}
+
+// "npm run assets paths" or "npm run assets courses" makes only those.
+const only = process.argv[2];
+if (!only) await Promise.all([campus(), mentor(), stories(), companies(), logos(), hero(), journey()]);
+if (!only || only === 'paths') await paths();
+if (!only || only === 'courses') await courses();
 console.log('Assets written to', OUT);
