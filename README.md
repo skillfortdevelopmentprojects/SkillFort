@@ -17,6 +17,8 @@ npm run assets     # regenerate web images from /external
 | `src/data` | All site content: navigation, courses, career paths, stories, campuses, FAQs, blogs, quizzes |
 | `src/components/navbar` | Navbar, dropdown and mega menu (`NavMenu`), mobile drawer, theme toggle |
 | `src/components/home` | Home page sections |
+| `src/components/SiteLayout.tsx` | What every page shares: navbar, branch map, footer and contact button |
+| `src/components/branches` | The branch map shown above the footer on every page |
 | `src/components/home/Hero.tsx` | The first screen. `PlacementBoard.tsx` is its floating dashboard |
 | `src/components/home/Journey.tsx` | The scroll-driven walk below it. `drawJourney.ts` holds the timing and where people stand, `src/data/journeyProfiles.ts` the five profiles |
 | `src/pages` | One file per route. Paths are defined in `src/lib/routes.ts` |

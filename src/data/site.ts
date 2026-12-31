@@ -34,7 +34,6 @@ export interface Campus {
   address: string;
   phone: string;
   /** Google Maps share link for the exact place. */
-  map: string;
   /** Pin position, name and id of the campus's own Google Business listing. */
   lat: number;
   lng: number;
@@ -49,10 +48,10 @@ export const directionsHref = ({ listing, placeId }: Campus) =>
   `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(listing)}&destination_place_id=${placeId}`;
 
 export const CAMPUSES: Campus[] = [
-  { id: 'omr-coding', name: 'OMR Coding Campus', area: 'Navalur', city: 'Chennai', address: '4th Floor, Alpha Block, SSPDL Alpha City, Rajiv Gandhi Salai, Navalur, Chennai 600130', phone: '+91 93449 93939', map: 'https://share.google/OsLplYMiKPGFHn87a', lat: 12.8421897, lng: 80.2266023, listing: 'SkillFort Development, Navalur, Chennai', placeId: 'ChIJT6S2ik9bUjoRlxrBGGpzQO0', hours: [['Mon to Fri', '10 AM to 8 PM'], ['Saturday', '10 AM to 5 PM'], ['Sunday', 'Closed']] },
-  { id: 'omr-no-coding', name: 'OMR No Coding Campus', area: 'Navalur', city: 'Chennai', address: '1st Floor, 3/110, Rajiv Gandhi Salai, Navalur, Chennai 600130', phone: '+91 93449 93939', map: 'https://share.google/7tTLJ25HQt4E6Qhp1', lat: 12.8480699, lng: 80.2263296, listing: 'SkillFort Software Training & Placement, Navalur, Chennai', placeId: 'ChIJXeyP6DlbUjoR-BtjP9OTqp0', hours: [['Mon to Sat', '9 AM to 8:30 PM'], ['Wednesday', 'Closes at 8 PM'], ['Sunday', 'Closed']] },
-  { id: 'velachery', name: 'Velachery Campus', area: 'Velachery', city: 'Chennai', address: '29/1, 1st Floor, above Basics Showroom, Tansi Nagar 1st Main Road, Taramani Link Road, Velachery, Chennai 600042', phone: '+91 91599 59934', map: 'https://share.google/NkPWfQtVHTBP9Uyg5', lat: 12.9773072, lng: 80.2228306, listing: 'Skillfort Velachery, Chennai', placeId: 'ChIJ2QotWyJdUjoRh_0OhICpGFw', hours: [['Mon to Sat', '10 AM to 7 PM'], ['Sunday', 'Closed']] },
-  { id: 'bangalore', name: 'Bangalore Campus', area: 'Marathahalli', city: 'Bengaluru', address: 'No. 301, Third Floor, Sigma Arcade Building, next to Thulasi Theatre Road, Marathahalli, Bengaluru 560037', phone: '+91 99647 99648', map: 'https://share.google/CCbuZBM7uKm24xqBZ', lat: 12.9567553, lng: 77.6981908, listing: 'SkillFort Bengaluru, Marathahalli', placeId: 'ChIJ8V16MsUTrjsRoNYrnwUesQM', hours: [['Mon to Fri', '10 AM to 7 PM'], ['Saturday', '10 AM to 5 PM'], ['Sunday', 'Closed']] },
+  { id: 'omr-coding', name: 'OMR Coding Campus', area: 'Navalur', city: 'Chennai', address: '4th Floor, Alpha Block, SSPDL Alpha City, Rajiv Gandhi Salai, Navalur, Chennai 600130', phone: '+91 93449 93939', lat: 12.8421897, lng: 80.2266023, listing: 'SkillFort Development, Navalur, Chennai', placeId: 'ChIJT6S2ik9bUjoRlxrBGGpzQO0', hours: [['Mon to Fri', '10 AM to 8 PM'], ['Saturday', '10 AM to 5 PM'], ['Sunday', 'Closed']] },
+  { id: 'omr-no-coding', name: 'OMR No Coding Campus', area: 'Navalur', city: 'Chennai', address: '1st Floor, 3/110, Rajiv Gandhi Salai, Navalur, Chennai 600130', phone: '+91 93449 93939', lat: 12.8480699, lng: 80.2263296, listing: 'SkillFort Software Training & Placement, Navalur, Chennai', placeId: 'ChIJXeyP6DlbUjoR-BtjP9OTqp0', hours: [['Mon to Sat', '9 AM to 8:30 PM'], ['Wednesday', 'Closes at 8 PM'], ['Sunday', 'Closed']] },
+  { id: 'velachery', name: 'Velachery Campus', area: 'Velachery', city: 'Chennai', address: '29/1, 1st Floor, above Basics Showroom, Tansi Nagar 1st Main Road, Taramani Link Road, Velachery, Chennai 600042', phone: '+91 91599 59934', lat: 12.9773072, lng: 80.2228306, listing: 'Skillfort Velachery, Chennai', placeId: 'ChIJ2QotWyJdUjoRh_0OhICpGFw', hours: [['Mon to Sat', '10 AM to 7 PM'], ['Sunday', 'Closed']] },
+  { id: 'bangalore', name: 'Bangalore Campus', area: 'Marathahalli', city: 'Bengaluru', address: 'No. 301, Third Floor, Sigma Arcade Building, next to Thulasi Theatre Road, Marathahalli, Bengaluru 560037', phone: '+91 99647 99648', lat: 12.9567553, lng: 77.6981908, listing: 'SkillFort Bengaluru, Marathahalli', placeId: 'ChIJ8V16MsUTrjsRoNYrnwUesQM', hours: [['Mon to Fri', '10 AM to 7 PM'], ['Saturday', '10 AM to 5 PM'], ['Sunday', 'Closed']] },
 ];
 
 const companyImages = import.meta.glob<string>('../assets/companies/*.webp', { eager: true, import: 'default' });

@@ -1,5 +1,4 @@
 import { AtSign, Clock, Mail, MessageCircle, Phone } from 'lucide-react';
-import CampusGrid from '../components/CampusGrid';
 import EnquiryForm from '../components/EnquiryForm';
 import PageHero from '../components/PageHero';
 import { SITE, telHref, whatsappHref } from '../data/site';
@@ -23,12 +22,6 @@ export default function ContactPage() {
             </ul>
           </div>
           <EnquiryForm subject="Website message" submitLabel="Send message" messageLabel="Your message" messageRequired />
-        </div>
-      </section>
-      <section className="section section--tinted" aria-labelledby="visit-title">
-        <div className="container">
-          <div className="section-head"><h2 id="visit-title">Visit a campus</h2></div>
-          <CampusGrid />
         </div>
       </section>
     </>

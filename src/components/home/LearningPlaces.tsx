@@ -5,7 +5,7 @@ import campusPhoto from '../../assets/learn-campus.webp';
 import campusSmall from '../../assets/learn-campus-small.webp';
 import homePhoto from '../../assets/learn-home.webp';
 import homeSmall from '../../assets/learn-home-small.webp';
-import { CAMPUSES, SITE } from '../../data/site';
+import { directionsHref, CAMPUSES, SITE } from '../../data/site';
 import { usePointerDepth } from '../../hooks/usePointerDepth';
 import { ROUTES } from '../../lib/routes';
 
@@ -63,12 +63,12 @@ export default function LearningPlaces() {
             text="Meet the trainers and learn beside your batch. Choose a campus for directions."
             photo={{ large: campusPhoto, small: campusSmall, alt: 'Students gathered around a laptop in a lecture hall' }}
             badge={<><MapPin size={17} aria-hidden="true" /> {CAMPUSES.length} campuses</>}
-            action={<Link to={`${ROUTES.contact}#visit-title`} className="button button--primary">Plan your visit <ArrowRight size={19} aria-hidden="true" /></Link>}
+            action={<Link to="#branches" className="button button--primary">Plan your visit <ArrowRight size={19} aria-hidden="true" /></Link>}
           >
-            {CAMPUSES.map(({ name, map }) => (
-              <li key={name}>
-                <a href={map} target="_blank" rel="noreferrer">
-                  <MapPin size={18} aria-hidden="true" /><span>{name.replace(' Campus', '')}<span className="sr-only"> campus, directions (opens in a new tab)</span></span>
+            {CAMPUSES.map((campus) => (
+              <li key={campus.name}>
+                <a href={directionsHref(campus)} target="_blank" rel="noreferrer">
+                  <MapPin size={18} aria-hidden="true" /><span>{campus.name.replace(' Campus', '')}<span className="sr-only"> campus, directions (opens in a new tab)</span></span>
                 </a>
               </li>
             ))}

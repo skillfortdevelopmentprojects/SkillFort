@@ -1,10 +1,11 @@
-import { ArrowRight, Phone } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Phone } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import { CAREER_PATHS } from '../data/paths';
+import { CAREER_PATHS, type CareerPath } from '../data/paths';
 import { SITE, telHref } from '../data/site';
 import { useOnScreen } from '../hooks/useOnScreen';
 import { usePointerDepth } from '../hooks/usePointerDepth';
+import { useScrollEntrance } from '../hooks/useScrollEntrance';
 import { ROUTES } from '../lib/routes';
 import Compass from './Compass';
 
@@ -18,10 +19,26 @@ function Cube({ className }: { className: string }) {
   return <div className={`cube ${className}`}><div>{Array.from({ length: 6 }, (_, face) => <i key={face} />)}</div></div>;
 }
 
-/** Closing section on most pages: help for visitors who have not decided yet. */
+const loadAnimation = () => import('./animateGuide').then((module) => module.animateGuide);
+
+/** A glass card that leans towards the pointer, with a light that follows it. */
+function PathCard({ path: { id, label, icon: Icon } }: { path: CareerPath }) {
+  const card = usePointerDepth<HTMLLIElement>();
+  return (
+    <li ref={card}>
+      <Link to={`${ROUTES.advisor}?path=${id}`}>
+        <span><Icon size={21} aria-hidden="true" /></span>{label}
+        <ArrowUpRight className="guide__arrow" size={17} aria-hidden="true" />
+      </Link>
+    </li>
+  );
+}
+
+/** On most pages: help for visitors who have not decided yet. */
 export default function AdvisorBand() {
   const [section, onScreen] = useOnScreen<HTMLElement>();
   const panel = usePointerDepth<HTMLDivElement>();
+  useScrollEntrance(section, loadAnimation);
 
   return (
     <section ref={section} className="container guide" data-moving={onScreen} aria-labelledby="guide-title">
@@ -48,11 +65,7 @@ export default function AdvisorBand() {
         <div className="guide__stage">
           <Compass area={panel} />
           <ul className="guide__paths" aria-label="Ask about your situation">
-            {CAREER_PATHS.map(({ id, label, icon: Icon }) => (
-              <li key={id}>
-                <Link to={`${ROUTES.advisor}?path=${id}`}><span><Icon size={20} aria-hidden="true" /></span>{label}</Link>
-              </li>
-            ))}
+            {CAREER_PATHS.map((path) => <PathCard key={path.id} path={path} />)}
           </ul>
         </div>
       </div>

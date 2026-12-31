@@ -1,7 +1,6 @@
 import { Languages, MonitorPlay, SunMoon, UsersRound } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import AdvisorBand from '../components/AdvisorBand';
-import CampusGrid from '../components/CampusGrid';
 import PageHero from '../components/PageHero';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { ROUTES } from '../lib/routes';
@@ -42,12 +41,7 @@ export default function AboutPage() {
           </ul>
         </div>
       </section>
-      <section className="section" aria-labelledby="campuses-title">
-        <div className="container">
-          <div className="section-head"><h2 id="campuses-title">Our campuses</h2></div>
-          <CampusGrid />
-        </div>
-      </section>
+      <div className="section-gap" />
       <AdvisorBand />
     </>
   );

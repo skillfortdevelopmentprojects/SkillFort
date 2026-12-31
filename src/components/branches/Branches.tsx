@@ -38,7 +38,7 @@ function BranchDetails({ branch, onClose }: { branch: Campus; onClose: () => voi
   );
 }
 
-/** The four SkillFort branches on a map, with a card for the one that is chosen. */
+/** The four SkillFort branches on a map, with a card for the one that is chosen. SiteLayout shows it on every page. */
 export default function Branches() {
   const section = useRef<HTMLElement>(null);
   const [near, setNear] = useState(false);
@@ -72,7 +72,7 @@ export default function Branches() {
   }, []);
 
   return (
-    <section className="section branches" ref={section} aria-labelledby="branches-title" onKeyDown={(event) => event.key === 'Escape' && close()}>
+    <section id="branches" className="section branches" ref={section} aria-labelledby="branches-title" onKeyDown={(event) => event.key === 'Escape' && close()}>
       <div className="container">
         <div className="section-head">
           <h2 id="branches-title">Find your nearest <span className="gold">SkillFort branch</span></h2>

@@ -1,7 +1,4 @@
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
+import { gsap, ScrollTrigger } from '../../lib/scrollTrigger';
 
 /**
  * The entrance: the map swings up flat in step with the scroll, the branch cards turn in one after another,
@@ -22,13 +19,15 @@ export function animateBranches(section: HTMLElement) {
       land();
       return;
     }
-    gsap.from(section.querySelectorAll('.section-head > *'), {
+    // On short pages the heading may be on screen from the start. It stays put then.
+    if (section.getBoundingClientRect().top > innerHeight * 0.9) gsap.from(section.querySelectorAll('.section-head > *'), {
       y: 34, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.12, clearProps: 'all',
       scrollTrigger: { trigger: section, start: 'top 82%', once: true },
     });
-    gsap.from(section.querySelectorAll('.branches__list > li'), {
+    const list = section.querySelector<HTMLElement>('.branches__list')!;
+    if (list.getBoundingClientRect().top > innerHeight * 0.9) gsap.from(list.children, {
       opacity: 0, y: 44, rotationX: -28, transformPerspective: 900, transformOrigin: '50% 100%', duration: 0.85, ease: 'power3.out', stagger: 0.1, clearProps: 'all',
-      scrollTrigger: { trigger: section.querySelector('.branches__list'), start: 'top 86%', once: true },
+      scrollTrigger: { trigger: list, start: 'top 86%', once: true },
     });
     const swing = gsap.fromTo(
       frame,
@@ -44,11 +43,5 @@ export function animateBranches(section: HTMLElement) {
       },
     });
   });
-  // Content above may still settle after the map arrives.
-  const refresh = setTimeout(() => ScrollTrigger.refresh(), 600);
-
-  return () => {
-    clearTimeout(refresh);
-    media.revert();
-  };
+  return () => media.revert();
 }
