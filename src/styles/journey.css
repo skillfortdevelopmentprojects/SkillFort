@@ -1,108 +1,155 @@
-/* The section is tall and its stage is pinned, so scrolling plays the walk to SkillFort. */
+/* The section is tall and its stage is pinned, so scrolling plays the walk into SkillFort and back out. */
 /* Not inherited, so a scroll step restyles only the parts that move. */
 @property --p { syntax: '<number>'; inherits: false; initial-value: 0; }
 .journey { position: relative; }
-.journey__stage { position: relative; height: 100svh; min-height: 600px; overflow: clip; isolation: isolate; --wall: 92px; }
+.journey__stage { position: relative; height: 100svh; min-height: 600px; overflow: clip; isolation: isolate; --wall: 92px; --tower: clamp(290px, 27vw, 480px); --tower-height: calc(100% - var(--wall) - var(--nav-height) - 9svh); }
 /* Keep this query in step with STORY_MOTION in useScrollStory.ts. */
 @media (prefers-reduced-motion: no-preference) and (min-height: 540px) {
-  .journey { height: 420svh; }
+  .journey { height: 480svh; }
   .journey__stage { position: sticky; top: 0; min-height: 0; }
 }
-.journey__copy { position: relative; z-index: 7; padding-top: calc(var(--nav-height) + clamp(0.75rem, 3.2svh, 2.5rem)); pointer-events: none; }
-.journey__copy > * { max-width: 34rem; }
-.journey h2 { font-size: clamp(2.1rem, min(4.6vw, 8svh), 4rem); line-height: 1.04; letter-spacing: -0.04em; }
+/* Narrow screens: the headline sits above the building. */
+.journey__copy { position: relative; z-index: 20; display: grid; justify-items: center; padding-top: calc(var(--nav-height) + clamp(0.75rem, 2.6svh, 2.5rem)); text-align: center; pointer-events: none; }
+.journey h2 { font-size: clamp(2.1rem, min(6vw, 8svh), 3.6rem); line-height: 1.04; letter-spacing: -0.04em; }
 .journey h2 span { display: block; padding-bottom: 0.08em; }
-.journey__copy .button-row { margin-top: clamp(0.8rem, 2.4svh, 1.5rem); }
+.journey__copy .button-row { justify-content: center; margin-top: clamp(0.7rem, 2svh, 1.4rem); }
 .journey__copy a { pointer-events: auto; }
 .journey__copy .button--outline { background: color-mix(in srgb, var(--background) 88%, transparent); }
 .journey__copy .button--outline:hover { background: color-mix(in srgb, var(--primary) 16%, var(--background)); }
-.journey__lead { max-width: 32rem; margin-top: clamp(0.5rem, 1.6svh, 1rem); font-size: clamp(1rem, 1.4vw, 1.15rem); color: var(--muted); }
+.journey__lead { max-width: 32rem; margin-top: clamp(0.4rem, 1.4svh, 1rem); font-size: clamp(1rem, 1.4vw, 1.15rem); color: var(--muted); text-wrap: balance; }
 
 /* Scene */
 .story { position: absolute; inset: 0; z-index: 0; }
-.story__sky { position: absolute; inset: 0; background: radial-gradient(48% 60% at 82% 78%, var(--sky-warm), transparent 75%), radial-gradient(70% 80% at 88% 18%, var(--sky-cool), transparent 72%); translate: calc(var(--px, 0) * 12px) 0; scale: 1.05; }
-/* Distant office blocks give the empty side of the street some depth. */
-.story__skyline { position: absolute; inset: auto 0 var(--wall); height: calc(var(--team) * 0.98); display: flex; align-items: flex-end; gap: 1.2%; padding-left: 3%; opacity: var(--skyline); will-change: translate; translate: calc(var(--px, 0) * 7px + var(--p, 0) * -40px) 0; }
-.story__skyline i { width: 13%; height: 74%; background-size: cover; background-position: 50% 100%; }
-.story__skyline i:nth-child(2) { width: 9%; height: 100%; }
-.story__skyline i:nth-child(3) { width: 15%; height: 60%; }
-.story__skyline i:nth-child(4) { width: 8%; height: 86%; }
-.story__world { position: absolute; inset: 0; perspective: 1300px; perspective-origin: 46% 78%; }
-.tower { position: absolute; right: 4%; bottom: calc(var(--wall) - 30px); width: min(27vw, 460px); height: calc(100% - var(--wall) - var(--nav-height) - 30px); transform-style: preserve-3d; will-change: transform; transform: translateZ(calc(var(--p, 0) * 45px)) rotateY(calc(24deg - var(--p, 0) * 9deg + var(--px, 0) * 4deg)) rotateX(calc(var(--py, 0) * -1.2deg)); }
+.story__sky { position: absolute; inset: 0; background: radial-gradient(60% 56% at 50% 82%, var(--sky-warm), transparent 75%), radial-gradient(75% 80% at 50% 12%, var(--sky-cool), transparent 74%); translate: calc(var(--px, 0) * 12px) 0; scale: 1.05; }
+.story__halo { position: absolute; left: 50%; bottom: 8%; width: min(92vw, 1100px); aspect-ratio: 1; margin-left: calc(min(92vw, 1100px) / -2); border-radius: 50%; background: radial-gradient(circle, var(--hero-glow), transparent 64%); scale: calc(0.75 + var(--p, 0) * 0.35); will-change: scale; }
+/* Two rows of distant offices drift at different speeds, which gives the street its depth. */
+.story__skyline { position: absolute; inset: auto -3% var(--wall); height: calc(var(--size) * 0.92); display: flex; align-items: flex-end; gap: 1.2%; opacity: var(--skyline); will-change: translate; translate: calc(var(--px, 0) * 9px - var(--p, 0) * 46px) 0; }
+.story__skyline i { width: 15%; height: 74%; background-size: cover; background-position: 50% 100%; }
+.story__skyline i:nth-child(2) { width: 10%; height: 100%; margin-right: auto; }
+.story__skyline i:nth-child(3) { width: 9%; height: 88%; }
+.story__skyline i:nth-child(4) { width: 17%; height: 62%; }
+.story__skyline--far { height: calc(var(--size) * 1.12); justify-content: space-between; opacity: calc(var(--skyline) * 0.5); translate: calc(var(--px, 0) * 4px - var(--p, 0) * 18px) 0; }
+.story__skyline--far i:nth-child(n) { width: 8%; height: 82%; margin: 0; }
+.story__skyline--far i:nth-child(3n + 2) { height: 100%; }
+.story__skyline--far i:nth-child(4n) { height: 68%; }
+
+/* The building turns past the viewer around its own doors, so both sides show in the course of the walk. */
+.story__world { position: absolute; z-index: 1; inset: 0; perspective: 1300px; perspective-origin: 50% 80%; }
+.story__zoom { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 50% 88%; will-change: transform; transform: scale(calc(1 + var(--p, 0) * 0.06)); }
+.tower { position: absolute; left: calc(50% - var(--tower) / 2); bottom: calc(var(--wall) - 20px); width: var(--tower); height: calc(var(--tower-height) + 20px); transform-style: preserve-3d; will-change: transform; transform: rotateY(calc(23deg - var(--p, 0) * 42deg + var(--px, 0) * 5deg)) rotateX(calc(var(--py, 0) * -1.2deg)); }
 .tower__face { position: absolute; inset: 0; background-size: cover; background-position: center; }
 .tower__face::after { content: ''; position: absolute; inset: 0; background: var(--facade-shade); }
-.tower__face--side { right: auto; width: 74%; transform-origin: left; transform: rotateY(90deg); }
+.tower__face--side { right: auto; width: 74%; background-position: 100% 0; transform-origin: left; transform: rotateY(90deg); }
+.tower__face--right { left: auto; right: 0; background-position: 0 0; transform-origin: right; transform: rotateY(-90deg); }
 .tower__face--side::after { background: linear-gradient(var(--facade-dim), var(--facade-dim)), var(--facade-shade); }
-/* The far face sits in shade; the near one has a bright metal corner where they meet. */
-.tower__face--side { background-position: 100% 0; }
-.tower__face--front::before { content: ''; position: absolute; z-index: 3; inset: 0 auto 0 -2px; width: 5px; background: linear-gradient(90deg, #5d6a7d, #f4f7fb 45%, #8794a8); }
-.tower__lobby { position: absolute; z-index: 1; inset: auto 0 0; height: 17%; background-size: cover; background-position: 0 50%; border-top: 7px solid #1b2536; box-shadow: 0 -1px 0 var(--primary), inset 0 16px 22px -12px rgb(0 0 0 / 0.6); }
-.tower__face--side .tower__lobby::after { content: ''; position: absolute; inset: 0; background: rgb(6 10 20 / 0.4); }
+.tower__face--front::before { content: ''; position: absolute; z-index: 3; inset: 0 -2px; border: solid #a9b5c6; border-width: 0 4px; }
+.tower__lobby { position: absolute; z-index: 1; inset: auto 0 0; height: calc(var(--size) * 0.5); background-size: cover; background-position: 0 50%; border-top: 7px solid #1b2536; box-shadow: 0 -1px 0 var(--primary), inset 0 16px 22px -12px rgb(0 0 0 / 0.6); }
+.tower__lobby::after { content: ''; position: absolute; inset: 0; background: rgb(8 13 26 / 0.34); }
+.tower__face--side .tower__lobby::after { background: rgb(6 10 20 / 0.5); }
 .tower__sheen { position: absolute; z-index: 2; inset: 0; background: linear-gradient(112deg, transparent 32%, var(--sheen) 46%, transparent 54%, var(--sheen) 60%, transparent 66%) calc(60% + var(--px, 0) * 40%) 0 / 240% 100%; }
-.tower__sign { position: absolute; z-index: 4; inset: 0 -5px auto; display: grid; place-items: center; height: clamp(64px, 14%, 112px); padding-inline: 11%; background: linear-gradient(#18233a, #0b1220); border-top: 5px solid #8d99ab; border-bottom: 3px solid var(--primary); box-shadow: 0 14px 24px -8px rgb(0 0 0 / 0.55); }
+.tower__sign { position: absolute; z-index: 4; inset: 0 -5px auto; display: grid; place-items: center; height: clamp(44px, 13%, 104px); padding-inline: 11%; background: linear-gradient(#18233a, #0b1220); border-top: 5px solid #8d99ab; border-bottom: 3px solid var(--primary); box-shadow: 0 14px 24px -8px rgb(0 0 0 / 0.55); }
 [data-theme='dark'] .tower__sign img { filter: drop-shadow(0 0 9px rgb(255 214 120 / 0.45)); }
 
-/* People. drawJourney.ts sets each transform, plus --cut: how much of the person is still before the gate. */
-.person, .story__student { position: absolute; bottom: calc(var(--wall) - 14px); }
-.person { left: 0; width: var(--size); height: var(--size); transform-origin: 50% 100%; will-change: transform; }
-.person__body { position: absolute; inset: 0; transform-origin: 50% 100%; }
+/* Sliding glass doors. drawJourney.ts sets --open. */
+.door { --open: 0; position: absolute; z-index: 5; left: 50%; bottom: 0; width: calc(var(--size) * 0.5); height: calc(var(--size) * 0.72); margin-left: calc(var(--size) * -0.25); border: solid var(--gate-post); border-width: 5px 5px 0; background: #f8d98c; overflow: hidden; }
+.door__inside { position: absolute; inset: 0; background-size: auto 100%; background-position: 60% 0; }
+.door__inside::after { content: ''; position: absolute; inset: 0; background: radial-gradient(90% 70% at 50% 62%, #fff6d8, rgb(255 205 90 / 0.72) 55%, rgb(150 88 0 / 0.55)); }
+.door__leaf { position: absolute; inset: 0 50% 0 0; border-right: 2px solid #26334a; background: linear-gradient(115deg, rgb(255 255 255 / 0.34) 20%, transparent 21% 44%, rgb(255 255 255 / 0.22) 45% 56%, transparent 57%), linear-gradient(rgb(40 74 124 / 0.62), rgb(18 32 60 / 0.74)); transform: translateX(calc(var(--open) * -92%)); }
+.door__leaf + .door__leaf { inset: 0 0 0 50%; border: solid #26334a; border-width: 0 0 0 2px; transform: translateX(calc(var(--open) * 92%)); }
+.tower__canopy { position: absolute; left: 50%; bottom: calc(var(--size) * 0.72); width: calc(var(--size) * 0.7); height: 13px; margin-left: calc(var(--size) * -0.35); background: linear-gradient(#22304a, #0e1626); border-bottom: 3px solid var(--primary); box-shadow: 0 16px 20px -8px rgb(0 0 0 / 0.5); transform: translateZ(46px); }
+/* A glow in the doorway at the moment someone changes. */
+.burst { position: absolute; z-index: 7; left: 50%; bottom: calc(var(--wall) - var(--size) * 0.12); width: calc(var(--size) * 1.3); height: calc(var(--size) * 1.05); margin-left: calc(var(--size) * -0.65); background: radial-gradient(closest-side, rgb(255 247 219 / 0.95), rgb(255 205 80 / 0.66) 42%, transparent); opacity: 0; will-change: opacity; pointer-events: none; }
+
+/* Only the two-row layout has a balcony: a second place to stand, so nobody overlaps on small screens. */
+.balcony { display: none; position: absolute; z-index: 3; left: 50%; bottom: calc(var(--wall) + var(--size) * 1.05 - 14px); width: min(97%, 760px); height: 12px; translate: -50% 0; border-radius: 2px; background: linear-gradient(#25344f, #0e1626); border-bottom: 2px solid var(--primary); box-shadow: 0 14px 18px -8px rgb(0 0 0 / 0.45); }
+[data-rows='2'] .balcony { display: block; }
+.balcony::before, .balcony::after { content: ''; position: absolute; top: 100%; width: 7px; height: calc(var(--size) * 1.05); background: linear-gradient(90deg, #6f7d92, #eef2f7 45%, #7d8a9e); }
+.balcony::before { left: 5px; }
+.balcony::after { right: 5px; }
+.balcony__glass { position: absolute; inset: auto 0 100%; height: calc(var(--size) * 0.2); border-top: 3px solid var(--primary); background: linear-gradient(115deg, rgb(255 255 255 / 0.3) 12%, transparent 13% 30%, rgb(255 255 255 / 0.2) 31% 37%, transparent 38% 62%, rgb(255 255 255 / 0.24) 63% 74%, transparent 75%), rgb(34 58 98 / 0.62); }
+
+/* Four glass tiles float around the building, each at its own depth. */
+.story__tiles { position: absolute; z-index: 1; inset: 0; pointer-events: none; will-change: translate; translate: 0 calc(var(--p, 0) * -34px); }
+.tile { --depth: 1; position: absolute; translate: calc(var(--px, 0) * var(--depth) * -14px) calc(var(--py, 0) * var(--depth) * -10px); transition: translate 0.4s var(--ease); }
+.tile i { display: grid; place-items: center; width: 54px; height: 54px; border: 1px solid var(--accent-line); border-radius: 16px; background: linear-gradient(140deg, var(--glass-shine), transparent 55%), var(--glass-strong); color: var(--accent-text); box-shadow: 0 5px 0 -1px var(--accent-line), var(--shadow-deep); transform: perspective(400px) rotateY(24deg) rotateX(10deg); animation: tile-float 7s ease-in-out infinite; }
+.tile:nth-child(1) { left: calc(50% - var(--tower) * 0.5 - 84px); top: 13%; }
+.tile:nth-child(2) { --depth: 2; left: calc(50% - var(--tower) * 0.5 - 70px); top: 43%; }
+.tile:nth-child(3) { --depth: 1.8; right: calc(50% - var(--tower) * 0.5 - 74px); top: 16%; }
+.tile:nth-child(4) { right: calc(50% - var(--tower) * 0.5 - 84px); top: 40%; }
+.tile:nth-child(even) i { animation-delay: -3s; }
+.tile:nth-child(n + 3) i { transform: perspective(400px) rotateY(-24deg) rotateX(10deg); }
+@keyframes tile-float { 50% { translate: 0 -10px; } }
+
+/* People. drawJourney.ts sets each transform, opacity and layer. */
+.person, .story__student { position: absolute; left: 0; bottom: calc(var(--wall) - 2px); width: var(--size); height: var(--size); max-width: none; transform-origin: 50% 100%; visibility: hidden; will-change: transform, opacity; }
+.story__student { object-fit: contain; object-position: 50% 100%; pointer-events: none; }
+/* Only the body reacts to the mouse, as the photo frame is wider than the person. */
+.person { pointer-events: none; }
+.person__body { position: absolute; inset: 0; transform-origin: 50% 100%; transition: scale 0.4s var(--ease); }
+.person__body::after { content: ''; position: absolute; inset: 0 20%; pointer-events: auto; cursor: pointer; }
+.person[data-lit='true'] .person__body { scale: 1.035; }
 .person[data-state='after'] .person__body { animation: breathe 4.5s ease-in-out infinite; }
 .person:nth-of-type(odd) .person__body { animation-delay: -2.1s; }
 @keyframes breathe { 50% { transform: scale(1.004, 1.009); } }
 .person img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.person__before { clip-path: inset(0 calc(100% - var(--cut, 100%)) 0 0); }
-.person__after { clip-path: inset(0 0 0 var(--cut, 100%)); }
-.person__tag { position: absolute; left: 50%; bottom: 8%; translate: -50% 0; display: grid; font-weight: 600; font-size: 0.92rem; line-height: 1.2; white-space: nowrap; transition: opacity 0.4s; }
-.person__tag > span { grid-area: 1 / 1; justify-self: center; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.42rem 0.85rem; border-radius: 999px; box-shadow: 0 8px 20px -10px rgb(0 0 0 / 0.6); transition: opacity 0.3s, transform 0.45s var(--ease); }
+.person[data-state='before'] .person__after, .person[data-state='after'] .person__before { visibility: hidden; }
+.person__tag { position: absolute; left: 50%; bottom: 6%; translate: -50% 0; display: grid; width: 74%; font-weight: 600; font-size: 0.92rem; line-height: 1.2; text-align: center; transition: opacity 0.4s; }
+.person__tag > span { grid-area: 1 / 1; place-self: center; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.42rem 0.85rem; border-radius: 18px; box-shadow: 0 8px 20px -10px rgb(0 0 0 / 0.6); text-wrap: balance; }
 .person__from { background: var(--surface-raised); color: var(--text); border: 1px solid var(--accent-line); }
-.person__to { background: var(--primary); color: var(--on-primary); }
-.person[data-state='before'] .person__to { opacity: 0; transform: perspective(300px) rotateX(-90deg); }
-.person[data-state='after'] .person__from { opacity: 0; transform: perspective(300px) rotateX(90deg); }
+.person__to { background: var(--primary); color: var(--on-primary); white-space: nowrap; }
+.person[data-state='before'] .person__to, .person[data-state='after'] .person__from { visibility: hidden; }
+.person[data-floor='2'] .person__tag { bottom: 23%; }
 .person[data-arrived='true'] .person__tag { opacity: 0; }
-.story__student { z-index: 4; right: calc(16% - var(--team) * 0.52); width: auto; height: calc(var(--team) * 1.13); max-width: none; translate: calc(var(--px, 0) * -8px) 0; }
-
-/* The gate is drawn twice so that people pass between its far and near posts. */
-.gate { position: absolute; left: var(--gate); bottom: calc(var(--wall) - 14px); width: 0; height: calc(var(--size) * 1.07); perspective: 700px; perspective-origin: 0 60%; pointer-events: none; --post: 14px; }
-.gate--back { z-index: 2; }
-.gate--front { z-index: 6; }
-.gate__frame { position: absolute; bottom: 0; left: calc(var(--size) * -0.34); width: calc(var(--size) * 0.68); height: 100%; border: 0 solid var(--gate-post); border-top-width: var(--post); border-radius: 10px 10px 0 0; transform: rotateY(58deg); }
-.gate--back .gate__frame { border-right-width: var(--post); background: linear-gradient(90deg, transparent, var(--accent-soft)); }
-.gate--front .gate__frame { border-left-width: var(--post); }
-.gate__light { position: absolute; inset: var(--post) auto 0 -1.5px; width: 3px; border-radius: 3px; background: var(--primary); opacity: 0.35; box-shadow: 0 0 20px var(--primary); will-change: opacity; }
 
 /* The low wall in the foreground doubles as the progress bar and the profile picker. */
-.journey__wall { position: absolute; z-index: 8; inset: auto 0 0; height: var(--wall); display: grid; align-items: center; background: var(--surface); border-top: 1px solid var(--border); }
+.journey__wall { position: absolute; z-index: 21; inset: auto 0 0; height: var(--wall); display: grid; align-items: center; background: var(--surface); border-top: 1px solid var(--border); }
 .journey__progress { position: absolute; inset: -2px 0 auto; height: 3px; background: var(--primary); transform-origin: left; transform: scaleX(var(--p, 0)); }
 .journey__paths { display: flex; align-items: center; gap: 1.5rem; }
 .journey__paths > p { flex: none; width: 7.5rem; font-weight: 600; font-size: 0.95rem; line-height: 1.35; }
 .journey__steps { flex: 1; display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; gap: 0.4rem; }
 .journey__step { display: flex; align-items: center; gap: 0.6rem; min-height: 52px; padding: 0.4rem 0.7rem 0.4rem 0.4rem; border-radius: 12px; font-weight: 600; font-size: 0.93rem; line-height: 1.25; text-align: left; color: var(--muted); transition: color 0.3s, background-color 0.2s; }
-.journey__step:hover { background: var(--accent-soft); color: var(--text); }
+.journey__step:hover, .journey__step[data-lit='true'] { background: var(--accent-soft); color: var(--text); }
 .journey__step-label { max-width: 8.2rem; }
 .journey__step-icon { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--border); color: var(--accent-text); transition: background-color 0.3s, border-color 0.3s, color 0.3s; }
 .journey__step:not([data-state='waiting']) { color: var(--text); }
 .journey__step[data-state='active'] .journey__step-icon { border-color: var(--primary); }
 .journey__step[data-state='done'] .journey__step-icon { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
 
+/* Wide screens: the building stands between the two halves of the headline. Keep in step with WIDE in drawJourney.ts. */
+@media (min-width: 1000px) and (min-aspect-ratio: 11/10) {
+  .journey__copy { grid-template-columns: minmax(0, 1fr) calc(var(--tower) + 3.5vw) minmax(0, 1fr); justify-items: start; width: min(100% - var(--gutter) * 2, 1520px); max-width: none; text-align: left; }
+  .journey h2 { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; width: 100%; font-size: clamp(2.5rem, min(4.5vw, 8.4svh), 4.6rem); text-wrap: wrap; }
+  .journey h2 span { max-width: 5em; text-wrap: wrap; }
+  .journey h2 span + span { grid-column: 3; justify-self: end; max-width: 4.2em; text-align: right; }
+  .journey__lead { grid-column: 1; max-width: min(25rem, 86%); text-wrap: pretty; }
+  .journey__copy .button-row { grid-column: 3; justify-self: end; flex-direction: column; align-items: flex-end; }
+}
+@media (max-width: 999px), (max-aspect-ratio: 11/10) {
+  .journey__stage { --tower: min(54vw, 400px); --tower-height: calc(var(--room) * 0.9); }
+  .tile:nth-child(1), .tile:nth-child(3) { top: calc(100% - var(--wall) - var(--room) * 0.86); }
+  .tile:nth-child(2), .tile:nth-child(4) { display: none; }
+}
+/* Keeps the last step clear of the floating contact button. */
+@media (max-width: 1500px) { .journey__paths { padding-right: calc(var(--gutter) + 72px); } }
 @media (max-width: 899px) {
-  .journey__stage { --wall: 92px; }
   .journey__paths > p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .journey__steps { justify-content: space-around; }
   .journey__step { flex-direction: column; gap: 0.2rem; padding: 0.4rem; font-size: 0.8rem; text-align: center; }
   .journey__step-icon { width: 32px; height: 32px; }
-  .tower { width: 50vw; right: 2%; height: min(var(--size) * 1.36, var(--room) * 0.9 + 26px); }
-  .tower__sign { height: clamp(44px, 16%, 100px); }
-  .story__student { right: calc(12% - var(--team) * 0.46); height: calc(var(--team) * 0.9); }
-  .person__tag { font-size: 0.82rem; }
-  .gate { --post: 9px; }
 }
 @media (max-width: 640px) {
   .journey__stage { --wall: 104px; }
   .journey h2 { font-size: min(2.1rem, 9vw); }
-  .journey__paths { width: calc(100% - 0.75rem); }
+  .journey__paths { width: 100%; padding: 0 74px 0 0.4rem; }
   .journey__steps { grid-template-columns: repeat(5, 1fr); gap: 0; align-items: start; }
-  .journey__step { min-width: 0; padding: 0.3rem 0.1rem; font-size: clamp(0.66rem, 2.95vw, 0.76rem); }
-  .journey__copy .button-row { flex-wrap: nowrap; gap: 0.6rem; }
+  .journey__step { min-width: 0; padding: 0.3rem 0.1rem; font-size: clamp(0.64rem, 2.8vw, 0.7rem); }
+  .journey__copy .button-row { flex-wrap: nowrap; gap: 0.6rem; width: 100%; }
   .journey__copy .button { flex: 1 1 auto; min-height: 48px; padding: 0.6rem 0.5rem; font-size: clamp(0.84rem, 3.7vw, 0.95rem); }
   .journey__copy .button svg { display: none; }
+  .person__tag { width: 92%; font-size: 0.76rem; }
+  .person__tag > span { padding: 0.32rem 0.6rem; }
+  .tile i { width: 40px; height: 40px; border-radius: 12px; }
+  .tile i svg { width: 18px; }
+  .tile:nth-child(1) { left: 5%; }
+  .tile:nth-child(3) { right: 5%; }
 }

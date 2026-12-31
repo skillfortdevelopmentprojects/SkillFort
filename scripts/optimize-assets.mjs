@@ -69,6 +69,9 @@ async function hero() {
   await sharp(`${SRC}/bannerImage.png`).resize(1200, 630, { fit: 'cover', position: 'left' }).jpeg({ quality: 82 }).toFile('public/og-image.jpg');
 }
 
+// Knitted and checked clothes make heavy files, so these photos are compressed a little more.
+const BUSY = new Set(['fresher-after', 'career-gap-before']);
+
 // People share one square frame, standing on its bottom edge, so before and after photos line up.
 async function journey() {
   const dir = `${SRC}/hero`;
@@ -76,7 +79,7 @@ async function journey() {
     fs.readdirSync(dir).map((file) =>
       file.endsWith('.webp')
         ? // "Before" photos are slightly muted, so the change at the gate reads at a glance.
-          sharp(`${dir}/${file}`).modulate({ saturation: file.includes('-before') ? 0.75 : 1 }).resize({ width: 720, height: 720, fit: 'contain', position: 'bottom', background: { r: 0, g: 0, b: 0, alpha: 0 } }).webp({ quality: 76, alphaQuality: 85 }).toFile(`${OUT}/hero/${file}`)
+          sharp(`${dir}/${file}`).modulate({ saturation: file.includes('-before') ? 0.75 : 1 }).resize({ width: 720, height: 720, fit: 'contain', position: 'bottom', background: { r: 0, g: 0, b: 0, alpha: 0 } }).webp({ quality: BUSY.has(path.parse(file).name) ? 58 : 76, alphaQuality: 85 }).toFile(`${OUT}/hero/${file}`)
         : sharp(`${dir}/${file}`).resize({ width: 720 }).webp({ quality: 72 }).toFile(`${OUT}/hero/${slug(file)}.webp`),
     ),
   );

@@ -42,8 +42,8 @@ The people and buildings in the walk to SkillFort are real photographs from Unsp
 
 | File in `external/hero` | Unsplash image |
 | --- | --- |
-| `fresher-before`, `fresher-after` | photo-1659355894392-7335408722f7, photo-1659355893982-cb1e87a8758a |
-| `career-gap-before`, `career-gap-after` | photo-1659356576343-49e5690d49b5, photo-1659356576046-843970eec9d7 |
+| `fresher-before`, `fresher-after` | photo-1659355893735-ab18e2e73ba8, photo-1659355894276-0df36279b215 |
+| `career-gap-before`, `career-gap-after` | photo-1659356576731-70aedbe6b4be, photo-1659356576046-843970eec9d7 |
 | `non-it-before`, `non-it-after` | photo-1659356576803-5ab91b17a9db, photo-1659356575995-a389266507b5 |
 | `better-package-before`, `better-package-after` | photo-1659353222076-cac9040681fd, photo-1659353219150-377222056797 |
 | `domain-change-before`, `domain-change-after` | photo-1659355889803-24ed3339fbbe, photo-1659355894218-47ead670f7f5 |
@@ -58,4 +58,4 @@ The people and buildings in the walk to SkillFort are real photographs from Unsp
 | `facade-day` | photo-1656213348062-497af8b8e685 by [@panos_kats](https://unsplash.com/@panos_kats), straightened and cropped |
 | `facade-night`, `lobby` | photo-1576242112365-49e5d83e1b31, cropped |
 
-To replace a person, put a transparent WebP with the same name in `external/hero` and run `npm run assets`.
+To replace a person, put a transparent WebP with the same name in `external/hero` and run `npm run assets`. If the new person is much wider or narrower, update `WIDTHS` in `src/components/home/drawJourney.ts`, which keeps people from overlapping.
