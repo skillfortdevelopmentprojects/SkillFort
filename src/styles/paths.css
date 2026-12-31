@@ -1,59 +1,52 @@
-.paths { position: relative; overflow: clip; background: radial-gradient(42% 46% at 12% 34%, var(--hero-glow), transparent 78%), radial-gradient(46% 50% at 92% 30%, var(--sky-cool), transparent 78%); }
+.paths { position: relative; overflow: hidden; background: radial-gradient(42% 46% at 12% 34%, var(--hero-glow), transparent 78%), radial-gradient(46% 50% at 92% 30%, var(--sky-cool), transparent 78%); }
 .paths .section-head { margin-bottom: clamp(1.25rem, 2.6vw, 2rem); }
-.paths__cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(0.8rem, 1.5vw, 1.25rem); }
-.path-slot { display: grid; }
+.paths__cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; }
+/*
+ * These cards only rely on CSS that browsers have had since 2020. No individual translate or scale properties,
+ * aspect-ratio or :has() here: where one of those is missing, photos end up outside their frame or on top of each other.
+ */
+.path-slot { display: grid; min-width: 0; transition: opacity 0.6s var(--ease), transform 0.7s var(--ease); transition-delay: calc(var(--index) * 70ms); }
+.path-slot[data-shown='false'] { opacity: 0; transform: perspective(900px) translateY(46px) rotateX(-16deg); }
 
 /* A glass card holding a small navy stage. The person stands taller than the stage, so they step out of it. */
-.path-card { --px: 0; --py: 0; position: relative; display: flex; flex-direction: column; min-width: 0; padding: 0.5rem 0.5rem 0.9rem; border: 1px solid var(--glass-line); border-radius: 24px; background: linear-gradient(150deg, var(--glass-shine), transparent 48%), var(--glass); box-shadow: var(--shadow); text-align: left; -webkit-tap-highlight-color: transparent; transform-style: preserve-3d; transform: perspective(900px) rotateX(calc(var(--py) * -7deg)) rotateY(calc(var(--px) * 9deg)); transition: transform 0.35s var(--ease), border-color 0.25s, box-shadow 0.35s; }
-.path-card:active { transform: perspective(900px) scale(0.98); }
+.path-card { --px: 0; --py: 0; position: relative; display: flex; flex-direction: column; width: 100%; min-width: 0; padding: 0.5rem 0.5rem 0.9rem; border: 1px solid var(--glass-line); border-radius: 24px; background: linear-gradient(150deg, var(--glass-shine), transparent 48%), var(--glass); box-shadow: var(--shadow); text-align: left; -webkit-appearance: none; appearance: none; -webkit-tap-highlight-color: transparent; transition: transform 0.35s var(--ease), border-color 0.25s, box-shadow 0.35s; }
+.path-card:active { transform: scale(0.98); }
 .path-card[aria-selected='true'] { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary), 0 26px 44px -28px var(--primary); }
-.path-card > * { transition: transform 0.45s var(--ease); }
-.path-card__scene { position: relative; display: block; height: clamp(140px, 14vw, 186px); margin-top: 2.1rem; border-radius: 17px; background: linear-gradient(160deg, #27406f, #121d36 72%); }
-.path-card__disc { position: absolute; left: 50%; bottom: -6%; width: min(82%, 178px); aspect-ratio: 1; translate: -50% 0; border-radius: 50%; background: radial-gradient(circle at 34% 26%, var(--orb-light), #f3b21a 50%, #c47d00); transition: scale 0.5s var(--ease); }
-.path-card__people { position: absolute; inset: -2.1rem 0 0; overflow: hidden; border-radius: 0 0 17px 17px; }
-.path-card__people img { position: absolute; left: 50%; bottom: 0; width: auto; max-width: none; height: 95%; translate: -50% 0; transform-origin: 50% 100%; transition: opacity 0.4s, transform 0.5s var(--ease); }
-.path-card__people img + img { opacity: 0; }
-.path-card[aria-selected='true'] .path-card__people img { transform: scale(1.04); }
-.path-card[aria-selected='true'] .path-card__people img:has(+ img) { opacity: 0; }
-.path-card[aria-selected='true'] .path-card__people img + img { opacity: 1; }
-.path-card[aria-selected='true'] .path-card__disc { scale: 1.08; }
-.path-card__count { position: absolute; bottom: 0.55rem; right: 0.55rem; padding: 0.2rem 0.55rem; border: 1px solid rgb(255 255 255 / 0.28); border-radius: 999px; background: rgb(13 21 36 / 0.72); color: #fff; font-weight: 600; font-size: 0.74rem; line-height: 1.35; }
-.path-card__icon { position: relative; display: grid; place-items: center; width: 46px; height: 46px; margin: -1.45rem 0 0 0.65rem; border: 3px solid var(--surface-raised); border-radius: 15px; background: linear-gradient(130deg, var(--button-from), var(--button-to)); color: var(--on-primary); box-shadow: 0 12px 20px -10px var(--orb-dark); }
+/* --photo is the size of the square photo, as a share of the card width. The space is reserved before any photo arrives. */
+.path-card__scene { --photo: 100%; position: relative; display: block; flex: none; width: 100%; }
+.path-card__scene::before { content: ''; position: absolute; top: 14%; right: 0; bottom: 0; left: 0; border-radius: 17px; background: linear-gradient(160deg, #27406f, #121d36 72%); }
+.path-card__people { position: relative; display: block; width: 100%; height: 0; padding-bottom: var(--photo); overflow: hidden; border-radius: 0 0 17px 17px; }
+.path-card__disc, .path-card__photo { position: absolute; bottom: 0; left: calc((100% - var(--photo)) / 2); width: var(--photo); height: 100%; }
+.path-card__disc::before { content: ''; position: absolute; left: 10%; bottom: -6%; width: 80%; height: 80%; border-radius: 50%; background: radial-gradient(circle at 34% 26%, var(--orb-light), #f3b21a 50%, #c47d00); transition: transform 0.5s var(--ease); }
+/* A little smaller than its frame, so a head never touches the edge when the photo grows */
+.path-card__photo { display: block; left: calc((100% - var(--photo) * 0.95) / 2); width: calc(var(--photo) * 0.95); height: 95%; transition: opacity 0.4s; }
+.path-card__photo img { display: block; width: 100%; max-width: none; height: 100%; object-fit: cover; object-position: 50% 100%; transform-origin: 50% 100%; transition: transform 0.5s var(--ease); }
+.path-card__photo--after, .path-card[aria-selected='true'] .path-card__photo--before { opacity: 0; }
+.path-card[aria-selected='true'] .path-card__photo--after { opacity: 1; }
+.path-card[aria-selected='true'] .path-card__photo img { transform: scale(1.04); }
+.path-card[aria-selected='true'] .path-card__disc::before { transform: scale(1.08); }
+.path-card__count { position: absolute; bottom: 0.55rem; right: 0.55rem; padding: 0.2rem 0.55rem; border: 1px solid rgb(255 255 255 / 0.28); border-radius: 999px; background: rgb(13 21 36 / 0.72); color: #fff; font-weight: 600; font-size: 0.74rem; line-height: 1.35; white-space: nowrap; }
+.path-card__icon { position: relative; display: grid; place-items: center; flex: none; width: 46px; height: 46px; margin: -1.45rem 0 0 0.65rem; border: 3px solid var(--surface-raised); border-radius: 15px; background: linear-gradient(130deg, var(--button-from), var(--button-to)); color: var(--on-primary); box-shadow: 0 12px 20px -10px var(--orb-dark); transition: transform 0.45s var(--ease); }
 .path-card[aria-selected='true'] .path-card__icon svg { animation: bob 3.2s ease-in-out infinite; }
 @keyframes bob { 50% { transform: translateY(-3px); } }
-.path-card__text { display: block; flex: 1; padding: 0.65rem 0.65rem 0; color: var(--muted); font-size: 0.89rem; line-height: 1.4; }
-.path-card__text strong { display: block; margin-bottom: 0.3rem; color: var(--text); font-family: var(--font-heading); font-weight: 800; font-size: clamp(1.02rem, 1.35vw, 1.16rem); line-height: 1.22; letter-spacing: -0.015em; text-wrap: balance; }
-.path-card__more { display: inline-flex; align-items: center; gap: 0.3rem; margin-top: 0.7rem; padding-inline: 0.65rem; white-space: nowrap; color: var(--accent-text); font-weight: 600; font-size: 0.88rem; }
-.path-card__more svg { transition: transform 0.3s var(--ease); }
+.path-card__text { display: block; flex: 1 0 auto; padding: 0.65rem 0.65rem 0; color: var(--muted); font-size: 0.89rem; line-height: 1.4; }
+.path-card__text strong { display: block; margin-bottom: 0.3rem; color: var(--text); font-family: var(--font-heading); font-weight: 800; font-size: 1.05rem; line-height: 1.22; letter-spacing: -0.015em; text-wrap: balance; }
+.path-card__more { display: flex; align-items: center; margin-top: 0.7rem; padding: 0 0.65rem; white-space: nowrap; color: var(--accent-text); font-weight: 600; font-size: 0.88rem; }
+.path-card__more svg { flex: none; margin-left: 0.3rem; transition: transform 0.3s var(--ease); }
 
-@media (hover: hover) {
+/* The card leans in 3D only under a mouse. Phones keep plain flat cards, which every browser draws the same way. */
+@media (hover: hover) and (pointer: fine) {
+  .path-card { transform: perspective(900px) rotateX(calc(var(--py) * -7deg)) rotateY(calc(var(--px) * 9deg)); }
+  .path-card:active { transform: perspective(900px) scale(0.98); }
   .path-card:hover { border-color: var(--primary); box-shadow: var(--shadow-deep); }
   .path-card[aria-selected='true']:hover { box-shadow: 0 0 0 1px var(--primary), 0 34px 50px -28px var(--primary); }
-  .path-card:hover .path-card__scene { transform: translateZ(16px); }
-  .path-card:hover .path-card__icon { transform: translateZ(46px); }
-  .path-card:hover .path-card__text, .path-card:hover .path-card__more { transform: translateZ(26px); }
-  .path-card:hover .path-card__disc { scale: 1.08; }
-  .path-card:hover .path-card__people img { transform: scale(1.04); }
-  .path-card:hover .path-card__people img:has(+ img) { opacity: 0; }
-  .path-card:hover .path-card__people img + img { opacity: 1; }
+  .path-card:hover .path-card__icon { transform: translateY(-4px) scale(1.08) rotate(-5deg); }
+  .path-card:hover .path-card__disc::before { transform: scale(1.08); }
+  .path-card:hover .path-card__photo img { transform: scale(1.04); }
+  .path-card:hover .path-card__photo--before { opacity: 0; }
+  .path-card:hover .path-card__photo--after { opacity: 1; }
   .path-card:hover .path-card__more svg { transform: translateX(4px); }
   .path-card[aria-selected='true']:hover .path-card__more svg { transform: translateY(3px); }
-}
-
-/* On wide screens the sixth path, for people already happy in IT, is a slim bar under the five cards. */
-@media (min-width: 1000px) {
-  .path-slot[data-wide='true'] { grid-column: 1 / -1; }
-  [data-wide='true'] .path-card { flex-direction: row; align-items: center; gap: 0.35rem; padding: 0.7rem 0.9rem; border-radius: 18px; transform: none; }
-  [data-wide='true'] .path-card:active { transform: scale(0.995); }
-  [data-wide='true'] .path-card > * { transform: none; }
-  [data-wide='true'] .path-card__scene { display: none; }
-  [data-wide='true'] .path-card__icon { width: 42px; height: 42px; margin: 0; border: 0; }
-  [data-wide='true'] .path-card__text { display: flex; align-items: baseline; gap: 0.8rem; padding-top: 0; }
-  [data-wide='true'] .path-card__text strong { margin: 0; }
-  [data-wide='true'] .path-card__more { margin: 0; }
-  /* Cards rise one after another. */
-  .path-slot { animation-range: entry calc(var(--index) * 34px) entry calc(240px + var(--index) * 34px); }
-  .path-slot[data-wide='true'] { animation-range: entry 0px entry 120px; }
 }
 
 .paths__panel { position: relative; margin-top: clamp(1rem, 1.8vw, 1.5rem); padding: clamp(1.25rem, 3vw, 2.5rem); border: 1px solid var(--glass-line); border-radius: 26px; background: linear-gradient(150deg, var(--glass-shine), transparent 40%), var(--glass-strong); box-shadow: var(--shadow); overflow: hidden; }
@@ -68,24 +61,33 @@
 .paths .steps { margin: clamp(1.4rem, 2.6vw, 2.1rem) 0 0; }
 .paths .steps li::before { border-color: transparent; background: linear-gradient(130deg, var(--button-from), var(--button-to)); color: var(--on-primary); }
 
-@media (max-width: 999px) {
+/* Tablets and small laptops: two rows of three, with a stage wider than the person */
+@media (max-width: 1179px) {
   .paths__cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .path-card__scene { height: clamp(140px, 21vw, 200px); }
-  .path-card__disc { width: min(76%, 190px); }
+  .path-slot { transition-delay: 0s; }
+  .path-slot:nth-child(3n + 2) { transition-delay: 70ms; }
+  .path-slot:nth-child(3n) { transition-delay: 140ms; }
+  .path-card__scene { --photo: 62%; }
+  .path-card__text strong { font-size: 1.12rem; }
 }
+@media (max-width: 899px) { .path-card__scene { --photo: 78%; } }
 @media (max-width: 760px) {
   .paths__intro { flex-direction: column; align-items: flex-start; }
 }
-@media (max-width: 640px) {
+/* Phones: three rows of two */
+@media (max-width: 639px) {
   .paths__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
-  .path-card { padding: 0.4rem 0.4rem 0.75rem; border-radius: 20px; }
-  .path-card__scene { height: clamp(104px, 33vw, 170px); margin-top: 1.5rem; border-radius: 15px; }
-  .path-card__people { inset-block-start: -1.5rem; border-radius: 0 0 15px 15px; }
-  .path-card__count { bottom: 0.4rem; right: 0.4rem; padding-inline: 0.45rem; font-size: 0.7rem; }
+  .path-slot:nth-child(n) { transition-delay: 0s; }
+  .path-slot:nth-child(even) { transition-delay: 70ms; }
+  .path-card { padding: 0.4rem 0.4rem 0.8rem; border-radius: 20px; }
+  .path-card__scene { --photo: 96%; }
+  .path-card__scene::before { border-radius: 15px; }
+  .path-card__people { border-radius: 0 0 15px 15px; }
+  .path-card__count { bottom: 0.4rem; right: 0.4rem; padding: 0.2rem 0.45rem; font-size: 0.7rem; }
   .path-card__icon { width: 42px; height: 42px; margin-left: 0.45rem; }
   .path-card__text { padding: 0.5rem 0.45rem 0; font-size: 0.84rem; }
   .path-card__text strong { font-size: clamp(0.95rem, 4.2vw, 1.12rem); }
-  .path-card__more { margin-top: 0.5rem; padding-inline: 0.45rem; font-size: 0.84rem; }
+  .path-card__more { margin-top: 0.5rem; padding: 0 0.45rem; font-size: 0.84rem; }
   .paths__intro .button { width: 100%; }
 }
 /* Only screens too narrow for two readable columns, such as folded phones, get one. */

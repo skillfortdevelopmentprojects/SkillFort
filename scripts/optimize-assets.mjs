@@ -104,5 +104,24 @@ async function campus() {
   }
 }
 
-await Promise.all([campus(), mentor(), stories(), companies(), logos(), hero(), journey()]);
+// Photos for the "Pick your starting point" cards: small squares in AVIF and WebP, and a PNG that every browser can show.
+async function paths() {
+  const save = async (name, source) => {
+    for (const size of [320, 640]) {
+      const square = sharp(source).resize({ width: size, height: size, fit: 'contain', position: 'bottom', background: { r: 0, g: 0, b: 0, alpha: 0 } });
+      await square.clone().avif({ quality: 52, effort: 6 }).toFile(`${OUT}/paths/${name}-${size}.avif`);
+      await square.clone().webp({ quality: 74, alphaQuality: 85 }).toFile(`${OUT}/paths/${name}-${size}.webp`);
+      if (size === 320) await square.clone().png({ palette: true, quality: 80 }).toFile(`${OUT}/paths/${name}.png`);
+    }
+  };
+  fs.mkdirSync(`${OUT}/paths`, { recursive: true });
+  // Made from the finished photos, so a person looks the same here and in the walk.
+  for (const file of fs.readdirSync(`${OUT}/hero`)) {
+    if (/-(before|after)\.webp$/.test(file)) await save(path.parse(file).name, `${OUT}/hero/${file}`);
+  }
+  await save('upskill', `${OUT}/student.webp`);
+}
+
+if (!process.argv.includes('paths')) await Promise.all([campus(), mentor(), stories(), companies(), logos(), hero(), journey()]);
+await paths();
 console.log('Assets written to', OUT);

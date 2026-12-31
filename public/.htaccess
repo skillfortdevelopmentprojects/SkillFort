@@ -1,3 +1,7 @@
+# Older servers do not know these types, and some browsers refuse images sent without one.
+AddType image/avif .avif
+AddType image/webp .webp
+
 RewriteEngine On
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d

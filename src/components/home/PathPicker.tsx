@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import { useRef, type KeyboardEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { CAREER_PATHS } from '../../data/paths';
+import { useCardReveal } from '../../hooks/useCardReveal';
 import { ROUTES } from '../../lib/routes';
 import PathCard from './PathCard';
 
@@ -15,6 +16,8 @@ export default function PathPicker({ selected, onSelect }: PathPickerProps) {
   const panel = useRef<HTMLDivElement>(null);
   const path = CAREER_PATHS.find(({ id }) => id === selected) ?? CAREER_PATHS[0];
   const PathIcon = path.icon;
+
+  useCardReveal(tabs);
 
   const onKeyDown = (event: KeyboardEvent) => {
     const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];

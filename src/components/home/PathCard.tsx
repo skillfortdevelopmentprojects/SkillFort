@@ -1,9 +1,9 @@
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import type { CSSProperties } from 'react';
-import student from '../../assets/student.webp';
 import { JOURNEY_PROFILES } from '../../data/journeyProfiles';
 import type { CareerPath } from '../../data/paths';
 import { usePointerDepth } from '../../hooks/usePointerDepth';
+import PathPhoto from './PathPhoto';
 
 interface PathCardProps {
   path: CareerPath;
@@ -15,10 +15,10 @@ interface PathCardProps {
 /** One starting point, as a tab. Hovering or choosing it turns the person into the IT professional. */
 export default function PathCard({ path: { id, label, teaser, steps, icon: Icon }, index, isSelected, onSelect }: PathCardProps) {
   const card = usePointerDepth<HTMLButtonElement>();
-  const photos = JOURNEY_PROFILES.find((profile) => profile.id === id);
+  const changes = JOURNEY_PROFILES.some((profile) => profile.id === id);
 
   return (
-    <div className="path-slot reveal" role="presentation" data-wide={!photos} style={{ '--index': index } as CSSProperties}>
+    <div className="path-slot" role="presentation" style={{ '--index': index } as CSSProperties}>
       <button
         ref={card}
         id={`tab-${id}`}
@@ -33,13 +33,13 @@ export default function PathCard({ path: { id, label, teaser, steps, icon: Icon 
         <span className="path-card__scene" aria-hidden="true">
           <span className="path-card__people">
             <span className="path-card__disc" />
-            {photos ? (
+            {changes ? (
               <>
-                <img src={photos.before} alt="" width={720} height={720} loading="lazy" />
-                <img src={photos.after} alt="" width={720} height={720} loading="lazy" />
+                <PathPhoto name={`${id}-before`} role="before" />
+                <PathPhoto name={`${id}-after`} role="after" />
               </>
             ) : (
-              <img src={student} alt="" width={880} height={1000} loading="lazy" />
+              <PathPhoto name={id} role="only" />
             )}
           </span>
           <span className="path-card__count">{steps.length} steps</span>

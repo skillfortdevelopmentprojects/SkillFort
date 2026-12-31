@@ -60,4 +60,6 @@ The people and buildings in the walk to SkillFort are real photographs from Unsp
 | `facade-day` | photo-1656213348062-497af8b8e685 by [@panos_kats](https://unsplash.com/@panos_kats), straightened and cropped |
 | `facade-night`, `lobby` | photo-1576242112365-49e5d83e1b31, cropped |
 
+The build supports browsers from 2021 on (`build.target` in `vite.config.ts`). Raising it makes older iPhones ignore the phone layouts, so check there first.
+
 To replace a person, put a transparent WebP with the same name in `external/hero` and run `npm run assets`. If the new person is much wider or narrower, update `WIDTHS` in `src/components/home/drawJourney.ts`, which keeps people from overlapping.
