@@ -59,7 +59,7 @@
 .course__foot { margin-top: auto; padding-top: 0.85rem; border-top: 1px solid var(--border); }
 .course__buttons { display: flex; margin-top: 0.75rem; }
 .course__modes { position: absolute; bottom: 0.6rem; left: 0.6rem; padding: 0.22rem 0.6rem; border-radius: 8px; background: rgb(13 22 42 / 0.86); color: #fff; font-size: 0.78rem; font-weight: 700; }
-.course__cart, .course__buy { text-decoration: none; position: relative; z-index: 2; display: flex; flex: 1; align-items: center; justify-content: center; min-width: 0; min-height: 44px; padding: 0 0.4rem; border: 1.5px solid var(--primary); border-radius: 12px; color: var(--text); font-family: var(--font-heading); font-size: 0.9rem; font-weight: 700; white-space: nowrap; transition: background-color 0.2s, color 0.2s, transform 0.2s var(--ease); }
+.course__cart, .course__buy { text-decoration: none; position: relative; z-index: 2; display: flex; flex: 1; align-items: center; justify-content: center; min-width: 0; min-height: 44px; padding: 0 0.2rem; border: 1.5px solid var(--primary); border-radius: 12px; color: var(--text); font-family: var(--font-heading); font-size: 0.9rem; font-weight: 700; white-space: nowrap; transition: background-color 0.2s, color 0.2s, transform 0.2s var(--ease); }
 .course__buy { margin-left: 0.55rem; border-color: transparent; background: linear-gradient(110deg, var(--button-from), var(--button-to)); color: #0b0d10; }
 .course__cart svg { flex: none; margin-right: 0.4rem; }
 .course__cart[data-added='true'] { background: var(--primary); color: var(--on-primary); }
@@ -157,9 +157,17 @@
   .course-rail .course h3 { min-height: 2.5em; }
   .course-row__head { display: block; }
   .course-row__head .text-link { margin-left: 0; }
+}
+/* The widths where cards are at their narrowest, just before a column drops away and on the smallest phones. */
+@media (max-width: 359px), (min-width: 560px) and (max-width: 599px), (min-width: 860px) and (max-width: 899px) {
   .course .price strong, .course .price s { margin-right: 0.3rem; }
   .course .price strong { font-size: 1.08rem; }
   .course .price s { font-size: 0.76rem; }
   .course .price b { padding: 0.1rem 0.3rem; font-size: 0.7rem; }
   .course__cart svg { display: none; }
+}
+@media (max-width: 299px) {
+  .course__buttons { flex-direction: column; }
+  .course__cart, .course__buy { flex: none; }
+  .course__buy { margin: 0.5rem 0 0; }
 }
