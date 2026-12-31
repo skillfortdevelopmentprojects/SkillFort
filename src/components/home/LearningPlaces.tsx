@@ -78,7 +78,7 @@ export default function LearningPlaces() {
             title="Learn from home"
             text="Join the same courses online, from wherever you are, and keep your own routine."
             photo={{ large: homePhoto, small: homeSmall, alt: 'A learner wearing headphones, following a class on a laptop at home' }}
-            badge={<><Clock size={17} aria-hidden="true" /> {SITE.hours}</>}
+            badge={<><Clock size={17} aria-hidden="true" /> {'Learn Anytime. Grow Anytime.'}</>}
             action={<Link to={ROUTES.advisor} className="button button--primary">Book a free online demo <ArrowRight size={19} aria-hidden="true" /></Link>}
           >
             {ONLINE.map(({ icon: Icon, text }) => (
