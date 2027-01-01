@@ -111,7 +111,13 @@
 @media (hover: hover) and (pointer: fine) {
   .buy:hover .course__photo img, .detail__stories li:hover img { transform: scale(1.05); }
 }
-@media (min-width: 1000px) and (min-height: 940px) { .buy { position: sticky; top: calc(var(--nav-height) + 1rem); } }
+/* Beside the details, the card follows the page below the menu bar. Where the window is shorter than the card, its lower
+   part scrolls inside it, so the price and buttons are always in view. */
+@media (min-width: 1000px) {
+  .buy { --top: calc(var(--nav-height) + 1.5rem); position: sticky; top: var(--top); display: flex; flex-direction: column; max-height: calc(100vh - var(--top) - 1rem); }
+  .buy__body { flex: 0 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+}
+@media (min-width: 1000px) and (max-height: 579px) { .buy .course__media { padding-bottom: 30%; } }
 @media (max-width: 1179px) {
   .detail__body { grid-template-columns: minmax(0, 1fr) 340px; column-gap: 36px; }
   .detail__intro { max-width: calc(100% - 376px); }
