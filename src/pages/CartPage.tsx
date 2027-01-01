@@ -7,7 +7,7 @@ import OrderSummary from '../components/shop/OrderSummary';
 import { programsBySlug } from '../data/programs';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { isPriced } from '../lib/price';
-import { checkoutHref, offlineHref, ROUTES } from '../lib/routes';
+import { checkoutHref, classesHref, ROUTES } from '../lib/routes';
 import { addToCart, removeFromCart, saveForLater, toggleWishlist, useShop } from '../lib/shop';
 
 export default function CartPage() {
@@ -31,7 +31,6 @@ export default function CartPage() {
                   return (
                     <CartLine key={slug} program={program}>
                       <BuyButton program={program} className="button button--outline button--small" />
-                      <Link to={offlineHref(slug)} className="text-link">Join offline batch<span className="sr-only">: {name}</span></Link>
                       <button type="button" className="text-link" onClick={() => saveForLater(slug)}>Save for later<span className="sr-only">: {name}</span></button>
                       <button type="button" className="text-link cart-line__remove" onClick={() => removeFromCart(slug)}><Trash2 size={17} aria-hidden="true" /> Remove<span className="sr-only"> {name}</span></button>
                     </CartLine>
@@ -66,6 +65,7 @@ export default function CartPage() {
               {payable.length < cart.length && <p className="summary__note">Courses without a fee are not in this total.</p>}
               <Link to={checkoutHref()} className="button button--primary button--gold">Proceed to checkout</Link>
               <Link to={ROUTES.programs} className="text-link">Keep browsing</Link>
+              <p className="summary__note">Live classes are not included. <Link className="inline-link" to={classesHref()}>Ask about live classes</Link></p>
             </OrderSummary>
           )}
         </div>

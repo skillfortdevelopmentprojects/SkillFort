@@ -2,8 +2,10 @@ import { Search, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import AdvisorBand from '../components/AdvisorBand';
+import ClassesPanel from '../components/courses/ClassesPanel';
 import CourseLists from '../components/courses/CourseLists';
 import CourseCard from '../components/courses/CourseCard';
+import LearningOptions from '../components/courses/LearningOptions';
 import PageHero from '../components/PageHero';
 import { PROGRAM_CATEGORIES, PROGRAMS, HOT_AND_NEW, TRENDING, type Program } from '../data/programs';
 import { CAREER_PATHS } from '../data/paths';
@@ -23,8 +25,8 @@ const SORTS: Record<string, { label: string; compare?: (a: Program, b: Program) 
   short: { label: 'Shortest first', compare: (a, b) => a.weeks - b.weeks },
   long: { label: 'Longest first', compare: (a, b) => b.weeks - a.weeks },
   name: { label: 'Name, A to Z', compare: (a, b) => a.name.replace(/^\W+/, '').localeCompare(b.name.replace(/^\W+/, '')) },
-  // Offered once there are fees to compare.
-  ...(PROGRAMS.some(({ price }) => price) && { price: { label: 'Lowest price', compare: (a: Program, b: Program) => fee(a) - fee(b) } }),
+  // Offered only when the fees differ.
+  ...(new Set(PROGRAMS.map(fee)).size > 1 && { price: { label: 'Lowest price', compare: (a: Program, b: Program) => fee(a) - fee(b) } }),
 };
 
 const text = ({ name, category, summary, topics, roles, level, trainer }: Program) => [name, category, summary, ...topics, roles, level, trainer?.name ?? ''].join(' ').toLowerCase();
@@ -42,7 +44,7 @@ const LISTING = JSON.stringify({
 });
 
 export default function ProgramsPage() {
-  usePageMeta('Our Programs', `${PROGRAMS.length} software courses in full stack, data, AI, cloud, security, testing, SAP and digital marketing.`);
+  usePageMeta('Our Programs', `${PROGRAMS.length} recorded video courses in full stack, data, AI, cloud, security, testing, SAP and digital marketing.`);
   // Every choice lives in the address, so a filtered list can be shared and survives going back.
   const [params, setParams] = useSearchParams();
   // Saved courses count from the next visit, so a card does not vanish while someone is using it.
@@ -105,7 +107,7 @@ export default function ProgramsPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: LISTING }} />
-      <PageHero title="Our programs" lead={`${PROGRAMS.length} courses, online or on campus. Search by skill, filter by subject, and save the ones that fit.`}>
+      <PageHero title="Our programs" lead={`Learn from ${PROGRAMS.length} courses, online or on campus. Search by skill, filter by subject, and save the ones that fit.`}>
         <form className="finder" role="search" onSubmit={(event) => event.preventDefault()}>
           <Search size={21} aria-hidden="true" />
           <input ref={field} type="search" defaultValue={query} onChange={(event) => set({ q: event.target.value || undefined })} placeholder="Search a course, skill or job" aria-label="Search courses" enterKeyHint="search" autoComplete="off" />
@@ -114,7 +116,8 @@ export default function ProgramsPage() {
       </PageHero>
       <section ref={section} className="section section--tight discover" aria-labelledby="discover-title">
         <div className="container">
-          <div className="discover__views" role="group" aria-label="Choose a list">
+          <LearningOptions />
+          <div className="discover__views" id="courses" role="group" aria-label="Choose a list">
             {(Object.keys(VIEWS) as View[]).map((key) => (
               <button key={key} type="button" aria-pressed={key === view} onClick={() => set({ view: key === 'all' ? undefined : key })}>{VIEWS[key]}</button>
             ))}
@@ -153,6 +156,7 @@ export default function ProgramsPage() {
           )}
         </div>
       </section>
+      <div className="container discover__classes"><ClassesPanel /></div>
       <AdvisorBand />
     </>
   );

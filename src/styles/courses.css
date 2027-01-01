@@ -59,7 +59,6 @@
 .course__badge[data-badge='Hot & New'] { background: linear-gradient(120deg, var(--button-from), var(--button-to)); color: #0b0d10; }
 .course__foot { margin-top: auto; padding-top: 0.85rem; border-top: 1px solid var(--border); }
 .course__buttons { display: flex; margin-top: 0.75rem; }
-.course__modes { position: absolute; bottom: 0.6rem; left: 0.6rem; padding: 0.22rem 0.6rem; border-radius: 8px; background: rgb(13 22 42 / 0.86); color: #fff; font-size: 0.78rem; font-weight: 700; }
 .course__cart, .course__buy { text-decoration: none; position: relative; z-index: 2; display: flex; flex: 1; align-items: center; justify-content: center; min-width: 0; min-height: 44px; padding: 0 0.2rem; border: 1.5px solid var(--primary); border-radius: 12px; color: var(--text); font-family: var(--font-heading); font-size: 0.9rem; font-weight: 700; white-space: nowrap; transition: background-color 0.2s, color 0.2s, transform 0.2s var(--ease); }
 .course__buy { margin-left: 0.55rem; border-color: transparent; background: linear-gradient(110deg, var(--button-from), var(--button-to)); color: #0b0d10; }
 .course__cart svg { flex: none; margin-right: 0.4rem; }
@@ -88,6 +87,61 @@
 .course-grid > li:nth-child(4n + 2) { transition-delay: 70ms; }
 .course-grid > li:nth-child(4n + 3) { transition-delay: 140ms; }
 .course-grid > li:nth-child(4n) { transition-delay: 210ms; }
+
+/* How a recorded course works */
+.learning-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.learning-steps li { display: flex; align-items: flex-start; padding: 1.15rem; border: 1px solid var(--border); border-radius: 20px; background: var(--surface-raised); }
+.learning-steps li > span { display: grid; flex: none; place-items: center; width: 48px; height: 48px; margin-right: 0.95rem; border-radius: 14px; background: linear-gradient(150deg, #24365a, #101a30); color: #fdb700; }
+.learning-steps h3 { font-size: 1.08rem; }
+.learning-steps p { margin-top: 0.25rem; color: var(--muted); font-size: 0.94rem; line-height: 1.5; }
+
+/* The two ways to learn. Buying is gold and filled, asking the office is plain, so they never read as one package. */
+.options { margin-bottom: clamp(1.75rem, 3vw, 2.5rem); }
+.options > h2 { margin-bottom: 1rem; font-size: clamp(1.5rem, 2.5vw, 1.95rem); }
+.options > ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+.option { position: relative; display: flex; flex-direction: column; align-items: flex-start; padding: 1.5rem; border: 1px solid var(--border); border-radius: 22px; background: var(--surface); transition: transform 0.35s var(--ease), box-shadow 0.35s, border-color 0.25s; }
+.option--buy { border: 2px solid var(--primary); background: linear-gradient(140deg, var(--accent-soft), transparent 62%), var(--surface-raised); box-shadow: var(--shadow); }
+.option__tag { padding: 0.2rem 0.7rem; border-radius: 8px; background: linear-gradient(150deg, #24365a, #101a30); color: #fff; font-size: 0.84rem; font-weight: 700; }
+.option--buy .option__tag { background: linear-gradient(120deg, var(--button-from), var(--button-to)); color: #0b0d10; }
+.options .option h3 { display: flex; align-items: center; margin-top: 0.85rem; font-size: 1.28rem; line-height: 1.25; }
+.option h3 svg { flex: none; margin-right: 0.6rem; color: var(--accent-text); }
+.option__cost { display: flex; flex-wrap: wrap; align-items: baseline; min-height: 2.5rem; margin-top: 0.4rem; color: var(--muted); font-weight: 600; }
+.option__cost span { margin-right: 0.4rem; }
+.option__cost strong { margin-right: 0.5rem; color: var(--text); font-family: var(--font-heading); font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
+.option ul { margin: 0.5rem 0 1.2rem; }
+.option li { display: flex; align-items: flex-start; padding: 0.22rem 0; }
+.option li svg { flex: none; margin: 0.2rem 0.6rem 0 0; color: var(--accent-text); }
+.option .button { width: 100%; margin-top: auto; }
+.discover__views { scroll-margin-top: calc(var(--nav-height) + 1.25rem); }
+@media (hover: hover) and (pointer: fine) { .option:hover { border-color: var(--primary); box-shadow: var(--shadow-deep); transform: perspective(1200px) translateY(-3px) rotateX(1.2deg); } }
+@media (max-width: 639px) { .options > ul { grid-template-columns: minmax(0, 1fr); gap: 0.85rem; } .option { padding: 1.2rem; } .option__cost { min-height: 0; } }
+
+/* Live classes: navy, so they never look like part of the recorded course. */
+.classes { padding: clamp(1.4rem, 4vw, 3rem); border-radius: 28px; background: radial-gradient(50% 80% at 100% 0%, rgb(253 183 0 / 0.14), transparent 72%), linear-gradient(150deg, #1d2d4f, #0f1a31); color: #fff; scroll-margin-top: calc(var(--nav-height) + 1rem); }
+.classes__tag { display: inline-block; padding: 0.25rem 0.7rem; border-radius: 8px; background: rgb(253 183 0 / 0.18); color: #ffd257; font-size: 0.86rem; font-weight: 700; }
+.classes h2 { margin: 0.8rem 0 0; font-size: clamp(1.55rem, 3vw, 2.3rem); }
+.classes__lead { max-width: 40rem; margin-top: 0.75rem; color: #dbe2f0; }
+.classes__steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 1.5rem; margin-top: 1.6rem; }
+.classes__steps li { display: flex; align-items: flex-start; }
+.classes__steps li > span { display: grid; flex: none; place-items: center; width: 38px; height: 38px; margin-right: 0.85rem; border: 1.5px solid #fdb700; border-radius: 50%; color: #ffd257; font-family: var(--font-heading); font-weight: 800; }
+.classes h3 { font-size: 1.08rem; }
+.classes__steps p { margin-top: 0.2rem; color: #dbe2f0; font-size: 0.95rem; }
+.classes__offices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; margin-top: 1.4rem; }
+.classes__offices li { padding: 0.8rem 0 0.35rem; border-top: 1px solid rgb(255 255 255 / 0.15); }
+.classes__offices div span { display: block; color: #b8c3d9; font-size: 0.92rem; }
+.classes__offices p { display: flex; flex-wrap: wrap; }
+.classes__offices a { display: inline-flex; align-items: center; min-height: 44px; margin-right: 1.3rem; color: #ffd257; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.classes__offices a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.classes__offices svg { flex: none; margin-right: 0.45rem; }
+.classes__ask { margin-top: 1.2rem; }
+.discover__classes { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+@media (max-width: 899px) { .classes__steps { grid-template-columns: minmax(0, 1fr); } .learning-steps { grid-template-columns: minmax(0, 1fr); gap: 0.7rem; } }
+@media (max-width: 639px) {
+  .classes { border-radius: 22px; }
+  .classes__offices { grid-template-columns: minmax(0, 1fr); }
+  .classes__ask { width: 100%; }
+}
+@media (max-width: 339px) { .classes { padding: 1.2rem 0.9rem; } }
 
 /* Programs page */
 .finder { position: relative; display: flex; align-items: center; max-width: 34rem; margin-top: 1.75rem; }
@@ -174,3 +228,4 @@
   .course__cart, .course__buy { flex: none; }
   .course__buy { margin: 0.5rem 0 0; }
 }
+@media (max-width: 339px) { .classes .classes__ask { width: 100%; padding-inline: 0.5rem; } }

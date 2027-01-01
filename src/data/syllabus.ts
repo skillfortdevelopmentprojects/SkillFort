@@ -2,7 +2,6 @@
 export interface Syllabus {
   about: string;
   effort: string;
-  mode: string;
   outcomes: string[];
   skills: string[];
   tools: string[];
@@ -13,7 +12,6 @@ export const SYLLABUS: Record<string, Syllabus> = {
   'ai-java-full-stack': {
     about: 'The Java full-stack path updated for 2026: Spring Boot APIs, React or Thymeleaf UI, cloud deploy, plus consuming AI services from Java. Aimed at the large Java hiring funnel in services and product MNCs.',
     effort: '14 hours a week',
-    mode: 'Classroom + LMS',
     outcomes: ['Build and document a Spring Boot + UI application.', 'Integrate an AI API behind a Java service with tests.', 'Survive Java + Spring interview batteries used by MNCs.'],
     skills: ['Core Java', 'Spring Boot', 'JPA / Hibernate', 'REST security', 'React or Angular intro', 'Microservices basics', 'AI API integration', 'Testing with JUnit'],
     tools: ['Java 17+', 'Spring Boot', 'Maven', 'MySQL', 'React', 'Docker', 'Postman'],
@@ -28,7 +26,6 @@ export const SYLLABUS: Record<string, Syllabus> = {
   'ai-python-full-stack': {
     about: 'Full-stack Python plus applied AI. You will build web products with Django or FastAPI, a modern frontend, and at least one production AI feature (search, copilot, or classification). Placement target: Python developer / AI app engineer.',
     effort: '14 hours a week',
-    mode: 'Classroom + LMS',
     outcomes: ['Ship a full-stack Python product with auth, CRUD, and an AI feature.', 'Talk backend trade-offs (Django vs FastAPI) in interviews.', 'Deploy with Docker and a simple CI check.'],
     skills: ['Python engineering', 'Django / FastAPI', 'REST & auth', 'SQL + ORM', 'React basics', 'AI feature integration', 'Testing', 'Deployment'],
     tools: ['Python', 'Django', 'FastAPI', 'React', 'PostgreSQL', 'Docker', 'OpenAI API'],
@@ -43,7 +40,6 @@ export const SYLLABUS: Record<string, Syllabus> = {
   'mern-mean': {
     about: 'JavaScript full stack for product and startup roles. MERN is the default; MEAN is offered for Angular-heavy service companies. You will build auth, REST, and a polished SPA, then deploy. AI-assisted coding is taught as a skill, not a crutch.',
     effort: '12–14 hours a week',
-    mode: 'Classroom + LMS',
     outcomes: ['Ship a deployed MERN or MEAN application with auth.', 'Read and extend someone else\'s Express + SPA codebase.', 'Clear JS, React/Angular, and Node interview rounds.'],
     skills: ['JavaScript / TypeScript', 'Node & Express', 'MongoDB', 'React or Angular', 'REST & JWT', 'State management', 'Testing', 'Deploy on cloud'],
     tools: ['Node.js', 'Express', 'MongoDB', 'React', 'Angular', 'Vercel / Render'],
@@ -58,7 +54,6 @@ export const SYLLABUS: Record<string, Syllabus> = {
   'dotnet-php': {
     about: 'Choose a primary track (.NET or PHP) with shared web engineering: HTTP, SQL, auth, and deployment. .NET covers C# and ASP.NET Core; PHP covers Laravel. Useful for students targeting mixed web shops and enterprise Microsoft accounts.',
     effort: '12 hours a week',
-    mode: 'Classroom, split batches',
     outcomes: ['Deliver a production-shaped web app in your chosen stack.', 'Interview for junior .NET or PHP/Laravel roles with a GitHub repo.', 'Understand HTTP, SQL, and auth well enough to switch stacks later.'],
     skills: ['C# or PHP', 'MVC architecture', 'REST APIs', 'SQL Server / MySQL', 'Auth & roles', 'Blade / Razor views', 'Composer / NuGet', 'Hosting'],
     tools: ['ASP.NET Core', 'C#', 'Laravel', 'PHP', 'SQL Server', 'MySQL', 'Git'],
@@ -73,7 +68,6 @@ export const SYLLABUS: Record<string, Syllabus> = {
   'data-engineering': {
     about: 'Train for data engineer roles: ingest messy sources, model warehouses, schedule reliable jobs, and document data contracts. Built around Spark, SQL, cloud storage, and orchestration, the stack showing up in Chennai JDs.',
     effort: '12 hours a week',
-    mode: 'Classroom + cloud labs',
     outcomes: ['Design and run a production-style pipeline with quality checks.', 'Speak warehouse vs lakehouse trade-offs in interviews.', 'Deliver a Git-tracked dbt + Airflow project on your portfolio.'],
     skills: ['Dimensional modelling', 'ETL / ELT design', 'Spark transformations', 'Airflow DAGs', 'Data quality tests', 'Lakehouse patterns', 'SQL performance', 'Cloud data services'],
     tools: ['SQL', 'Python', 'Spark', 'Airflow', 'dbt', 'AWS / GCP', 'Snowflake'],
@@ -86,9 +80,8 @@ export const SYLLABUS: Record<string, Syllabus> = {
     ],
   },
   'data-analyst': {
-    about: 'A placement-oriented analyst track. You will clean data, write interview-grade SQL, visualise in Power BI, and narrate insights the way business stakeholders buy them. Includes a hiring sprint with case interviews.',
+    about: 'A placement-oriented analyst track. You will clean data, write interview-grade SQL, visualise in Power BI, and narrate insights the way business stakeholders buy them.',
     effort: '10 hours a week',
-    mode: 'Classroom + LMS',
     outcomes: ['Build a Power BI product a manager can open on Monday morning.', 'Clear SQL rounds with window functions and business metrics.', 'Present insights with a recommendation, not a chart dump.'],
     skills: ['Advanced Excel', 'SQL analytics', 'Power BI dashboards', 'Python (Pandas)', 'Statistics for business', 'Data storytelling', 'Stakeholder comms', 'Dashboard UX'],
     tools: ['Excel', 'SQL', 'Power BI', 'Python', 'Tableau basics', 'Google Sheets'],
@@ -103,7 +96,6 @@ export const SYLLABUS: Record<string, Syllabus> = {
   'data-science': {
     about: 'Move past notebook tutorials. This program covers statistical thinking, classical ML, feature work, experiment design, and how to defend a model in a business review. Aimed at analyst-to-scientist and fresher DS roles.',
     effort: '12 hours a week',
-    mode: 'Classroom + Kaggle-style labs',
     outcomes: ['Own a modelling project from question to monitored metric.', 'Detect leakage and overfit in take-home assignments.', 'Explain model choices to non-ML interviewers.'],
     skills: ['Inferential statistics', 'Feature engineering', 'Supervised learning', 'Model evaluation', 'Experiment design', 'Python for DS', 'SQL for features', 'Stakeholder translation'],
     tools: ['Python', 'scikit-learn', 'Pandas', 'SQL', 'Jupyter', 'MLflow basics'],
@@ -118,7 +110,6 @@ export const SYLLABUS: Record<string, Syllabus> = {
   'oracle': {
     about: 'Master Oracle Database the way product and services teams use it: SQL, PL/SQL packages, performance, and admin basics. Designed for developer and junior DBA placements still abundant across Chennai enterprise accounts.',
     effort: '8–10 hours a week',
-    mode: 'Classroom + live DB labs',
     outcomes: ['Write production-grade PL/SQL with error handling and bulk ops.', 'Read an explain plan and fix the obvious slow query.', 'Clear Oracle developer written tests and live SQL rounds.'],
     skills: ['Oracle SQL', 'PL/SQL programming', 'Packages & triggers', 'Performance tuning', 'Backup & recovery basics', 'Users & privileges', 'Data modelling', 'Interview SQL patterns'],
     tools: ['Oracle DB', 'SQL Developer', 'SQLcl', 'ER modelling tools'],
@@ -133,7 +124,6 @@ export const SYLLABUS: Record<string, Syllabus> = {
   'snowflake': {
     about: 'Learn Snowflake as a working data platform, architecture, virtual warehouses, Time Travel, semi-structured data, Snowpipe, and role-based access. Pair it with SQL and Python for analyst-plus and DE roles.',
     effort: '8 hours a week',
-    mode: 'Classroom + Snowflake trial labs',
     outcomes: ['Operate a Snowflake project with roles, warehouses, and cost guards.', 'Query JSON/Parquet natively and model it for BI.', 'Talk Snowflake vs traditional warehouses in interviews.'],
     skills: ['Snowflake architecture', 'Warehouse sizing', 'Time Travel & cloning', 'Semi-structured SQL', 'Snowpipe', 'RBAC', 'Cost governance', 'Python connectors'],
     tools: ['Snowflake', 'SQL', 'Python', 'dbt (intro)', 'AWS S3'],
@@ -148,7 +138,6 @@ export const SYLLABUS: Record<string, Syllabus> = {
   'ai-ml': {
     about: 'A combined AI/ML career path: classical ML for structured data, deep learning intuition, and applied generative APIs. Built for engineers and analysts targeting ML Engineer / Applied AI roles in product and services companies.',
     effort: '12–14 hours a week',
-    mode: 'Classroom + GPU labs',
     outcomes: ['Train, evaluate, and serve a model with a reproducible repo.', 'Add an LLM layer only where it beats classical ML.', 'Interview across both "ML round" and "GenAI round".'],
     skills: ['ML algorithms', 'Neural network basics', 'NLP pipelines', 'Computer vision intro', 'MLOps fundamentals', 'LLM application layer', 'Python engineering', 'Model serving'],
     tools: ['Python', 'scikit-learn', 'PyTorch', 'Hugging Face', 'Docker', 'FastAPI'],
@@ -163,7 +152,6 @@ export const SYLLABUS: Record<string, Syllabus> = {
   'gen-ai': {
     about: 'Go from "I use ChatGPT" to shipping generation features, content systems, copilots, and RAG apps. The course covers prompting that holds up in production, retrieval, lightweight fine-tuning, and the product sense hiring managers now expect.',
     effort: '8–10 hours a week',
-    mode: 'Classroom + LMS',
     outcomes: ['Launch a RAG application with citations and an evaluation set.', 'Choose prompting vs RAG vs fine-tune for a given business problem.', 'Present a GenAI case study with metrics, not screenshots.'],
     skills: ['Prompt engineering', 'RAG pipelines', 'Multimodal generation', 'Fine-tuning basics', 'Guardrails', 'GenAI product design', 'Python for AI apps', 'Cost & latency tuning'],
     tools: ['Python', 'OpenAI / Gemini', 'Hugging Face', 'LangChain', 'Streamlit', 'Pinecone / Chroma'],
@@ -178,7 +166,6 @@ export const SYLLABUS: Record<string, Syllabus> = {
   'agentic-ai': {
     about: 'A job-ready program on building autonomous AI agents, from single-tool assistants to multi-agent crews that research, code, and operate business workflows. You will learn orchestration, memory, evaluation, and production guardrails used in real product teams.',
     effort: '10–12 hours a week',
-    mode: 'Classroom + LMS labs',
     outcomes: ['Ship an agent that uses tools, memory, and evals, not a chatbot demo.', 'Explain agent architecture in interviews with diagrams and trade-offs.', 'Deploy a FastAPI-backed agent with logging and human approval steps.'],
     skills: ['Agent planning & tool use', 'RAG with citations', 'Multi-agent orchestration', 'Eval harnesses & tracing', 'Human-in-the-loop controls', 'Prompt + context engineering', 'API & function calling', 'Production deployment'],
     tools: ['Python', 'LangChain', 'LangGraph', 'OpenAI / Gemini APIs', 'Vector DBs', 'FastAPI'],
@@ -193,7 +180,6 @@ export const SYLLABUS: Record<string, Syllabus> = {
   'devops-aws': {
     about: 'A DevOps career track mapped to AWS: Linux, Git, Docker, Kubernetes basics, Terraform intro, and the AWS services that appear in every Chennai JD. You will pipeline an app from commit to a monitored environment.',
     effort: '12 hours a week',
-    mode: 'Classroom + AWS labs',
     outcomes: ['Deploy a containerised service with an automated pipeline.', 'Draw and defend a simple AWS architecture in interviews.', 'Debug failed deploys using logs, metrics, and IAM.'],
     skills: ['Linux & networking', 'Git workflows', 'Docker', 'CI/CD (GitHub Actions)', 'AWS core services', 'IaC with Terraform', 'Kubernetes intro', 'Observability'],
     tools: ['AWS', 'Docker', 'Kubernetes', 'Terraform', 'Jenkins / Actions', 'Prometheus'],
@@ -208,7 +194,6 @@ export const SYLLABUS: Record<string, Syllabus> = {
   'cyber-security': {
     about: 'An ethical, defensive-first cyber program: networking, Linux, web app security concepts, SOC workflows, and cloud IAM. Emphasis on blue-team skills, reporting, and labs, not exploit cookbooks. Suitable for SOC analyst and GRC-adjacent junior roles.',
     effort: '10–12 hours a week',
-    mode: 'Classroom + isolated labs',
     outcomes: ['Triage alerts and write an incident note a lead can act on.', 'Explain common web and cloud risks in business language.', 'Interview for junior SOC / security analyst seats with a lab portfolio.'],
     skills: ['Networking & TCP/IP', 'Linux hardening basics', 'Web security concepts', 'SOC triage', 'IAM & cloud security', 'Vulnerability management', 'Incident reporting', 'Policy & awareness'],
     tools: ['Wireshark', 'Linux', 'Burp (authorized labs)', 'SIEM intro', 'AWS IAM'],
@@ -223,7 +208,6 @@ export const SYLLABUS: Record<string, Syllabus> = {
   'playwright-genai': {
     about: 'Become a QA engineer who ships Playwright suites and uses GenAI to draft, heal, and document tests, without skipping fundamentals. Covers API testing, CI, Jira workflow, and interview frameworks used by product companies.',
     effort: '10 hours a week',
-    mode: 'Classroom + device labs',
     outcomes: ['Own a Playwright repo a team can run in CI on day one.', 'Use GenAI to speed tests without trusting it blindly.', 'Clear SDET interviews with live coding and a defect story.'],
     skills: ['Test design', 'Playwright (TS)', 'API testing', 'CI for tests', 'GenAI test assist', 'Defect lifecycle', 'Accessibility checks', 'Reporting'],
     tools: ['Playwright', 'TypeScript', 'Postman', 'Jira', 'GitHub Actions', 'Allure'],
@@ -238,7 +222,6 @@ export const SYLLABUS: Record<string, Syllabus> = {
   'rpa': {
     about: 'Learn robotic process automation the way BFSI and shared-services teams hire: process discovery, UiPath (or equivalent) workflows, REFramework, orchestrator, and exception handling. Includes GenAI-assisted document understanding.',
     effort: '8–10 hours a week',
-    mode: 'Classroom + bot labs',
     outcomes: ['Build and document a resilient attended/unattended bot.', 'Speak process, control, and exception design in RPA interviews.', 'Add an AI extraction step where templates break.'],
     skills: ['Process mapping', 'UiPath workflows', 'REFramework', 'Orchestrator', 'Exception handling', 'Document understanding', 'Selectors & UI automation', 'Bot governance'],
     tools: ['UiPath', 'Excel', 'Outlook', 'Orchestrator', 'Document AI'],
@@ -253,7 +236,6 @@ export const SYLLABUS: Record<string, Syllabus> = {
   'sap': {
     about: 'An SAP career on-ramp covering ERP navigation, a chosen functional module (FI/MM/SD emphasis), and ABAP awareness so you can sit both functional and techno-functional interviews. Mapped to implementation and support roles in India GCC and partner firms.',
     effort: '10 hours a week',
-    mode: 'Classroom + IDES-style labs',
     outcomes: ['Walk an end-to-end SAP process and explain document flow.', 'Speak functional vs technical SAP work in interviews.', 'Handle a simulated support ticket with notes and transport awareness.'],
     skills: ['ERP process maps', 'SAP navigation', 'FI / MM / SD overview', 'Master data', 'ABAP literacy', 'Fiori intro', 'Transport awareness', 'Support ticketing'],
     tools: ['SAP GUI / Fiori', 'IDES practice', 'Excel', 'Solution Manager concepts'],
@@ -268,7 +250,6 @@ export const SYLLABUS: Record<string, Syllabus> = {
   'digital-marketing': {
     about: 'A practitioner marketing program: SEO, Google Ads, Meta, analytics, and AI-assisted content, measured against leads, not vanity likes. Built for students targeting growth, performance, and in-house marketing roles.',
     effort: '8 hours a week',
-    mode: 'Classroom + live ad labs',
     outcomes: ['Run and read a paid + organic experiment with real metrics.', 'Build a Looker Studio that a founder can understand.', 'Interview with a portfolio of campaigns, not certificates only.'],
     skills: ['SEO', 'Google Ads', 'Meta ads', 'GA4', 'Content systems', 'Landing pages', 'Email / CRM basics', 'AI for marketing'],
     tools: ['GA4', 'Search Console', 'Google Ads', 'Meta Ads Manager', 'Looker Studio', 'Canva'],

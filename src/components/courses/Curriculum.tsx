@@ -2,7 +2,7 @@ import { ChevronDown, CirclePlay } from 'lucide-react';
 import { useState } from 'react';
 import type { Syllabus } from '../../data/syllabus';
 
-const count = (amount: number) => `${amount} ${amount === 1 ? 'lesson' : 'lessons'}`;
+const count = (amount: number) => `${amount} ${amount === 1 ? 'video' : 'videos'}`;
 
 /** The course content, module by module. The first module starts open. */
 export default function Curriculum({ modules }: { modules: Syllabus['modules'] }) {

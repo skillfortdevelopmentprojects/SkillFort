@@ -28,10 +28,23 @@
 .detail__main > section { transition: opacity 0.6s var(--ease), transform 0.7s var(--ease); }
 .detail__main > section[data-shown='false'] { opacity: 0; transform: translateY(36px); }
 .detail__main > section + section { margin-top: clamp(2.25rem, 4vw, 3.25rem); }
-.detail__main h2 { margin-bottom: 1rem; font-size: clamp(1.5rem, 2.5vw, 1.95rem); }
+.detail__main > section:not(.classes) > h2 { margin-bottom: 1rem; font-size: clamp(1.5rem, 2.5vw, 1.95rem); }
 .detail__main h3 { font-size: 1.12rem; }
-.detail__main section > p { max-width: 44rem; color: var(--muted); }
-.detail__main section > p + p { margin-top: 0.75rem; }
+.detail__main > section:not(.classes) > p { max-width: 44rem; color: var(--muted); }
+.detail__main > section:not(.classes) > p + p { margin-top: 0.75rem; }
+.detail__jump { display: flex; margin: -0.6rem 0 1.5rem; padding: 3px 3px 0.5rem; overflow-x: auto; scrollbar-width: none; }
+.detail__jump::-webkit-scrollbar { display: none; }
+.detail__jump a { display: inline-flex; flex: none; align-items: center; min-height: 44px; margin-right: 0.5rem; padding: 0 1rem; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-raised); font-weight: 600; text-decoration: none; white-space: nowrap; transition: border-color 0.2s, background-color 0.2s; }
+.detail__jump a:hover { border-color: var(--primary); background: var(--accent-soft); }
+.detail__main h2[id] { scroll-margin-top: calc(var(--nav-height) + 1.5rem); }
+.detail__videos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 1rem; border: 1px solid var(--accent-line); border-radius: 20px; background: linear-gradient(140deg, var(--accent-soft), transparent 60%), var(--surface-raised); }
+.detail__videos div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 1.1rem 1.2rem; }
+.detail__videos div + div { border-left: 1px solid var(--border); }
+.detail__videos dt { color: var(--muted); font-size: 0.94rem; line-height: 1.4; }
+.detail__videos dd { margin: 0; font-family: var(--font-heading); font-size: 2rem; font-weight: 800; line-height: 1.2; }
+@media (max-width: 419px) { .detail__videos div { padding: 0.9rem 0.7rem; } .detail__videos dd { font-size: 1.6rem; } .detail__videos dt { font-size: 0.84rem; } }
+.detail__main .options { margin-bottom: 0; }
+.detail__main .learning-steps { grid-template-columns: minmax(0, 1fr); gap: 0.7rem; }
 .detail__learn { padding: clamp(1.3rem, 3vw, 2rem); border: 1px solid var(--accent-line); border-radius: 22px; background: linear-gradient(140deg, var(--accent-soft), transparent 55%), var(--surface-raised); }
 .detail__learn li { display: flex; align-items: flex-start; font-weight: 500; }
 .detail__learn li + li { margin-top: 0.8rem; }
@@ -77,16 +90,13 @@
 .buy .price { margin-bottom: 0.9rem; }
 .buy .price strong { font-size: 2rem; }
 .buy .price s { font-size: 1.05rem; }
+.buy .price small { font-size: 1rem; }
+.buy .buy__now { min-height: 58px; margin-bottom: 0.7rem; font-size: 1.1rem; }
+.buy__note { margin-top: 0.8rem; padding: 0.7rem 0.9rem; border-radius: 12px; background: var(--surface); color: var(--muted); font-size: 0.92rem; }
 .buy .price b { padding: 0.2rem 0.6rem; font-size: 0.9rem; }
 .buy .price > span:not(.sr-only) { flex-basis: 100%; margin: 0.25rem 0 0; }
-.buy__modes { display: flex; margin-bottom: 1.1rem; }
-.buy__modes li { flex: 1; justify-content: center; padding: 0.5rem; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); font-weight: 700; }
-.buy__modes li + li { margin-left: 0.6rem; }
-.buy .buy__offline { margin-top: 0.7rem; background: #18243a; color: #fff; }
-.buy .buy__offline:hover { background: #24365a; }
-[data-theme='dark'] .buy .buy__offline { background: #2a3b5e; }
 .buy__includes { margin-top: 0.2rem; }
-.buy__row { display: flex; margin-bottom: 0.7rem; }
+.buy__row { display: flex; }
 .buy__row .button { flex: 1; min-width: 0; margin-right: 0.7rem; }
 .buy .button { width: 100%; }
 .buy__save { display: grid; flex: none; place-items: center; width: 54px; min-height: 52px; border: 1.5px solid var(--border); border-radius: 12px; transition: border-color 0.2s, color 0.2s; }

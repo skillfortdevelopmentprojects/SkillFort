@@ -19,5 +19,6 @@ export const ROUTES = {
 export const courseHref = (slug: string) => `${ROUTES.programs}/${slug}`;
 /** Checks out one course, or the whole cart. */
 export const checkoutHref = (slug?: string) => (slug ? `${ROUTES.checkout}?course=${slug}` : ROUTES.checkout);
-export const offlineHref = (slug: string) => `${ROUTES.advisor}?program=${slug}&mode=offline`;
+/** Asks an office about live online or offline classes, which are separate from the recorded courses. */
+export const classesHref = (slug?: string) => `${ROUTES.advisor}?${slug ? `program=${slug}&` : ''}mode=classes`;
 export const signInHref = (next: string) => `${ROUTES.signIn}?next=${encodeURIComponent(next)}`;

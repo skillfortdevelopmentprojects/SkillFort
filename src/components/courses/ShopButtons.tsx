@@ -23,7 +23,7 @@ export function BuyButton({ program, className }: ButtonProps) {
   const canBuy = isPriced(program);
   return (
     <Link to={canBuy ? checkoutHref(slug) : `${ROUTES.advisor}?program=${slug}`} className={className}>
-      {canBuy ? 'Buy now' : 'Ask for fee'}<span className="sr-only">: {name}</span>
+      {canBuy ? 'Buy now' : 'Ask for price'}<span className="sr-only">: {name}</span>
     </Link>
   );
 }

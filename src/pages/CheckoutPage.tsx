@@ -9,7 +9,7 @@ import { programsBySlug } from '../data/programs';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { AccountError, placeOrder, useSession, type Order } from '../lib/account';
 import { isPriced, totals } from '../lib/price';
-import { offlineHref, ROUTES, signInHref } from '../lib/routes';
+import { classesHref, ROUTES, signInHref } from '../lib/routes';
 import { removeFromCart, useShop } from '../lib/shop';
 
 function OrderPlaced({ order, phone }: { order: Order; phone: string }) {
@@ -23,7 +23,7 @@ function OrderPlaced({ order, phone }: { order: Order; phone: string }) {
       <div className="container">
         <CircleCheck size={56} aria-hidden="true" />
         <h1 ref={title} tabIndex={-1}>Order placed</h1>
-        <p>Your order number is <strong>{order.id}</strong>. We will call you on {phone} to take the payment and give you your batch dates.</p>
+        <p>Your order number is <strong>{order.id}</strong>. We will call you on {phone} to take the payment and open your lessons on the LMS.</p>
         <OrderList orders={[order]} />
         <div className="button-row">
           <Link to={ROUTES.signIn} className="button button--primary">See my orders</Link>
@@ -80,11 +80,11 @@ export default function CheckoutPage() {
               <div><dt>Name</dt><dd>{user.name}</dd></div>
               <div><dt>Phone</dt><dd>{user.phone}</dd></div>
               <div><dt>Email</dt><dd>{user.email}</dd></div>
-              <div><dt>Learning</dt><dd>Online. <Link className="inline-link" to={offlineHref(programs[0].slug)}>Join an offline batch instead</Link></dd></div>
+              <div><dt>Learning</dt><dd>Recorded video lessons on the SkillFort LMS. Live classes are not included. <Link className="inline-link" to={classesHref(programs[0].slug)}>Ask about live classes</Link></dd></div>
             </dl>
           </div>
           <OrderSummary programs={programs}>
-            <p className="summary__note">After you place the order, we call you on {user.phone} to take the payment.</p>
+            <p className="summary__note">After you place the order, we call you on {user.phone} to take the payment and open your lessons.</p>
             {error && <p className="field__error" role="alert">{error}</p>}
             <button type="button" className="button button--primary button--gold" onClick={onPlace} disabled={sending}>{sending ? 'Placing order' : 'Place order'}</button>
             <Link to={ROUTES.cart} className="text-link">Back to cart</Link>

@@ -31,7 +31,7 @@ To add a navigation item, edit `src/data/navigation.ts`. The desktop menus, mobi
 
 Every course lives once, in `src/data/programs.ts`. A course's `badge` also puts it in the Trending or Hot & New row; "Recommended for you" is worked out in `src/lib/recommend.ts` from the visitor's starting point and saved courses.
 
-Fees are in `src/data/fees.json`, in rupees. **They are stand-ins: every course is set to 45,000, reduced from 60,000.** Replace them before going live, use `original` only for a price the course was really sold at, and then set `placeholder` to `false`, which also lets search engines read the fees. A course left out of the file cannot be bought and shows "Ask for fee".
+Fees are in `src/data/fees.json`, in rupees. **They are stand-ins: every course is set to 2,999.** Replace them before going live, use `original` only for a price the course was really sold at, and then set `placeholder` to `false`, which also lets search engines read the fees. A course left out of the file cannot be bought and shows "Ask for fee".
 
 Ratings, trainers and student reviews go in `src/data/courseFacts.ts`, which has an example at the top. It is empty because SkillFort has not supplied them. Whatever is entered appears on the cards, the course page and the cart, and in the data for search engines.
 

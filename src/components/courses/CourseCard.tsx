@@ -1,4 +1,4 @@
-import { BookOpen, Clock } from 'lucide-react';
+import { CirclePlay, Clock } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { Program } from '../../data/programs';
 import { usePointerDepth } from '../../hooks/usePointerDepth';
@@ -16,12 +16,12 @@ export default function CourseCard({ program, id }: { program: Program; id?: str
   return (
     <li id={id} className="course-slot">
       <article className="course" ref={card}>
-        <div className="course__media"><CoursePhoto slug={slug} /><span className="course__modes">Online &amp; Offline</span></div>
+        <div className="course__media"><CoursePhoto slug={slug} /></div>
         <div className="course__tags">{badge && <Badge badge={badge} />}<span>{category}</span></div>
         <h3><Link to={courseHref(slug)}>{name}</Link></h3>
         <p className="course__summary">{summary}</p>
         <Rating rating={rating} />
-        <p className="course__facts"><span><Clock size={15} aria-hidden="true" /> {weeks} weeks</span><span><BookOpen size={15} aria-hidden="true" /> {lessons} lessons</span></p>
+        <p className="course__facts"><span><Clock size={15} aria-hidden="true" /> {weeks} weeks</span><span><CirclePlay size={15} aria-hidden="true" /> {lessons} video lessons</span></p>
         <div className="course__foot">
           <CoursePrice program={program} />
           <div className="course__buttons">

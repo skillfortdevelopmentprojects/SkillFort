@@ -1,15 +1,17 @@
-import { BookOpen, CalendarDays, Check, ChevronRight, GraduationCap, Star, UserRound } from 'lucide-react';
+import { CalendarDays, Check, ChevronRight, CirclePlay, GraduationCap, Star, UserRound } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import Badge from '../components/courses/Badge';
 import BuyCard from '../components/courses/BuyCard';
+import ClassesPanel from '../components/courses/ClassesPanel';
 import CoursePhoto from '../components/courses/CoursePhoto';
 import CourseRow from '../components/courses/CourseRow';
 import Curriculum from '../components/courses/Curriculum';
+import LearningOptions from '../components/courses/LearningOptions';
+import LearningSteps from '../components/courses/LearningSteps';
 import Rating from '../components/courses/Rating';
 import Stars from '../components/courses/Stars';
 import Disclosure from '../components/Disclosure';
-import { FAQ_GROUPS } from '../data/faqs';
 import { CAREER_PATHS } from '../data/paths';
 import { FEES_ARE_FINAL, PROGRAMS, type Program } from '../data/programs';
 import { GOOGLE_RATING, SITE } from '../data/site';
@@ -22,8 +24,8 @@ import { rupees, saving } from '../lib/price';
 import { ROUTES } from '../lib/routes';
 import { getShop } from '../lib/shop';
 
-const GENERAL_QUESTIONS = ['Do I need coding experience?', 'Are classes online or in person?', 'What time are classes?', 'Can I try a class before I decide?', 'What does placement support include?', 'Will I get a certificate?'];
-const COMMON = FAQ_GROUPS.flatMap(({ items }) => items).filter(({ q }) => GENERAL_QUESTIONS.includes(q));
+/** Links to the parts of the page, by id. */
+const SECTIONS = [['about', 'Overview'], ['videos', 'Video access'], ['syllabus', 'Syllabus'], ['technologies', 'Technologies'], ['live-classes', 'Live classes'], ['questions', 'Questions']];
 
 /** Course facts for search engines. Ratings and fees are left out until there are real ones. */
 const listing = ({ name, summary, weeks, rating, price }: Program) => JSON.stringify({
@@ -33,7 +35,7 @@ const listing = ({ name, summary, weeks, rating, price }: Program) => JSON.strin
   description: summary,
   url: location.origin + location.pathname,
   provider: { '@type': 'Organization', name: 'SkillFort', email: SITE.email },
-  hasCourseInstance: { '@type': 'CourseInstance', courseMode: ['onsite', 'online'], courseWorkload: `P${weeks}W` },
+  hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', courseWorkload: `P${weeks}W` },
   ...(rating && { aggregateRating: { '@type': 'AggregateRating', ratingValue: rating.average, ratingCount: rating.count } }),
   ...(price && FEES_ARE_FINAL && { offers: { '@type': 'Offer', price: price.current, priceCurrency: 'INR', category: 'Paid' } }),
 });
@@ -42,7 +44,7 @@ function CourseDetail({ program }: { program: Program }) {
   const { slug, name, category, summary, badge, rating, weeks, lessons, level, roles, trainer, reviews, price } = program;
   const reduced = price && saving(price);
   const syllabus = SYLLABUS[slug];
-  usePageMeta(`${name} Course`, `${summary} ${weeks} weeks, ${lessons} lessons, with placement support.`);
+  usePageMeta(`${name} Course`, `${summary} ${lessons} recorded video lessons to watch on the SkillFort LMS.`);
   const main = useRef<HTMLDivElement>(null);
   useCardReveal(main);
 
@@ -52,10 +54,11 @@ function CourseDetail({ program }: { program: Program }) {
   const forYou = useMemo(() => recommend(path, saved, PROGRAMS.length).filter((other) => other !== program && !same.includes(other)).slice(0, 8), [path, saved, program, same]);
   const stories = storiesFor(slug);
   const questions = [
-    { q: `How long is the ${name} course?`, a: `${weeks} weeks, at ${syllabus.effort}. It covers ${lessons} lessons in ${syllabus.modules.length} modules, ending with a capstone project.` },
+    { q: `How long is the ${name} course?`, a: `About ${weeks} weeks, at a suggested pace of ${syllabus.effort}. It has ${lessons} recorded video lessons in ${syllabus.modules.length} modules, ending with a capstone project.` },
     { q: 'Which jobs does it prepare me for?', a: `${roles}.` },
-    ...(price ? [{ q: `What is the fee for ${name}?`, a: `${rupees(price.current)}${reduced ? `, reduced from ${rupees(price.original!)}. You save ${rupees(reduced.amount)}` : ''}.` }] : []),
-    ...COMMON,
+    ...(price ? [{ q: `What is the price of ${name}?`, a: `${rupees(price.current)}${reduced ? `, reduced from ${rupees(price.original!)}. You save ${rupees(reduced.amount)}` : ''}.` }] : []),
+    { q: 'How do I watch the lessons?', a: 'Buy the course and place your order. We call you to take the payment, then open the course for you on the SkillFort LMS.' },
+    { q: 'Does this price include live classes?', a: 'No. It covers the recorded course only. For live online or offline classes, contact the office, and the team will arrange a batch with you.' },
   ];
 
   return (
@@ -74,7 +77,7 @@ function CourseDetail({ program }: { program: Program }) {
             <Rating rating={rating} />
             <ul className="detail__facts">
               <li><CalendarDays size={19} aria-hidden="true" /> {weeks} weeks</li>
-              <li><BookOpen size={19} aria-hidden="true" /> {lessons} lessons</li>
+              <li><CirclePlay size={19} aria-hidden="true" /> {lessons} video lessons</li>
               <li><GraduationCap size={19} aria-hidden="true" /> {level}</li>
             </ul>
             <p className="detail__google"><Star size={17} fill="currentColor" aria-hidden="true" /> SkillFort is rated {GOOGLE_RATING} out of 5 on Google</p>
@@ -85,36 +88,47 @@ function CourseDetail({ program }: { program: Program }) {
       <div className="container detail__body">
         <BuyCard program={program} syllabus={syllabus} />
         <div className="detail__main" ref={main}>
+          <nav className="detail__jump" aria-label="On this page">
+            {SECTIONS.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
+          </nav>
+          <LearningOptions program={program} />
           <section className="detail__learn" aria-labelledby="learn">
             <h2 id="learn">What you'll be able to do</h2>
             <ul>{syllabus.outcomes.map((outcome) => <li key={outcome}><Check size={20} aria-hidden="true" /> {outcome}</li>)}</ul>
           </section>
           <section aria-labelledby="about">
-            <h2 id="about">About this course</h2>
+            <h2 id="about">Course overview</h2>
             <p>{syllabus.about}</p>
             <p>Leads to roles such as {roles}.</p>
           </section>
-          <section aria-labelledby="content">
-            <h2 id="content">Course content</h2>
+          <section aria-labelledby="videos">
+            <h2 id="videos">Video learning access</h2>
+            <dl className="detail__videos">
+              <div><dt>video lessons</dt><dd>{lessons}</dd></div>
+              <div><dt>modules</dt><dd>{syllabus.modules.length}</dd></div>
+              <div><dt>weeks, at {syllabus.effort}</dt><dd>{weeks}</dd></div>
+            </dl>
+            <LearningSteps />
+          </section>
+          <section aria-labelledby="syllabus">
+            <h2 id="syllabus">Syllabus</h2>
             <Curriculum modules={syllabus.modules} />
           </section>
-          <section aria-labelledby="skills">
-            <h2 id="skills">Skills you'll learn</h2>
-            <ul className="detail__chips">{syllabus.skills.map((skill) => <li key={skill}>{skill}</li>)}</ul>
-            <h3>Tools you'll use</h3>
-            <ul className="detail__chips detail__chips--plain">{syllabus.tools.map((tool) => <li key={tool}>{tool}</li>)}</ul>
+          <section aria-labelledby="technologies">
+            <h2 id="technologies">Technologies covered</h2>
+            <ul className="detail__chips">{syllabus.tools.map((tool) => <li key={tool}>{tool}</li>)}</ul>
+            <h3>Skills you'll learn</h3>
+            <ul className="detail__chips detail__chips--plain">{syllabus.skills.map((skill) => <li key={skill}>{skill}</li>)}</ul>
           </section>
-          <section aria-labelledby="trainer">
-            <h2 id="trainer">Your trainer</h2>
-            <div className="detail__trainer">
-              <span><UserRound size={30} aria-hidden="true" /></span>
-              {trainer ? (
+          {trainer && (
+            <section aria-labelledby="trainer">
+              <h2 id="trainer">Your trainer</h2>
+              <div className="detail__trainer">
+                <span><UserRound size={30} aria-hidden="true" /></span>
                 <div><h3>{trainer.name}</h3><p><strong>{trainer.role}, {trainer.years} years of experience</strong></p><p>{trainer.about}</p></div>
-              ) : (
-                <div><h3>Meet your trainer first</h3><p>Sit in on a free demo, online or at a campus, and ask about their experience before you decide.</p><Link to={`${ROUTES.advisor}?program=${slug}`} className="text-link">Book a free demo</Link></div>
-              )}
-            </div>
-          </section>
+              </div>
+            </section>
+          )}
           {reviews && reviews.length > 0 && (
             <section aria-labelledby="reviews">
               <h2 id="reviews">Student reviews</h2>
@@ -124,6 +138,7 @@ function CourseDetail({ program }: { program: Program }) {
               </ul>
             </section>
           )}
+          <ClassesPanel slug={slug} />
           {stories.length > 0 && (
             <section aria-labelledby="stories">
               <h2 id="stories">SkillFort learners in these jobs</h2>

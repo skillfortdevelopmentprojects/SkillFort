@@ -61,8 +61,8 @@ export default function SignInPage() {
           {!hasAccounts && (isBuying || !PORTAL_URL) && (
             <div className="card form">
               <h2 className="field--wide">Accounts are not open yet</h2>
-              <p className="field--wide muted">You cannot sign in or pay on this site yet. Send us your details and we will enrol you by phone.</p>
-              <Link to={course ? `${ROUTES.advisor}?program=${course.slug}` : ROUTES.advisor} className="button button--primary field--wide">Request enrolment</Link>
+              <p className="field--wide muted">You cannot sign in or pay on this site yet. Send us your details and we will enroll you by phone.</p>
+              <Link to={course ? `${ROUTES.advisor}?program=${course.slug}&mode=recorded` : ROUTES.advisor} className="button button--primary field--wide">Request enrollment</Link>
             </div>
           )}
         </div>
