@@ -70,9 +70,6 @@
 .field :is(input, select, textarea):focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; border-color: var(--primary); }
 .field [aria-invalid='true'] { border-color: var(--danger); }
 .field__error { margin-top: 0.4rem; color: var(--danger); font-size: 0.92rem; }
-.field__password { position: relative; }
-.field__password input { padding-right: 3.4rem; }
-.field__password button { position: absolute; right: 3px; top: 3px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 9px; }
 .form button:disabled { opacity: 0.6; }
 .form-done { display: grid; gap: 1rem; justify-items: start; }
 .form-done > svg { color: var(--success); }
@@ -114,12 +111,8 @@
 .quiz--result { display: grid; gap: 1rem; }
 .quiz--result h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); }
 
-.signin { padding-top: var(--nav-height); min-height: min(100svh, 860px); display: grid; align-items: center; background: radial-gradient(50% 60% at 80% 40%, var(--accent-soft), transparent 70%); }
-.signin__grid { display: grid; grid-template-columns: 1fr minmax(0, 460px); gap: 3rem clamp(2rem, 7vw, 7rem); align-items: center; padding-block: 3.5rem; }
-.signin__lead { margin: 1.25rem 0 1rem; font-size: 1.15rem; max-width: 28rem; }
-
 @media (max-width: 860px) {
-  .split, .signin__grid { grid-template-columns: minmax(0, 1fr); }
+  .split { grid-template-columns: minmax(0, 1fr); }
   .split--sticky > :first-child { position: static; }
 }
 @media (max-width: 640px) { .posts li, .form { grid-template-columns: minmax(0, 1fr); } }

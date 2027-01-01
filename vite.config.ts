@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { defineConfig, type Connect, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
@@ -6,7 +7,8 @@ function accountsApi(): Plugin {
   // Loaded only when a server starts, because the build machine may have an older Node.
   const mount = async (middlewares: Connect.Server) => {
     const { createApi } = await import('./server/api.mjs');
-    middlewares.use('/api', createApi());
+    if (existsSync('.env')) process.loadEnvFile('.env');
+    middlewares.use('/api', createApi({ printLinks: true }));
   };
   return {
     name: 'accounts-api',

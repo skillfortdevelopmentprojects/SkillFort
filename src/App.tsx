@@ -44,7 +44,13 @@ export default function App() {
         <Route path={ROUTES.programs} element={<ProgramsPage />} />
         <Route path={ROUTES.stories} element={<StoriesPage />} />
         <Route path={ROUTES.why} element={<WhyPage />} />
-        <Route path={ROUTES.signIn} element={<SignInPage />} />
+        {/* One page for all of these, so it can move smoothly from one to the next. */}
+        <Route element={<SignInPage />}>
+          <Route path={ROUTES.signIn} />
+          <Route path={ROUTES.signUp} />
+          <Route path={ROUTES.forgotPassword} />
+          <Route path={ROUTES.resetPassword} />
+        </Route>
         <Route path={ROUTES.advisor} element={<AdvisorPage />} />
         <Route path={`${ROUTES.programs}/:slug`} element={<CourseDetailPage />} />
         <Route path={ROUTES.cart} element={<CartPage />} />

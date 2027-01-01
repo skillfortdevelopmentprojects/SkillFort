@@ -43,17 +43,21 @@ The cart and wishlist are kept in the visitor's browser (`src/lib/shop.ts`).
 
 ## Accounts and orders
 
-`server/api.mjs` holds accounts, sessions and orders in a SQLite file (`.data/skillfort.db`). It needs Node 24 or later, has no other dependencies, and runs by itself with `npm run dev` and `npm run preview`. It reads the fees from `fees.json` and refuses an order whose total does not match.
+`server/api.mjs` holds accounts, sessions and orders in a SQLite file (`.data/skillfort.db`). It needs Node 24 or later and runs by itself with `npm run dev` and `npm run preview`. It reads the fees from `fees.json` and refuses an order whose total does not match.
+
+The account pages are `/sign-in`, `/sign-up`, `/forgot-password` and `/reset-password`. "Remember me" keeps a learner signed in for 30 days. Without it, the session ends when the browser closes, or after a day.
 
 There is no online payment. An order is saved as "payment due", and the team calls the learner to take the payment.
 
 On a live site, run `npm run server` on a host with a permanent disk. Vercel's functions do not keep files, so the database cannot live there. Then forward `/api/` on the site's own domain to that server, so the sign-in cookie works, and build the site with `VITE_ACCOUNTS_API=/api`. Until that is set, the live site says accounts are not open yet and offers an enrolment request instead.
 
-Settings for the server:
+Settings for the server. It reads them from `.env` too:
 
 - `PORT` (8787), `DATABASE_FILE` (`.data/skillfort.db`) and `FEES_FILE` (`src/data/fees.json`).
-- `SITE_ORIGIN`: the site's address, such as `https://example.com`. Separate several with commas.
+- `SITE_ORIGIN`: the site's address, such as `https://example.com`. Google sign-in and reset emails need it on a live site. Separate several with commas.
 - `TRUST_PROXY=1`: set it only when the server is reached through your own proxy. It marks the cookie as HTTPS-only and reads the visitor's address from the proxy.
+- `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`: turn on "Continue with Google". Create an OAuth client of the type "Web application" in the Google Cloud console, and add `https://your-site/api/google/callback` as an authorized redirect URI. For your own computer, also add `http://localhost:5173/api/google/callback`. Without the keys, the button is hidden on the live site.
+- `SMTP_URL` and `MAIL_FROM`: send the "Forgot password" emails, for example `smtps://user:password@smtp.example.com` and `SkillFort <no-reply@example.com>`. Without them, `npm run dev` prints the reset link in the terminal, and the live site asks learners to contact their campus. A link works once, for 30 minutes.
 - `ORDER_WEBHOOK_URL`: receives each new order as a JSON POST. Without it, orders are only in the database.
 
 ## Settings

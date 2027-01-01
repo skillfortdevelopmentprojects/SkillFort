@@ -1,88 +1,165 @@
-import { Eye, EyeOff } from 'lucide-react';
-import { useState, type FormEvent } from 'react';
+import { ArrowLeft, LockKeyhole, Mail, MailCheck, Phone, User as UserIcon } from 'lucide-react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { AccountError, register, signIn } from '../../lib/account';
-import { ROUTES } from '../../lib/routes';
+import { AccountError, register, requestReset, resetPassword, savePhone, signIn, signOut, useSession } from '../../lib/account';
+import { accountHref, ROUTES } from '../../lib/routes';
+import AuthField, { type FieldProps } from './AuthField';
+import GoogleButton from './GoogleButton';
 
+export type AuthView = 'signIn' | 'signUp' | 'forgot' | 'reset' | 'phone';
+type Values = Record<string, string>;
 type Errors = Partial<Record<string, string>>;
+type FieldName = 'name' | 'email' | 'phone' | 'password' | 'confirm';
 
-const FIELDS = [
-  { name: 'name', label: 'Name', type: 'text', autoComplete: 'name', onlyNew: true },
-  { name: 'phone', label: 'Phone', type: 'tel', autoComplete: 'tel', onlyNew: true },
-  { name: 'email', label: 'Email', type: 'email', autoComplete: 'username', onlyNew: false },
-];
+const NAME = { name: 'name', label: 'Full name', icon: UserIcon, type: 'text', autoComplete: 'name' } as const;
+const EMAIL = { name: 'email', label: 'Email address', icon: Mail, type: 'email', autoComplete: 'username' } as const;
+const PHONE = { name: 'phone', label: 'Mobile number', icon: Phone, type: 'tel', autoComplete: 'tel' } as const;
+const PASSWORD = { name: 'password', label: 'Password', icon: LockKeyhole, type: 'password', autoComplete: 'current-password' } as const;
+const NEW_PASSWORD = { ...PASSWORD, autoComplete: 'new-password', hint: 'At least 8 characters' } as const;
+const CONFIRM = { name: 'confirm', label: 'Confirm password', icon: LockKeyhole, type: 'password', autoComplete: 'new-password' } as const;
 
-function validate(values: Record<string, string>, isNew: boolean): Errors {
-  const errors: Errors = {};
-  if (isNew && values.name.length < 2) errors.name = 'Enter your name.';
-  const digits = (values.phone ?? '').replace(/\D/g, '').length;
-  if (isNew && (digits < 10 || digits > 13)) errors.phone = 'Enter a phone number with at least 10 digits.';
-  if (!/^\S+@\S+\.\S+$/.test(values.email)) errors.email = 'Enter an email address, such as name@example.com.';
-  if (isNew && values.password.length < 8) errors.password = 'Use a password with at least 8 characters.';
-  if (!values.password) errors.password = 'Enter your password.';
-  return errors;
+const VIEWS: Record<AuthView, { title: string; lead: string; button: string; fields: (Omit<FieldProps, 'onCheck'> & { name: FieldName })[] }> = {
+  signIn: { title: 'Sign in', lead: 'Use your email, or continue with Google.', button: 'Sign in', fields: [EMAIL, PASSWORD] },
+  signUp: {
+    title: 'Create account', lead: 'It takes about a minute.', button: 'Create account',
+    fields: [{ ...NAME, half: true }, { ...PHONE, half: true }, EMAIL, { ...NEW_PASSWORD, half: true }, { ...CONFIRM, half: true }],
+  },
+  forgot: { title: 'Forgot password?', lead: 'Enter your email and we will send you a link to choose a new one.', button: 'Send the link', fields: [EMAIL] },
+  reset: { title: 'Choose a new password', lead: 'You will be signed in, and signed out on every other device.', button: 'Save password', fields: [NEW_PASSWORD, CONFIRM] },
+  phone: { title: 'Add your mobile number', lead: 'We call this number about your courses and payments.', button: 'Save and continue', fields: [PHONE] },
+};
+
+/** What is wrong with one field, or nothing. The server checks again. */
+function problemWith(name: string, values: Values, isNew: boolean) {
+  const value = values[name] ?? '';
+  const digits = value.replace(/\D/g, '').length;
+  switch (name) {
+    case 'name': return value.length < 2 ? 'Enter your full name.' : undefined;
+    case 'email': return /^\S+@\S+\.\S+$/.test(value) ? undefined : 'Enter an email address, such as name@example.com.';
+    case 'phone': return digits < 10 || digits > 13 ? 'Enter a mobile number with at least 10 digits.' : undefined;
+    case 'password': return !value ? 'Enter your password.' : isNew && value.length < 8 ? 'Use a password with at least 8 characters.' : undefined;
+    case 'confirm': return !value ? 'Enter the password again.' : value !== values.password ? 'The two passwords are different.' : undefined;
+  }
 }
 
-/** Signs in or creates an account. The page shows what comes next once there is a user. */
-export default function AccountForm({ startNew }: { startNew: boolean }) {
-  const [isNew, setIsNew] = useState(startNew);
-  const [visible, setVisible] = useState(false);
+/** Spaces around a name or email are a slip. In a password they are part of it. */
+const valuesOf = (form: HTMLFormElement): Values =>
+  Object.fromEntries([...new FormData(form)].map(([key, value]) => [key, key === 'password' || key === 'confirm' ? String(value) : String(value).trim()]));
+
+interface Props {
+  view: AuthView;
+  next: string;
+  token: string;
+  notice?: string;
+  /** Kept by the page, so an email that was typed once follows from Sign In to Sign Up. */
+  email: string;
+  onEmail: (email: string) => void;
+  takeFocus: boolean;
+  children?: React.ReactNode;
+}
+
+/** The form of each account page. Once there is a user, the page decides what comes next. */
+export default function AccountForm({ view, next, token, notice, email, onEmail, takeFocus, children }: Props) {
+  const { title, lead, button, fields } = VIEWS[view];
+  const { options } = useSession();
+  const [remember, setRemember] = useState(true);
   const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState<'email' | 'terminal'>();
   const [errors, setErrors] = useState<Errors>({});
+  const form = useRef<HTMLFormElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const isNew = view !== 'signIn';
+  const cannotReset = view === 'forgot' && !options.resets;
+
+  // Tells keyboard and screen reader users that the form has changed, without opening a phone's keyboard.
+  useEffect(() => {
+    if (takeFocus || sent) heading.current!.focus({ preventScroll: true });
+  }, [takeFocus, sent]);
+
+  const onCheck = (name: string, always: boolean) => {
+    const values = valuesOf(form.current!);
+    if (name === 'email') onEmail(values.email);
+    setErrors((old) => {
+      const found: Errors = { ...old, form: undefined };
+      // While typing, only an error that is already showing gets checked. An empty field is left for the button.
+      if (old[name] || (always && values[name])) found[name] = problemWith(name, values, isNew);
+      if (name === 'password' && old.confirm) found.confirm = problemWith('confirm', values, isNew);
+      return found;
+    });
+  };
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const form = event.currentTarget;
-    const values = Object.fromEntries([...new FormData(form)].map(([key, value]) => [key, key === 'password' ? String(value) : String(value).trim()])) as Record<'name' | 'email' | 'phone' | 'password', string>;
+    const element = event.currentTarget;
+    const values = valuesOf(element);
     const show = (found: Errors) => {
       setErrors(found);
-      const input = form.elements.namedItem(Object.keys(found)[0]);
+      const input = element.elements.namedItem(Object.keys(found)[0]);
       if (input instanceof HTMLElement) input.focus();
     };
-    const found = validate(values, isNew);
+    const found = Object.fromEntries(fields.map(({ name }) => [name, problemWith(name, values, isNew)]).filter(([, problem]) => problem)) as Errors;
     if (Object.keys(found).length) return show(found);
     setErrors({});
     setSending(true);
     try {
-      await (isNew ? register(values) : signIn(values));
+      if (view === 'signIn') await signIn({ email: values.email, password: values.password, remember });
+      if (view === 'signUp') await register(values as Record<'name' | 'email' | 'phone' | 'password', string>);
+      if (view === 'reset') await resetPassword(token, values.password);
+      if (view === 'phone') await savePhone(values.phone);
+      if (view === 'forgot') {
+        setSent(await requestReset(values.email));
+        setSending(false);
+      }
     } catch (error) {
       setSending(false);
       const { message, field } = error instanceof AccountError ? error : { message: 'Something went wrong. Try again.', field: undefined };
-      show({ [field ?? 'form']: message });
+      show({ [field && fields.some(({ name }) => name === field) ? field : 'form']: message });
     }
   };
 
-  const choose = (next: boolean) => {
-    setIsNew(next);
-    setErrors({});
-  };
+  const back = <p className="auth__swap auth__row"><Link className="auth__link" to={accountHref(ROUTES.signIn, next)}><ArrowLeft size={17} aria-hidden="true" /> Back to sign in</Link></p>;
+
+  if (sent) {
+    return (
+      <div className="auth__form">
+        <MailCheck className="auth__done auth__row" size={46} aria-hidden="true" />
+        <h1 ref={heading} tabIndex={-1} className="auth__row">{sent === 'email' ? 'Check your email' : 'Your link is ready'}</h1>
+        <p className="auth__lead auth__row">
+          {sent === 'email'
+            ? <>If <strong>{email}</strong> has an account, a link is on its way. It works for 30 minutes. Look in your spam folder too.</>
+            : <>Email is not set up yet, so the link was printed in the terminal that runs this site. It is there if <strong>{email}</strong> has an account.</>}
+        </p>
+        {back}
+      </div>
+    );
+  }
 
   return (
-    <form className="card form account" onSubmit={onSubmit} noValidate>
-      <div className="account__switch field--wide" role="group" aria-label="Sign in or create an account">
-        <button type="button" aria-pressed={!isNew} onClick={() => choose(false)}>Sign in</button>
-        <button type="button" aria-pressed={isNew} onClick={() => choose(true)}>Create account</button>
-      </div>
-      {FIELDS.filter(({ onlyNew }) => isNew || !onlyNew).map(({ name, label, type, autoComplete }) => (
-        <div className="field field--wide" key={name}>
-          <label htmlFor={`account-${name}`}>{label}</label>
-          <input id={`account-${name}`} name={name} type={type} autoComplete={autoComplete} aria-invalid={!!errors[name]} aria-describedby={errors[name] && `account-${name}-error`} />
-          {errors[name] && <p className="field__error" id={`account-${name}-error`}>{errors[name]}</p>}
-        </div>
-      ))}
-      <div className="field field--wide">
-        <label htmlFor="account-password">Password{isNew && <span className="muted"> (at least 8 characters)</span>}</label>
-        <div className="field__password">
-          <input id="account-password" name="password" type={visible ? 'text' : 'password'} autoComplete={isNew ? 'new-password' : 'current-password'} aria-invalid={!!errors.password} aria-describedby={errors.password && 'account-password-error'} />
-          <button type="button" onClick={() => setVisible(!visible)} aria-label={visible ? 'Hide password' : 'Show password'}>
-            {visible ? <EyeOff size={20} aria-hidden="true" /> : <Eye size={20} aria-hidden="true" />}
-          </button>
-        </div>
-        {errors.password && <p className="field__error" id="account-password-error">{errors.password}</p>}
-      </div>
-      {errors.form && <p className="field--wide field__error" role="alert">{errors.form}</p>}
-      <button type="submit" className="button button--primary field--wide" disabled={sending}>{sending ? 'One moment' : isNew ? 'Create account' : 'Sign In'}</button>
-      {!isNew && <p className="field--wide muted">Forgot your password? <Link className="inline-link" to={ROUTES.contact}>Contact your campus</Link></p>}
+    <form ref={form} className="auth__form account" onSubmit={onSubmit} noValidate>
+      <h1 ref={heading} tabIndex={-1} className="auth__row">{title}</h1>
+      <p className="auth__lead auth__row">{cannotReset ? 'We cannot send password links yet. Your campus can help you get back into your account.' : children ? 'Your course is saved. You will come straight back to checkout.' : lead}</p>
+      {children}
+      {notice && <p className="auth__note auth__row" role="alert">{notice}</p>}
+      {cannotReset ? <Link to={ROUTES.contact} className="button button--primary button--gold auth__submit auth__row">Contact your campus</Link> : (
+        <>
+          <div className="auth__fields">
+            {fields.map((field) => <AuthField key={field.name} {...field} defaultValue={field.name === 'email' ? email : undefined} error={errors[field.name]} onCheck={onCheck} />)}
+          </div>
+          {view === 'signIn' && (
+            <div className="auth__options auth__row">
+              <label className="auth__remember"><input type="checkbox" checked={remember} onChange={() => setRemember(!remember)} /> Remember me</label>
+              <Link className="auth__link" to={accountHref(ROUTES.forgotPassword, next)}>Forgot password?</Link>
+            </div>
+          )}
+          {errors.form && <p className="auth__note auth__note--error" role="alert">{errors.form}</p>}
+          <button type="submit" className="button button--primary button--gold auth__submit auth__row" disabled={sending}>{sending ? 'One moment' : button}</button>
+        </>
+      )}
+      {(view === 'signIn' || view === 'signUp') && <GoogleButton next={next} remember={view === 'signUp' || remember} />}
+      {view === 'signIn' && <p className="auth__swap auth__row">New to SkillFort? <Link className="auth__link" to={accountHref(ROUTES.signUp, next)}>Create an account</Link></p>}
+      {view === 'signUp' && <p className="auth__swap auth__row">Already have an account? <Link className="auth__link" to={accountHref(ROUTES.signIn, next)}>Sign in</Link></p>}
+      {(view === 'forgot' || view === 'reset') && back}
+      {view === 'phone' && <p className="auth__swap auth__row">Not you? <button type="button" className="auth__link" onClick={() => signOut().catch((error: Error) => setErrors({ form: error.message }))}>Sign out</button></p>}
     </form>
   );
 }

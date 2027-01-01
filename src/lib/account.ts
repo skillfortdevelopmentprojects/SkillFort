@@ -4,6 +4,7 @@ export interface User {
   id: number;
   name: string;
   email: string;
+  /** Empty until someone who came through Google adds one. */
   phone: string;
 }
 
@@ -25,16 +26,23 @@ export class AccountError extends Error {
   }
 }
 
+/** What the accounts server is set up for. `resets` says where a password link goes: by email, or to the terminal on your own computer. */
+export interface AccountOptions {
+  google: boolean;
+  resets: 'email' | 'terminal' | null;
+}
+
 interface Session {
   ready: boolean;
   user: User | null;
+  options: AccountOptions;
 }
 
-let session: Session = { ready: !hasAccounts, user: null };
+let session: Session = { ready: !hasAccounts, user: null, options: { google: false, resets: null } };
 let loading = false;
 const listeners = new Set<() => void>();
-const setUser = (user: User | null) => {
-  session = { ready: true, user };
+const setUser = (user: User | null, options = session.options) => {
+  session = { ready: true, user, options };
   listeners.forEach((listener) => listener());
 };
 
@@ -63,13 +71,19 @@ export function useSession() {
   useEffect(() => {
     if (session.ready || loading) return;
     loading = true;
-    call<{ user: User | null }>('/me').then(({ user }) => setUser(user), () => setUser(null));
+    call<{ user: User | null; options: AccountOptions }>('/me').then(({ user, options }) => setUser(user, options), () => setUser(null));
   }, []);
   return useSyncExternalStore(subscribe, () => session);
 }
 
 export const register = async (details: Record<'name' | 'email' | 'phone' | 'password', string>) => setUser((await call<{ user: User }>('/register', details)).user);
-export const signIn = async (details: Record<'email' | 'password', string>) => setUser((await call<{ user: User }>('/login', details)).user);
+export const signIn = async (details: { email: string; password: string; remember: boolean }) => setUser((await call<{ user: User }>('/login', details)).user);
+/** Asks for a link to choose a new password. The answer is the same whether or not the email has an account. */
+export const requestReset = async (email: string) => (await call<{ sent: 'email' | 'terminal' }>('/forgot', { email })).sent;
+export const resetPassword = async (token: string, password: string) => setUser((await call<{ user: User }>('/reset', { token, password })).user);
+export const savePhone = async (phone: string) => setUser((await call<{ user: User }>('/phone', { phone })).user);
+/** Google's own sign-in page. It comes back to Sign In, which goes on to `next`. */
+export const googleHref = (next: string, remember: boolean) => `${API}/google/start?${new URLSearchParams({ next, remember: remember ? '1' : '0' })}`;
 export const signOut = async () => {
   await call('/logout', {});
   setUser(null);

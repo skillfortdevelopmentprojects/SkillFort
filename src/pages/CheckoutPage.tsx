@@ -9,7 +9,7 @@ import { programsBySlug } from '../data/programs';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { AccountError, placeOrder, useSession, type Order } from '../lib/account';
 import { isPriced, totals } from '../lib/price';
-import { classesHref, ROUTES, signInHref } from '../lib/routes';
+import { accountHref, classesHref, ROUTES } from '../lib/routes';
 import { removeFromCart, useShop } from '../lib/shop';
 
 function OrderPlaced({ order, phone }: { order: Order; phone: string }) {
@@ -51,8 +51,8 @@ export default function CheckoutPage() {
   if (order && user) return <OrderPlaced order={order} phone={user.phone} />;
   if (!programs.length) return <Navigate to={single ? ROUTES.programs : ROUTES.cart} replace />;
   if (!ready) return <div className="route-loading" role="status"><span className="sr-only">Loading checkout</span></div>;
-  // Comes back here, with the same course, once the visitor has signed in.
-  if (!user) return <Navigate to={signInHref(pathname + search)} replace />;
+  // Comes back here, with the same course, once the visitor has an account and a number the team can call.
+  if (!user?.phone) return <Navigate to={accountHref(user ? ROUTES.signIn : ROUTES.signUp, pathname + search)} replace />;
 
   const onPlace = async () => {
     setSending(true);
