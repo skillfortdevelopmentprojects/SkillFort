@@ -16,6 +16,7 @@ import './styles/courses.css';
 import './styles/detail.css';
 import './styles/shop.css';
 import './styles/auth.css';
+import './styles/toast.css';
 import './styles/stories.css';
 import './styles/hiring.css';
 import './styles/venues.css';

@@ -39,7 +39,8 @@ export function useLiquidPanel(side: PanelSide, view: string) {
   const band = useRef<HTMLDivElement>(null);
   const path = useRef<SVGPathElement>(null);
   const edges = useRef({ start: OUT_LEFT, end: OUT_LEFT, drop: BAND });
-  const shown = useRef({ side: null as PanelSide | null, view });
+  /** Where the panel last came to rest. Null until it has arrived for the first time. */
+  const settled = useRef<{ side: PanelSide; view: string } | null>(null);
 
   const draw = useRef(() => {
     // A last frame can still arrive while the page is being left.
@@ -74,16 +75,19 @@ export function useLiquidPanel(side: PanelSide, view: string) {
   }, []);
 
   useEffect(() => {
-    const before = shown.current;
-    const moved = before.side !== side;
-    if (!moved && before.view === view) return;
-    const isFirst = before.side === null;
-    shown.current = { side, view };
+    // Compares with where the panel came to rest, not with where it was last sent. A move that was cut short, which React's
+    // development mode does to every first one, then simply starts again.
+    const before = settled.current;
+    const isFirst = before === null;
+    const moved = before?.side !== side;
+    if (!moved && before?.view === view) return;
+    settled.current = before && { side: before.side, view: '' };
     const isNarrow = card.current!.dataset.narrow === 'true';
     const rest = side === 'left' ? { start: OUT_LEFT, end: REST } : { start: MIRRORED, end: OUT_RIGHT };
     const from = { ...edges.current };
     const settle = () => {
       edges.current = { ...rest, drop: BAND };
+      settled.current = { side, view };
       draw.current();
     };
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return settle();
@@ -93,7 +97,7 @@ export function useLiquidPanel(side: PanelSide, view: string) {
     const phase = Math.random() * Math.PI * 2;
     const wave = REST.map((_, i) => (Math.sin(phase + i * 0.42) + 1) / 2);
     const mix = (a: number[], b: number[], time: number) => a.map((x, i) => x + (b[i] - x) * ease(clamp((time - wave[i] * SPREAD) / DURATION)));
-    const total = isFirst || !(moved || isNarrow) ? DURATION + SPREAD : (DURATION + SPREAD) * 1.5;
+    const total = isFirst ? DURATION + SPREAD : (DURATION + SPREAD) * 1.5;
     let begin = 0;
     let frame = requestAnimationFrame(function step(now) {
       begin ||= now;

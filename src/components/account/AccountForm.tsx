@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { AccountError, register, requestReset, resetPassword, savePhone, signIn, signOut, useSession } from '../../lib/account';
 import { accountHref, ROUTES } from '../../lib/routes';
+import { showToast } from '../../lib/toast';
 import AuthField, { type FieldProps } from './AuthField';
 import GoogleButton from './GoogleButton';
 
@@ -18,15 +19,15 @@ const PASSWORD = { name: 'password', label: 'Password', icon: LockKeyhole, type:
 const NEW_PASSWORD = { ...PASSWORD, autoComplete: 'new-password', hint: 'At least 8 characters' } as const;
 const CONFIRM = { name: 'confirm', label: 'Confirm password', icon: LockKeyhole, type: 'password', autoComplete: 'new-password' } as const;
 
-const VIEWS: Record<AuthView, { title: string; lead: string; button: string; fields: (Omit<FieldProps, 'onCheck'> & { name: FieldName })[] }> = {
-  signIn: { title: 'Sign in', lead: 'Use your email, or continue with Google.', button: 'Sign in', fields: [EMAIL, PASSWORD] },
+const VIEWS: Record<AuthView, { title: string; lead: string; button: string; busy: string; fields: (Omit<FieldProps, 'onCheck'> & { name: FieldName })[] }> = {
+  signIn: { title: 'Sign in', lead: 'Use your email, or continue with Google.', button: 'Sign in', busy: 'Signing in', fields: [EMAIL, PASSWORD] },
   signUp: {
-    title: 'Create account', lead: 'It takes about a minute.', button: 'Create account',
+    title: 'Create account', lead: 'It takes about a minute.', button: 'Create account', busy: 'Creating your account',
     fields: [{ ...NAME, half: true }, { ...PHONE, half: true }, EMAIL, { ...NEW_PASSWORD, half: true }, { ...CONFIRM, half: true }],
   },
-  forgot: { title: 'Forgot password?', lead: 'Enter your email and we will send you a link to choose a new one.', button: 'Send the link', fields: [EMAIL] },
-  reset: { title: 'Choose a new password', lead: 'You will be signed in, and signed out on every other device.', button: 'Save password', fields: [NEW_PASSWORD, CONFIRM] },
-  phone: { title: 'Add your mobile number', lead: 'We call this number about your courses and payments.', button: 'Save and continue', fields: [PHONE] },
+  forgot: { title: 'Forgot password?', lead: 'Enter your email and we will send you a link to choose a new one.', button: 'Send the link', busy: 'Sending', fields: [EMAIL] },
+  reset: { title: 'Choose a new password', lead: 'You will be signed in, and signed out on every other device.', button: 'Save password', busy: 'Saving', fields: [NEW_PASSWORD, CONFIRM] },
+  phone: { title: 'Add your mobile number', lead: 'We call this number about your courses and payments.', button: 'Save and continue', busy: 'Saving', fields: [PHONE] },
 };
 
 /** What is wrong with one field, or nothing. The server checks again. */
@@ -39,6 +40,7 @@ function problemWith(name: string, values: Values, isNew: boolean) {
     case 'phone': return digits < 10 || digits > 13 ? 'Enter a mobile number with at least 10 digits.' : undefined;
     case 'password': return !value ? 'Enter your password.' : isNew && value.length < 8 ? 'Use a password with at least 8 characters.' : undefined;
     case 'confirm': return !value ? 'Enter the password again.' : value !== values.password ? 'The two passwords are different.' : undefined;
+    case 'terms': return value ? undefined : 'Agree to the Terms and Conditions to create your account.';
   }
 }
 
@@ -60,11 +62,11 @@ interface Props {
 
 /** The form of each account page. Once there is a user, the page decides what comes next. */
 export default function AccountForm({ view, next, token, notice, email, onEmail, takeFocus, children }: Props) {
-  const { title, lead, button, fields } = VIEWS[view];
+  const { title, lead, button, busy, fields } = VIEWS[view];
   const { options } = useSession();
   const [remember, setRemember] = useState(true);
   const [sending, setSending] = useState(false);
-  const [sent, setSent] = useState<'email' | 'terminal'>();
+  const [sent, setSent] = useState<'email' | 'terminal' | 'demo'>();
   const [errors, setErrors] = useState<Errors>({});
   const form = useRef<HTMLFormElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -97,13 +99,19 @@ export default function AccountForm({ view, next, token, notice, email, onEmail,
       const input = element.elements.namedItem(Object.keys(found)[0]);
       if (input instanceof HTMLElement) input.focus();
     };
-    const found = Object.fromEntries(fields.map(({ name }) => [name, problemWith(name, values, isNew)]).filter(([, problem]) => problem)) as Errors;
+    const found = Object.fromEntries([...fields.map(({ name }) => name as string), ...(view === 'signUp' ? ['terms'] : [])].map((name) => [name, problemWith(name, values, isNew)]).filter(([, problem]) => problem)) as Errors;
     if (Object.keys(found).length) return show(found);
     setErrors({});
     setSending(true);
     try {
-      if (view === 'signIn') await signIn({ email: values.email, password: values.password, remember });
-      if (view === 'signUp') await register(values as Record<'name' | 'email' | 'phone' | 'password', string>);
+      if (view === 'signIn') {
+        await signIn({ email: values.email, password: values.password, remember });
+        showToast('Login successful!', 'Welcome back to SkillFort.');
+      }
+      if (view === 'signUp') {
+        await register(values as Record<'name' | 'email' | 'phone' | 'password', string>);
+        showToast('Account created successfully!', 'Welcome to SkillFort.');
+      }
       if (view === 'reset') await resetPassword(token, values.password);
       if (view === 'phone') await savePhone(values.phone);
       if (view === 'forgot') {
@@ -123,10 +131,11 @@ export default function AccountForm({ view, next, token, notice, email, onEmail,
     return (
       <div className="auth__form">
         <MailCheck className="auth__done auth__row" size={46} aria-hidden="true" />
-        <h1 ref={heading} tabIndex={-1} className="auth__row">{sent === 'email' ? 'Check your email' : 'Your link is ready'}</h1>
+        <h1 ref={heading} tabIndex={-1} className="auth__row">{sent === 'email' ? 'Check your email' : sent === 'demo' ? 'Demo complete' : 'Your link is ready'}</h1>
         <p className="auth__lead auth__row">
           {sent === 'email'
             ? <>If <strong>{email}</strong> has an account, a link is on its way. It works for 30 minutes. Look in your spam folder too.</>
+            : sent === 'demo' ? <>This is a preview, so no email was sent to <strong>{email}</strong>.</>
             : <>Email is not set up yet, so the link was printed in the terminal that runs this site. It is there if <strong>{email}</strong> has an account.</>}
         </p>
         {back}
@@ -151,8 +160,14 @@ export default function AccountForm({ view, next, token, notice, email, onEmail,
               <Link className="auth__link" to={accountHref(ROUTES.forgotPassword, next)}>Forgot password?</Link>
             </div>
           )}
+          {view === 'signUp' && (
+            <div className="auth__terms auth__row">
+              <label className="auth__remember"><input type="checkbox" name="terms" aria-invalid={!!errors.terms} aria-describedby={errors.terms && 'account-terms-error'} onChange={() => errors.terms && onCheck('terms', false)} /> I agree to the Terms and Conditions</label>
+              {errors.terms && <p className="field__error" id="account-terms-error">{errors.terms}</p>}
+            </div>
+          )}
           {errors.form && <p className="auth__note auth__note--error" role="alert">{errors.form}</p>}
-          <button type="submit" className="button button--primary button--gold auth__submit auth__row" disabled={sending}>{sending ? 'One moment' : button}</button>
+          <button type="submit" className="button button--primary button--gold auth__submit auth__row" disabled={sending}>{sending ? <><span className="auth__spinner" aria-hidden="true" /> {busy}</> : button}</button>
         </>
       )}
       {(view === 'signIn' || view === 'signUp') && <GoogleButton next={next} remember={view === 'signUp' || remember} />}

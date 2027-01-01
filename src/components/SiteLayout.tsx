@@ -5,6 +5,7 @@ import Footer from './Footer';
 import Navbar from './navbar/Navbar';
 import QuickContact from './QuickContact';
 import RouteEffects from './RouteEffects';
+import Toasts from './Toasts';
 
 /** What every page shares: the header, the branch map and the footer around the page itself. */
 export default function SiteLayout() {
@@ -14,6 +15,7 @@ export default function SiteLayout() {
       <a className="skip-link" href="#main">Skip to content</a>
       <RouteEffects />
       <Navbar />
+      <Toasts />
       <main id="main" tabIndex={-1}>
         <Suspense fallback={<div className="route-loading" role="status"><span className="sr-only">Loading page</span></div>}>
           <Outlet />

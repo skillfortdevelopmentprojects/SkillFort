@@ -96,6 +96,14 @@
 .auth__link svg { margin-right: 0.4rem; }
 .auth__submit { width: 100%; margin-top: 0.9rem; }
 .auth__options + .auth__submit { margin-top: 0.4rem; }
+.auth__terms { margin-top: 0.5rem; }
+.auth__terms .field__error { margin-top: 0; font-size: 0.88rem; }
+.auth__terms input { flex: none; }
+.auth__terms + .auth__submit { margin-top: 0.4rem; }
+.auth__spinner { flex: none; width: 20px; height: 20px; margin-right: 0.7rem; border: 2.5px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: auth-spin 0.7s linear infinite; }
+.auth__submit .auth__spinner { margin-right: 0; }
+.auth__submit:disabled { opacity: 0.85; cursor: progress; }
+@keyframes auth-spin { to { transform: rotate(360deg); } }
 .auth__note { margin: 0.9rem 0 0; padding: 0.7rem 0.95rem; border: 1px solid var(--accent-line); border-radius: 12px; background: var(--accent-soft); font-size: 0.94rem; line-height: 1.5; overflow-wrap: anywhere; }
 .auth__lead + .auth__note { margin: 0 0 1.1rem; }
 .auth__note--error { border-color: var(--danger); background: none; color: var(--danger); animation: auth-in 0.3s var(--ease); }

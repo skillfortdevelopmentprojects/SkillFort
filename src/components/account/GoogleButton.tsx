@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { googleHref, useSession } from '../../lib/account';
+import { showToast } from '../../lib/toast';
+import { googleHref, isDemo, useSession } from '../../lib/account';
 
 /** Google's own mark, in the colours its brand rules ask for. */
 const Mark = () => (
@@ -11,18 +12,29 @@ const Mark = () => (
   </svg>
 );
 
-/** Goes to Google's sign-in page. Visitors only see it once the server has Google's keys. While developing, it says what is missing. */
+/**
+ * Goes to Google's sign-in page once the accounts server has Google's keys. In the frontend demo it only shows a message, and
+ * says plainly that no Google account was used.
+ */
 export default function GoogleButton({ next, remember }: { next: string; remember: boolean }) {
   const { options } = useSession();
   const [missing, setMissing] = useState(false);
-  if (!options.google && !import.meta.env.DEV) return null;
-  const inside = <><Mark /> Continue with Google</>;
+  const [busy, setBusy] = useState(false);
+  if (!isDemo && !options.google && !import.meta.env.DEV) return null;
+  const onDemo = () => {
+    setBusy(true);
+    setTimeout(() => {
+      setBusy(false);
+      showToast('Google demo successful!', 'This is a preview. No Google account was connected.');
+    }, 900);
+  };
+  const inside = <>{busy ? <span className="auth__spinner" aria-hidden="true" /> : <Mark />} Continue with Google</>;
   return (
     <div className="auth__google auth__row">
       <p className="auth__or"><span>or</span></p>
       {options.google
         ? <a className="auth__google-button" href={googleHref(next, remember)}>{inside}</a>
-        : <button type="button" className="auth__google-button" onClick={() => setMissing(true)}>{inside}</button>}
+        : <button type="button" className="auth__google-button" onClick={isDemo ? onDemo : () => setMissing(true)} disabled={busy}>{inside}</button>}
       {missing && <p className="auth__note" role="alert">Google sign-in needs your keys first. Add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET to the .env file, then restart.</p>}
     </div>
   );

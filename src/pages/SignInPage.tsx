@@ -1,14 +1,14 @@
 import { useState } from 'react';
-import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom';
+import { Navigate, useLocation, useSearchParams } from 'react-router-dom';
 import AccountForm, { type AuthView } from '../components/account/AccountForm';
 import AccountOverview from '../components/account/AccountOverview';
 import AuthStage from '../components/account/AuthStage';
 import CoursePhoto from '../components/courses/CoursePhoto';
 import { programsBySlug } from '../data/programs';
 import { usePageMeta } from '../hooks/usePageMeta';
-import { hasAccounts, useSession } from '../lib/account';
+import { isDemo, useSession } from '../lib/account';
 import { rupees } from '../lib/price';
-import { ROUTES } from '../lib/routes';
+import { accountHref, ROUTES } from '../lib/routes';
 
 const PORTAL_URL = import.meta.env.VITE_PORTAL_URL;
 
@@ -45,7 +45,7 @@ export default function SignInPage() {
 
   const view = user ? 'phone' : VIEW_OF[pathname.replace(/\/$/, '')] ?? 'signIn';
   const [title, description] = META[view];
-  usePageMeta(user?.phone ? 'My Account' : title, description);
+  usePageMeta(user && (isDemo || user.phone) ? 'My Account' : title, description);
 
   const asked = params.get('next') ?? '';
   const next = isOwnPage(asked) ? asked : '';
@@ -54,10 +54,14 @@ export default function SignInPage() {
   const token = new URLSearchParams(hash.slice(1)).get('token') ?? '';
 
   if (!ready) return <div className="route-loading" role="status"><span className="sr-only">Checking your account</span></div>;
-  if (user?.phone) {
+  // The demo knows no number after Sign In, and nobody is going to call it.
+  if (user && (isDemo || user.phone)) {
     if (next || pathname !== ROUTES.signIn) return <Navigate to={next || ROUTES.signIn} replace />;
     return <AccountOverview user={user} portal={PORTAL_URL} />;
   }
+
+  // In the demo no email brings anyone here.
+  if (isDemo && view === 'reset') return <Navigate to={accountHref(ROUTES.forgotPassword, next)} replace />;
 
   const picked = isBuying && course && (
     <div className="signin__course auth__row">
@@ -70,26 +74,13 @@ export default function SignInPage() {
     <section className="signin">
       <div className="container">
         <AuthStage view={view}>
-          {(shown, isSwapped) => hasAccounts ? (
+          {(shown, isSwapped) => (
             <>
               <AccountForm view={shown} next={next} token={token} notice={shown === 'signIn' ? GOOGLE_NOTICES[params.get('google') ?? ''] : undefined} email={email} onEmail={setEmail} takeFocus={isSwapped}>
                 {shown === 'signIn' || shown === 'signUp' ? picked : undefined}
               </AccountForm>
               {PORTAL_URL && shown === 'signIn' && <p className="auth__portal auth__row">Classes are in the learner portal. <a className="auth__link" href={PORTAL_URL}>Continue to the portal</a></p>}
             </>
-          ) : PORTAL_URL && !isBuying ? (
-            <div className="auth__form">
-              <h1 className="auth__row">Learner portal</h1>
-              <p className="auth__lead auth__row">Your classes live in the SkillFort learner portal. Continue there to sign in.</p>
-              <a href={PORTAL_URL} className="button button--primary button--gold auth__submit auth__row">Continue to the portal</a>
-            </div>
-          ) : (
-            <div className="auth__form">
-              <h1 className="auth__row">Accounts are not open yet</h1>
-              {picked}
-              <p className="auth__lead auth__row">You cannot sign in or pay on this site yet. Send us your details and we will enroll you by phone.</p>
-              <Link to={course ? `${ROUTES.advisor}?program=${course.slug}&mode=recorded` : ROUTES.advisor} className="button button--primary button--gold auth__submit auth__row">Request enrollment</Link>
-            </div>
           )}
         </AuthStage>
       </div>

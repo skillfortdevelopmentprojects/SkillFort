@@ -7,8 +7,9 @@ import OrderList from '../components/shop/OrderList';
 import OrderSummary from '../components/shop/OrderSummary';
 import { programsBySlug } from '../data/programs';
 import { usePageMeta } from '../hooks/usePageMeta';
-import { AccountError, placeOrder, useSession, type Order } from '../lib/account';
-import { isPriced, totals } from '../lib/price';
+import { AccountError, isDemo, placeOrder, useSession, type Order } from '../lib/account';
+import { submitEnquiry } from '../lib/enquiry';
+import { isPriced, rupees, totals } from '../lib/price';
 import { accountHref, classesHref, ROUTES } from '../lib/routes';
 import { removeFromCart, useShop } from '../lib/shop';
 
@@ -44,6 +45,7 @@ export default function CheckoutPage() {
   const [order, setOrder] = useState<Order>();
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
+  const [requested, setRequested] = useState('');
 
   const single = params.get('course');
   const programs = programsBySlug(single ? [single] : cart).filter(isPriced);
@@ -52,12 +54,19 @@ export default function CheckoutPage() {
   if (!programs.length) return <Navigate to={single ? ROUTES.programs : ROUTES.cart} replace />;
   if (!ready) return <div className="route-loading" role="status"><span className="sr-only">Loading checkout</span></div>;
   // Comes back here, with the same course, once the visitor has an account and a number the team can call.
-  if (!user?.phone) return <Navigate to={accountHref(user ? ROUTES.signIn : ROUTES.signUp, pathname + search)} replace />;
+  if (!user || (!isDemo && !user.phone)) return <Navigate to={accountHref(user ? ROUTES.signIn : ROUTES.signUp, pathname + search)} replace />;
 
   const onPlace = async () => {
     setSending(true);
     setError('');
     try {
+      if (isDemo) {
+        // Nothing can save an order without the accounts server, so the team gets it the way they get every enquiry.
+        const result = await submitEnquiry('Course order', { Name: user.name, Email: user.email, Phone: user.phone, Courses: programs.map(({ name }) => name).join(', '), Total: rupees(totals(programs).total) });
+        setRequested(result === 'sent' ? 'We have your order. Our team will contact you to take the payment and open your lessons.' : 'Your email app should open with your order in it. Send that email to finish, and our team will contact you.');
+        setSending(false);
+        return;
+      }
       const placed = await placeOrder(programs.map(({ slug }) => slug), totals(programs).total);
       setOrder(placed);
       placed.items.forEach(({ course }) => removeFromCart(course));
@@ -77,15 +86,16 @@ export default function CheckoutPage() {
             <ul>{programs.map((program) => <CartLine key={program.slug} program={program} />)}</ul>
             <h2 className="cart__title">Your details</h2>
             <dl className="checkout__who">
-              <div><dt>Name</dt><dd>{user.name}</dd></div>
-              <div><dt>Phone</dt><dd>{user.phone}</dd></div>
+              {user.name && <div><dt>Name</dt><dd>{user.name}</dd></div>}
+              {user.phone && <div><dt>Phone</dt><dd>{user.phone}</dd></div>}
               <div><dt>Email</dt><dd>{user.email}</dd></div>
               <div><dt>Learning</dt><dd>Recorded video lessons on the SkillFort LMS. Live classes are not included. <Link className="inline-link" to={classesHref(programs[0].slug)}>Ask about live classes</Link></dd></div>
             </dl>
           </div>
           <OrderSummary programs={programs}>
-            <p className="summary__note">After you place the order, we call you on {user.phone} to take the payment and open your lessons.</p>
+            <p className="summary__note">After you place the order, we {isDemo ? 'contact you' : `call you on ${user.phone}`} to take the payment and open your lessons.</p>
             {error && <p className="field__error" role="alert">{error}</p>}
+            {requested && <p className="summary__note" role="status"><strong>{requested}</strong></p>}
             <button type="button" className="button button--primary button--gold" onClick={onPlace} disabled={sending}>{sending ? 'Placing order' : 'Place order'}</button>
             <Link to={ROUTES.cart} className="text-link">Back to cart</Link>
           </OrderSummary>

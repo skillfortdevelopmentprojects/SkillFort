@@ -1,0 +1,17 @@
+/* Success messages, below the navbar on the right */
+.toasts { position: fixed; top: calc(var(--nav-height) + 1rem); right: 1.25rem; z-index: 60; width: 400px; max-width: calc(100vw - 2rem); pointer-events: none; }
+.toast { position: relative; display: flex; align-items: center; margin-bottom: 0.75rem; padding: 1rem 0.6rem 1.1rem 1rem; overflow: hidden; border: 1px solid rgb(253 183 0 / 0.55); border-radius: 18px; background: linear-gradient(150deg, #24365a, #101a30); color: #d5deee; box-shadow: 0 30px 60px -22px rgb(8 14 30 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.16); pointer-events: auto; animation: toast-in 0.55s cubic-bezier(0.2, 1.2, 0.35, 1) backwards; }
+.toast p { flex: 1; min-width: 0; line-height: 1.45; }
+.toast strong { display: block; color: #fff; font-family: var(--font-heading); font-size: 1.08rem; }
+.toast__mark { flex: none; width: 44px; height: 44px; margin-right: 0.9rem; stroke: #fdb700; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.toast__mark circle { stroke-dasharray: 126; animation: toast-draw 0.6s 0.15s ease-out backwards; }
+.toast__mark path { stroke-dasharray: 30; animation: toast-draw 0.35s 0.6s ease-out backwards; }
+.toast button { display: grid; flex: none; place-items: center; width: 44px; height: 44px; margin-left: 0.35rem; border-radius: 12px; color: #d5deee; transition: background-color 0.2s, color 0.2s; }
+.toast button:hover { background: rgb(255 255 255 / 0.12); color: #fff; }
+.toast > i { position: absolute; right: 0; bottom: 0; left: 0; height: 4px; background: linear-gradient(90deg, #ffcb3d, #f0a400); transform-origin: 0 50%; animation: toast-time 6s linear forwards; }
+.toast[data-held='true'] > i { animation: none; }
+@keyframes toast-in { from { opacity: 0; transform: perspective(900px) translateY(-26px) rotateX(38deg) scale(0.94); } }
+@keyframes toast-draw { from { stroke-dashoffset: 126; } }
+@keyframes toast-time { to { transform: scaleX(0); } }
+@media (max-width: 560px) { .toasts { right: 1rem; left: 1rem; width: auto; max-width: none; } }
+@media (prefers-reduced-motion: reduce) { .toast, .toast__mark circle, .toast__mark path { animation: none; } .toast > i { display: none; } }

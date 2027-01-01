@@ -15,8 +15,8 @@ export default function AccountOverview({ user, portal }: { user: User; portal?:
   return (
     <section className="section my-account">
       <div className="container">
-        <h1>Hello, {user.name}</h1>
-        <p className="muted">{user.email}, {user.phone}</p>
+        <h1>{user.name ? `Hello, ${user.name}` : 'Your account'}</h1>
+        <p className="muted">{[user.email, user.phone].filter(Boolean).join(', ')}</p>
         <div className="button-row">
           {portal && <a href={portal} className="button button--primary">Go to the learner portal</a>}
           <button type="button" className="button button--outline" onClick={() => signOut().catch((failure: Error) => setError(failure.message))}>Sign out</button>

@@ -43,13 +43,15 @@ The cart and wishlist are kept in the visitor's browser (`src/lib/shop.ts`).
 
 ## Accounts and orders
 
-`server/api.mjs` holds accounts, sessions and orders in a SQLite file (`.data/skillfort.db`). It needs Node 24 or later and runs by itself with `npm run dev` and `npm run preview`. It reads the fees from `fees.json` and refuses an order whose total does not match.
+`server/api.mjs` holds accounts, sessions and orders in a SQLite file (`.data/skillfort.db`). It needs Node 24 or later and starts together with `npm run dev` and `npm run preview`. The site only uses it when `VITE_ACCOUNTS_API=/api` is set. It reads the fees from `fees.json` and refuses an order whose total does not match.
+
+Without that setting, Sign In and Sign Up are a frontend demo. The forms check what was typed and show a success message, but any valid email and password is accepted, nothing is sent, and passwords are never kept. Checkout sends the order as an enquiry. Set up the server before real learners create accounts.
 
 The account pages are `/sign-in`, `/sign-up`, `/forgot-password` and `/reset-password`. "Remember me" keeps a learner signed in for 30 days. Without it, the session ends when the browser closes, or after a day.
 
 There is no online payment. An order is saved as "payment due", and the team calls the learner to take the payment.
 
-On a live site, run `npm run server` on a host with a permanent disk. Vercel's functions do not keep files, so the database cannot live there. Then forward `/api/` on the site's own domain to that server, so the sign-in cookie works, and build the site with `VITE_ACCOUNTS_API=/api`. Until that is set, the live site says accounts are not open yet and offers an enrolment request instead.
+On a live site, run `npm run server` on a host with a permanent disk. Vercel's functions do not keep files, so the database cannot live there. Then forward `/api/` on the site's own domain to that server, so the sign-in cookie works, and build the site with `VITE_ACCOUNTS_API=/api`. Until that is set, the live site runs the demo described above.
 
 Settings for the server. It reads them from `.env` too:
 
