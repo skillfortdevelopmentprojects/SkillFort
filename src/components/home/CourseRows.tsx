@@ -9,6 +9,7 @@ export default function CourseRows({ path }: { path: string }) {
   return (
     <div className="section courses" id="courses">
       <div className="container">
+        <h2 className="courses__title">What to learn <span className="gold">next</span></h2>
         <CourseLists path={path} />
         <p className="courses__all">
           <Link to={ROUTES.programs} className="button button--primary button--gold">Explore All {PROGRAMS.length} Programs <ArrowRight size={19} aria-hidden="true" /></Link>

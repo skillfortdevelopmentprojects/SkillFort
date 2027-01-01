@@ -3,6 +3,7 @@
  * Like the starting point cards, these keep to CSS that browsers have had since 2020.
  */
 .courses { position: relative; overflow: hidden; background: radial-gradient(42% 30% at 94% 6%, var(--hero-glow), transparent 76%), radial-gradient(46% 30% at 2% 56%, var(--sky-cool), transparent 78%), var(--background); }
+.courses__title { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); font-size: clamp(2.1rem, 5vw, 3.75rem); }
 .courses__all { display: flex; justify-content: center; margin-top: clamp(1.5rem, 3vw, 2.5rem); }
 
 .course-row { position: relative; }
@@ -145,18 +146,20 @@
 }
 /* Two columns get too tight for a price beside a button, so phones list one card per row. */
 @media (max-width: 559px) {
+  .course-row__head { display: block; }
+  .course-row__head .text-link { margin-left: 0; }
   .course-grid { grid-template-columns: minmax(0, 1fr); }
   .discover__bar { display: block; }
   .discover__bar label { display: block; margin: 0.8rem 0 0; }
 }
 @media (max-width: 359px) {
+  .courses__title { font-size: 9vw; }
+  .course-row__head h2 { font-size: 8vw; }
   .course .rating { font-size: 0.76rem; }
   .course .rating strong, .course .rating > span:last-child { margin: 0 0.2rem 0 0.1rem; }
 }
 @media (max-width: 339px) {
   .course-rail .course h3 { min-height: 2.5em; }
-  .course-row__head { display: block; }
-  .course-row__head .text-link { margin-left: 0; }
 }
 /* The widths where cards are at their narrowest, just before a column drops away and on the smallest phones. */
 @media (max-width: 359px), (min-width: 560px) and (max-width: 599px), (min-width: 860px) and (max-width: 899px) {
